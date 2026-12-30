@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>עולם הקוביות</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #8ecbf0;
+    font-family: "Segoe UI", Arial, sans-serif; user-select: none; -webkit-user-select: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+  #cross { position: fixed; left: 50%; top: 50%; width: 24px; height: 24px; margin: -12px;
+    pointer-events: none; }
+  #cross::before, #cross::after { content: ""; position: absolute; background: #fff; box-shadow: 0 0 2px #000; }
+  #cross::before { left: 11px; top: 0; width: 2px; height: 24px; }
+  #cross::after { top: 11px; left: 0; height: 2px; width: 24px; }
+  #progress { position: fixed; left: 50%; top: calc(50% + 24px); width: 60px; height: 8px; margin-left: -30px;
+    background: #0008; border-radius: 4px; overflow: hidden; visibility: hidden; direction: ltr; }
+  #progress i { display: block; height: 100%; width: 0; background: #ffd54a; }
+  #bar { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; direction: ltr; }
+  .slot { width: 56px; height: 62px; border: 3px solid #0006; border-radius: 8px; background: #0007; color: #fff;
+    font: bold 14px "Segoe UI", Arial, sans-serif; padding: 4px; cursor: pointer; }
+  .slot.on { border-color: #fff; }
+  .slot i { display: block; width: 26px; height: 26px; margin: 0 auto 3px; border-radius: 3px; border: 1px solid #0008; }
+  #msg { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); background: #000a; color: #fff;
+    padding: 8px 18px; border-radius: 20px; font-size: 18px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #menu { position: fixed; inset: 0; background: #0b1f2ecc; color: #fff; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center; padding: 20px; overflow: auto; }
+  #menu h1 { font-size: 44px; margin: 0 0 8px; }
+  #menu ul { list-style: none; padding: 0; margin: 12px 0 24px; font-size: 20px; line-height: 1.8; }
+  #play { font: bold 28px "Segoe UI", Arial, sans-serif; padding: 14px 48px; border: 0; border-radius: 14px;
+    background: #4caf50; color: #fff; cursor: pointer; }
+  .pad { position: fixed; display: none; touch-action: none; border: 0; border-radius: 50%; background: #0007;
+    color: #fff; font-size: 30px; width: 72px; height: 72px; }
+  #stick { width: 120px; height: 120px; left: 20px; bottom: 90px; pointer-events: none; }
+  #stick i { position: absolute; left: 35px; top: 35px; width: 50px; height: 50px; border-radius: 50%; background: #fffa; }
+  #bDig { right: 20px; bottom: 180px; } #bPut { right: 104px; bottom: 90px; } #bJump { right: 20px; bottom: 90px; }
+  .touch .pad { display: block; }
+  .touchHelp { display: none; } .touch .touchHelp { display: block; } .touch .keyHelp { display: none; }
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="cross"></div>
+<div id="progress"><i></i></div>
+<div id="msg"></div>
+<div class="pad" id="stick"><i></i></div>
+<button class="pad" id="bDig">⛏️</button>
+<button class="pad" id="bPut">🧱</button>
+<button class="pad" id="bJump">⬆️</button>
+<div id="bar"></div>
+<div id="menu">
+  <h1>🌲 עולם הקוביות ⛏️</h1>
+  <ul class="keyHelp">
+    <li>🖱️ מזיזים את העכבר כדי להסתכל</li>
+    <li>⬆️⬇️⬅️➡️ החיצים כדי ללכת</li>
+    <li>המקש הארוך (רווח) כדי לקפוץ</li>
+    <li>⛏️ לוחצים ומחזיקים כפתור שמאלי בעכבר כדי לחפור</li>
+    <li>🧱 כפתור ימני בעכבר כדי לשים קובייה</li>
+    <li>1 עד 6 כדי לבחור קובייה</li>
+    <li>Esc כדי לעצור</li>
+  </ul>
+  <ul class="touchHelp">
+    <li>👈 אצבע בצד שמאל כדי ללכת</li>
+    <li>👉 אצבע בצד ימין כדי להסתכל</li>
+    <li>⛏️ מחזיקים כדי לחפור</li>
+    <li>🧱 שמים קובייה</li>
+    <li>⬆️ קופצים</li>
+  </ul>
+  <button id="play">שחק!</button>
+</div>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const canvas = $('c'), menu = $('menu');
+const gl = canvas.getContext('webgl', { antialias: true });
+if (!gl) menu.innerHTML = '<h1>המשחק לא נפתח בדפדפן הזה</h1><p>כדאי לקרוא לסבא 🙂</p>';
+
+// ---------- Blocks ----------
+const GRASS = 1, DIRT = 2, STONE = 3, WOOD = 4, LEAVES = 5, SAND = 6;
+const BLOCKS = {
+  [GRASS]:  { name: 'דשא',  color: [0.45, 0.83, 0.25], time: 0.35 },
+  [DIRT]:   { name: 'אדמה', color: [0.72, 0.46, 0.27], time: 0.35 },
+  [STONE]:  { name: 'אבן',  color: [0.58, 0.66, 0.78], time: 0.90 },
+  [WOOD]:   { name: 'עץ',   color: [0.80, 0.52, 0.26], time: 0.60 },
+  [LEAVES]: { name: 'עלים', color: [0.20, 0.74, 0.42], time: 0.20 },
+  [SAND]:   { name: 'חול',  color: [1.00, 0.86, 0.52], time: 0.30 },
+};
+const SKY = [0.45, 0.80, 1.00];
+
+// ---------- World ----------
+const W = 48, H = 28, D = 48;
+const world = new Uint8Array(W * H * D);
+const idx = (x, y, z) => x + W * (z + D * y);
+const inside = (x, y, z) => x >= 0 && y >= 0 && z >= 0 && x < W && y < H && z < D;
+const get = (x, y, z) => inside(x, y, z) ? world[idx(x, y, z)] : 0;
+
+function hash(x, z) {
+  let h = Math.imul(x, 374761393) + Math.imul(z, 668265263) + 1234567;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+}
+function noise(x, z) {
+  const xi = Math.floor(x), zi = Math.floor(z), s = t => t * t * (3 - 2 * t);
+  const u = s(x - xi), v = s(z - zi);
+  const a = hash(xi, zi), b = hash(xi + 1, zi), c = hash(xi, zi + 1), d = hash(xi + 1, zi + 1);
+  return (a + (b - a) * u) * (1 - v) + (c + (d - c) * u) * v;
+}
+const ground = (x, z) => Math.floor(5 + noise(x / 11, z / 11) * 8 + noise(x / 5 + 50, z / 5) * 2);
+
+for (let x = 0; x < W; x++) for (let z = 0; z < D; z++) {
+  const h = ground(x, z);
+  for (let y = 0; y <= h; y++)
+    world[idx(x, y, z)] = y < h - 2 ? STONE : h <= 7 ? SAND : y < h ? DIRT : GRASS;
+}
+for (let x = 3; x < W - 3; x++) for (let z = 3; z < D - 3; z++) {
+  const h = ground(x, z);
+  if (h <= 7 || hash(x + 900, z + 900) > 0.022 || Math.hypot(x - W / 2, z - D / 2) < 4) continue;
+  for (let dy = 3; dy <= 6; dy++) {
+    const r = dy < 5 ? 2 : 1;
+    for (let dx = -r; dx <= r; dx++) for (let dz = -r; dz <= r; dz++) {
+      if (r === 2 && Math.abs(dx) === 2 && Math.abs(dz) === 2) continue;
+      if (inside(x + dx, h + dy, z + dz) && !get(x + dx, h + dy, z + dz)) world[idx(x + dx, h + dy, z + dz)] = LEAVES;
+    }
+  }
+  for (let dy = 1; dy <= 4; dy++) world[idx(x, h + dy, z)] = WOOD;
+}
+
+// ---------- Saved game ----------
+const SAVE = 'block-survival-1';
+let edits = {}, bag = { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 };
+try {
+  const s = JSON.parse(localStorage.getItem(SAVE));
+  if (s) { edits = s.edits; bag = Object.assign(bag, s.bag); }
+} catch (e) { /* start fresh */ }
+for (const i in edits) world[i] = edits[i];
+function setBlock(x, y, z, b) {
+  const i = idx(x, y, z);
+  world[i] = edits[i] = b;
+  try { localStorage.setItem(SAVE, JSON.stringify({ edits, bag })); } catch (e) { /* play without saving */ }
+  buildMesh();
+}
+
+// ---------- Drawing ----------
+function program(vs, fs) {
+  const p = gl.createProgram();
+  for (const [type, src] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src); gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+    gl.attachShader(p, s);
+  }
+  gl.linkProgram(p);
+  return p;
+}
+const prog = program(`
+  attribute vec3 aPos; attribute vec2 aUv; attribute vec3 aColor; attribute float aKind;
+  uniform mat4 uM; varying vec3 vPos; varying vec2 vUv; varying vec3 vColor; varying float vKind; varying float vDist;
+  void main() { gl_Position = uM * vec4(aPos, 1.0); vPos = aPos; vUv = aUv; vColor = aColor; vKind = aKind; vDist = gl_Position.w; }`, `
+  precision highp float;
+  varying vec3 vPos; varying vec2 vUv; varying vec3 vColor; varying float vKind; varying float vDist;
+  uniform vec3 uSky;
+  // Kinds: -1 outline, 0 plain, 1 grass side, 2 planks, 3 stone, 4 soft ground (no edges)
+  float rnd(vec2 p) { return fract(sin(dot(p, vec2(12.99, 78.23))) * 437.58); }
+  float soft(vec2 p) {
+    vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(rnd(i), rnd(i + vec2(1, 0)), f.x), mix(rnd(i + vec2(0, 1)), rnd(i + vec2(1, 1)), f.x), f.y);
+  }
+  void main() {
+    vec3 c = vColor;
+    if (vKind > -0.5) {
+      vec2 p = vec2(vPos.x + vPos.y * 0.37, vPos.z + vPos.y * 0.71);
+      float brush = soft(p * 1.3) * 0.6 + soft(p * 4.0) * 0.4;
+      float light = 0.88 + 0.24 * brush;
+      float edge = min(min(vUv.x, 1.0 - vUv.x), min(vUv.y, 1.0 - vUv.y));
+      if (vKind < 3.5) {
+        light *= mix(0.72, 1.0, smoothstep(0.0, 0.05, edge));
+        light += 0.13 * smoothstep(0.05, 0.08, edge) * (1.0 - smoothstep(0.10, 0.16, edge));
+        light *= 0.90 + 0.16 * vUv.y;
+      }
+      if (vKind > 0.5 && vKind < 1.5) {
+        float x = vPos.x + vPos.z, lip = 0.68 + 0.07 * sin(x * 9.0) + 0.04 * sin(x * 21.0);
+        float shade = vColor.r / 0.72;
+        c = mix(c * (1.0 - 0.3 * smoothstep(lip - 0.12, lip, vUv.y)), vec3(0.45, 0.83, 0.25) * shade, smoothstep(lip, lip + 0.02, vUv.y));
+      } else if (vKind > 1.5 && vKind < 2.5) {
+        float plank = abs(fract(vUv.y * 3.0) - 0.5);
+        light *= 1.0 - 0.32 * smoothstep(0.43, 0.48, plank);
+        light += 0.10 * (soft(vec2(vUv.x * 2.0, vUv.y * 22.0)) - 0.5);
+      } else if (vKind > 2.5 && vKind < 3.5) {
+        light += 0.16 * step(0.55, soft(p * 2.3 + 7.0)) - 0.06;
+      }
+      c *= light;
+    }
+    gl_FragColor = vec4(mix(c, uSky, smoothstep(28.0, 62.0, vDist)), 1.0);
+  }`);
+gl.useProgram(prog);
+const uM = gl.getUniformLocation(prog, 'uM');
+gl.uniform3fv(gl.getUniformLocation(prog, 'uSky'), SKY);
+gl.enable(gl.DEPTH_TEST);
+gl.clearColor(...SKY, 1);
+const ATTRS = [['aPos', 3, 0], ['aUv', 2, 12], ['aColor', 3, 20], ['aKind', 1, 32]]
+  .map(([n, size, off]) => [gl.getAttribLocation(prog, n), size, off]);
+function bind(buf) {
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  for (const [loc, size, off] of ATTRS) {
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 36, off);
+  }
+}
+const meshBuf = gl.createBuffer(), lineBuf = gl.createBuffer();
+let meshCount = 0;
+const QUAD = [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]];
+function buildMesh() {
+  const out = [];
+  for (let y = 0; y < H; y++) for (let z = 0; z < D; z++) for (let x = 0; x < W; x++) {
+    const b = get(x, y, z);
+    if (!b) continue;
+    for (let axis = 0; axis < 3; axis++) for (let side = 0; side < 2; side++) {
+      const n = [x, y, z]; n[axis] += side ? 1 : -1;
+      if (get(...n) || n[1] < 0) continue;
+      const light = axis === 1 ? (side ? 1 : 0.5) : axis === 0 ? 0.82 : 0.68;
+      const top = axis === 1 && side;
+      const kind = b === GRASS ? (top ? 4 : axis === 1 ? 0 : 1) : b === SAND && top ? 4 : b === WOOD ? 2 : b === STONE ? 3 : 0;
+      const u = (axis + 1) % 3, v = (axis + 2) % 3;
+      // Soft shadows in corners where blocks meet
+      const corner = (a, c) => {
+        const p = [...n], q = [...n], r = [...n];
+        p[u] += a ? 1 : -1; q[v] += c ? 1 : -1; r[u] = p[u]; r[v] = q[v];
+        const su = get(...p) > 0, sv = get(...q) > 0;
+        return light * (1 - 0.15 * (su && sv ? 3 : su + sv + (get(...r) > 0)));
+      };
+      const col = b === GRASS && !(axis === 1 && side) ? BLOCKS[DIRT].color : BLOCKS[b].color;
+      for (const [a, c] of QUAD) {
+        const p = [x, y, z];
+        p[axis] += side; p[u] += a; p[v] += c;
+        const l = corner(a, c);
+        out.push(p[0], p[1], p[2], axis === 0 ? c : a, axis === 0 ? a : c,
+          col[0] * l, col[1] * l, col[2] * l, kind);
+      }
+    }
+  }
+  meshCount = out.length / 9;
+  gl.bindBuffer(gl.ARRAY_BUFFER, meshBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.DYNAMIC_DRAW);
+}
+
+// ---------- Player ----------
+const EYE = 1.62, R = 0.3, TALL = 1.8;
+const me = { x: W / 2 + 0.5, y: 0, z: D / 2 + 0.5, vy: 0, yaw: 2.5, pitch: -0.15, onGround: false };
+function solid(x, y, z) {
+  if (x < 0 || z < 0 || x >= W || z >= D || y < 0) return true;
+  return get(x, y, z) > 0;
+}
+function hits(px, py, pz) {
+  for (let x = Math.floor(px - R); x <= Math.floor(px + R); x++)
+    for (let y = Math.floor(py); y <= Math.floor(py + TALL); y++)
+      for (let z = Math.floor(pz - R); z <= Math.floor(pz + R); z++)
+        if (solid(x, y, z)) return true;
+  return false;
+}
+while (hits(me.x, me.y, me.z)) me.y++;
+
+const keys = {}, stick = { x: 0, y: 0 };
+let playing = false, digging = false, jumping = false, isTouch = false;
+let selected = GRASS, target = null, digTime = 0, digKey = '';
+
+const look = () => [Math.sin(me.yaw) * Math.cos(me.pitch), Math.sin(me.pitch), -Math.cos(me.yaw) * Math.cos(me.pitch)];
+function turn(dx, dy, speed) {
+  me.yaw += dx * speed;
+  me.pitch = Math.max(-1.5, Math.min(1.5, me.pitch - dy * speed));
+}
+function findTarget() {
+  const f = look();
+  let prev = null;
+  for (let t = 0; t < 5; t += 0.02) {
+    const c = [Math.floor(me.x + f[0] * t), Math.floor(me.y + EYE + f[1] * t), Math.floor(me.z + f[2] * t)];
+    if (get(...c)) return { block: c, before: prev };
+    prev = c;
+  }
+  return null;
+}
+function place() {
+  if (!playing || !target || !target.before) return;
+  if (!bag[selected]) return say('אין לך ' + BLOCKS[selected].name + '. צריך לחפור קודם!');
+  const [x, y, z] = target.before;
+  if (!inside(x, y, z)) return say('אי אפשר לבנות כאן');
+  world[idx(x, y, z)] = selected;
+  const stuck = hits(me.x, me.y, me.z);
+  world[idx(x, y, z)] = 0;
+  if (stuck) return;
+  bag[selected]--;
+  setBlock(x, y, z, selected);
+  drawBar();
+}
+function dig(dt) {
+  const key = target ? target.block.join() : '';
+  if (!digging || !target || key !== digKey) digTime = 0;
+  digKey = key;
+  let part = 0;
+  if (digging && target) {
+    const [x, y, z] = target.block, b = get(x, y, z);
+    if (y === 0) say('זו תחתית העולם!');
+    else {
+      digTime += dt;
+      part = digTime / BLOCKS[b].time;
+      if (part >= 1) {
+        bag[b]++;
+        setBlock(x, y, z, 0);
+        digTime = part = 0;
+        drawBar();
+      }
+    }
+  }
+  $('progress').style.visibility = part ? 'visible' : 'hidden';
+  $('progress').firstElementChild.style.width = part * 100 + '%';
+}
+function move(dt) {
+  let f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - stick.y;
+  let s = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + stick.x;
+  const len = Math.max(1, Math.hypot(f, s)), speed = 4.5 * dt / len;
+  const dx = (Math.sin(me.yaw) * f + Math.cos(me.yaw) * s) * speed;
+  const dz = (-Math.cos(me.yaw) * f + Math.sin(me.yaw) * s) * speed;
+  let blocked = false;
+  if (!hits(me.x + dx, me.y, me.z)) me.x += dx; else blocked = true;
+  if (!hits(me.x, me.y, me.z + dz)) me.z += dz; else blocked = true;
+  if (me.onGround && (keys.Space || jumping || (isTouch && blocked))) me.vy = 8;
+  me.vy = Math.max(-25, me.vy - 22 * dt);
+  const ny = me.y + me.vy * dt;
+  me.onGround = false;
+  if (!hits(me.x, ny, me.z)) me.y = ny;
+  else {
+    if (me.vy < 0) { me.y = Math.floor(ny) + 1; me.onGround = true; }
+    me.vy = 0;
+  }
+}
+
+// ---------- Screen text ----------
+let msgTimer;
+function say(text) {
+  $('msg').textContent = text; $('msg').style.opacity = 1;
+  clearTimeout(msgTimer); msgTimer = setTimeout(() => $('msg').style.opacity = 0, 1800);
+}
+function drawBar() {
+  $('bar').replaceChildren(...Object.keys(BLOCKS).map(id => {
+    const b = document.createElement('button'), i = document.createElement('i');
+    b.className = 'slot' + (+id === selected ? ' on' : '');
+    b.title = BLOCKS[id].name;
+    i.style.background = `rgb(${BLOCKS[id].color.map(c => c * 255 | 0)})`;
+    b.append(i, String(bag[id]));
+    b.onpointerdown = e => { e.preventDefault(); select(+id); };
+    return b;
+  }));
+}
+function select(id) { selected = id; drawBar(); say(BLOCKS[id].name); }
+
+// ---------- Controls ----------
+function lock() {
+  if (isTouch || !canvas.requestPointerLock) return;
+  try { const p = canvas.requestPointerLock(); if (p && p.catch) p.catch(() => {}); } catch (e) { /* mouse still works */ }
+}
+function start() { playing = true; menu.style.display = 'none'; lock(); }
+function pause() {
+  playing = digging = jumping = false;
+  for (const k in keys) keys[k] = false;
+  menu.style.display = 'flex'; $('play').textContent = 'להמשיך';
+}
+function useTouch() { isTouch = true; document.body.classList.add('touch'); }
+if (matchMedia('(pointer: coarse)').matches) useTouch();
+addEventListener('touchstart', useTouch, { once: true, passive: true });
+$('play').onclick = start;
+document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && playing) pause(); });
+addEventListener('blur', () => { if (playing) { pause(); if (document.pointerLockElement) document.exitPointerLock(); } });
+addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('keydown', e => {
+  if (!playing) return;
+  if (e.code === 'Escape') return pause();
+  if (/^(Arrow|Space)/.test(e.code)) e.preventDefault();
+  keys[e.code] = true;
+  const n = /^(?:Digit|Numpad)([1-6])$/.exec(e.code);
+  if (n) select(+n[1]);
+});
+addEventListener('keyup', e => { keys[e.code] = false; });
+addEventListener('wheel', e => { if (playing) select((selected - 1 + (e.deltaY > 0 ? 1 : 5)) % 6 + 1); }, { passive: true });
+
+const fingers = {};
+canvas.addEventListener('pointerdown', e => {
+  if (!playing) return;
+  if (e.pointerType === 'mouse') {
+    if (!document.pointerLockElement) lock();
+    if (e.button === 0) digging = true;
+    return;
+  }
+  canvas.setPointerCapture(e.pointerId);
+  fingers[e.pointerId] = { walk: e.clientX < innerWidth / 2, x0: e.clientX, y0: e.clientY, x: e.clientX, y: e.clientY };
+});
+// A second mouse button pressed while digging fires mousedown but not pointerdown.
+canvas.addEventListener('mousedown', e => { if (e.button === 2 && !isTouch) place(); });
+addEventListener('mouseup', e => { if (e.button === 0) digging = false; });
+addEventListener('mousemove', e => { if (playing && !isTouch) turn(e.movementX, e.movementY, 0.0025); });
+canvas.addEventListener('pointermove', e => {
+  const f = fingers[e.pointerId];
+  if (!f) return;
+  if (f.walk) {
+    const dx = (e.clientX - f.x0) / 45, dy = (e.clientY - f.y0) / 45, l = Math.max(1, Math.hypot(dx, dy));
+    stick.x = dx / l; stick.y = dy / l;
+    $('stick').firstElementChild.style.transform = `translate(${stick.x * 35}px, ${stick.y * 35}px)`;
+  } else turn(e.clientX - f.x, e.clientY - f.y, 0.006);
+  f.x = e.clientX; f.y = e.clientY;
+});
+function lift(e) {
+  const f = fingers[e.pointerId];
+  if (f && f.walk) { stick.x = stick.y = 0; $('stick').firstElementChild.style.transform = ''; }
+  delete fingers[e.pointerId];
+}
+canvas.addEventListener('pointerup', lift);
+canvas.addEventListener('pointercancel', lift);
+function hold(id, fn) {
+  $(id).onpointerdown = e => { e.preventDefault(); fn(true); };
+  $(id).onpointerup = $(id).onpointercancel = $(id).onpointerleave = () => fn(false);
+}
+hold('bDig', on => digging = on && playing);
+hold('bJump', on => jumping = on && playing);
+hold('bPut', on => { if (on) place(); });
+
+// ---------- Main loop ----------
+function camera() {
+  const f = look(), r = [Math.cos(me.yaw), 0, Math.sin(me.yaw)], e = [me.x, me.y + EYE, me.z];
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const near = 0.05, far = 90, k = 1 / Math.tan(0.6), kx = k * canvas.height / canvas.width;
+  const A = (far + near) / (near - far), B = 2 * far * near / (near - far), m = [];
+  for (let i = 0; i < 3; i++) m.push(kx * r[i], k * u[i], -A * f[i], f[i]);
+  m.push(-kx * dot(r, e), -k * dot(u, e), A * dot(f, e) + B, -dot(f, e));
+  return m;
+}
+function drawOutline([x, y, z]) {
+  const out = [], g = 0.004, at = (v, b) => v + (b ? 1 + g : -g);
+  for (let axis = 0; axis < 3; axis++) for (let i = 0; i < 4; i++) for (let end = 0; end < 2; end++) {
+    const c = [0, 0, 0];
+    c[axis] = end; c[(axis + 1) % 3] = i & 1; c[(axis + 2) % 3] = i >> 1;
+    out.push(at(x, c[0]), at(y, c[1]), at(z, c[2]), 0, 0, 0, 0, 0, -1);
+  }
+  bind(lineBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(out), gl.DYNAMIC_DRAW);
+  gl.drawArrays(gl.LINES, 0, 24);
+}
+let last = 0;
+function frame(now) {
+  const dt = Math.min(0.033, (now - last) / 1000);
+  last = now;
+  if (playing) move(dt);
+  target = findTarget();
+  dig(dt);
+  const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(innerWidth * dpr), h = Math.round(innerHeight * dpr);
+  if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; gl.viewport(0, 0, w, h); }
+  gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  gl.uniformMatrix4fv(uM, false, camera());
+  bind(meshBuf);
+  gl.drawArrays(gl.TRIANGLES, 0, meshCount);
+  if (target) drawOutline(target.block);
+  requestAnimationFrame(frame);
+}
+buildMesh();
+drawBar();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
