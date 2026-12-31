@@ -16,7 +16,7 @@
     font-weight: bold; text-shadow: 0 1px 3px #000; visibility: hidden; pointer-events: none; }
   #target div { width: 90px; height: 9px; background: #0008; border-radius: 5px; overflow: hidden; direction: ltr; margin-top: 3px; }
   #target i { display: block; height: 100%; background: #ffd54a; }
-  #bag { position: fixed; top: 14px; right: 14px; display: flex; gap: 8px; color: #fff; font: bold 20px "Segoe UI", Arial; }
+  #bag { position: fixed; top: 14px; right: 14px; display: flex; flex-wrap: wrap; max-width: calc(100vw - 260px); gap: 8px; color: #fff; font: bold 20px "Segoe UI", Arial; }
   #bag span { background: #10355acc; border-radius: 12px; padding: 7px 14px; }
   #bar { position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: min(8px, 1vw); direction: ltr; }
   .slot { width: min(74px, 18.4vw); height: 74px; border: 3px solid #fff4; border-radius: 14px; background: #10355acc; color: #fff;
@@ -33,7 +33,7 @@
   #quest { position: fixed; top: 142px; left: 14px; color: #fff; font: bold 16px "Segoe UI", Arial; background: #10355acc;
     border-radius: 12px; padding: 7px 14px; line-height: 1.7; }
   #quest i { display: inline-block; font-style: normal; }
-  #boss { position: fixed; top: 118px; left: 50%; transform: translateX(-50%); width: min(420px, 60vw); color: #fff; text-align: center;
+  #boss { position: fixed; top: max(118px, calc(var(--top, 70px) + 72px)); left: 50%; transform: translateX(-50%); width: clamp(230px, calc(100vw - 536px), 420px); color: #fff; text-align: center;
     font: bold 20px "Segoe UI", Arial; text-shadow: 0 1px 4px #000; visibility: hidden; pointer-events: none; }
   #boss div { height: 16px; background: #0009; border-radius: 8px; overflow: hidden; direction: ltr; margin-top: 4px; border: 2px solid #fff8; }
   #boss i { display: block; height: 100%; background: linear-gradient(#ff7a59, #d32f2f); }
@@ -54,7 +54,7 @@
   #dark { position: fixed; inset: 0; pointer-events: none; background: #05070c; opacity: 0; transition: opacity .45s; }
   #hurt { position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity .5s;
     box-shadow: inset 0 0 120px 40px #e53935; }
-  #msg { position: fixed; top: 70px; left: 50%; transform: translateX(-50%); background: #10355acc; color: #fff;
+  #msg { position: fixed; width: max-content; max-width: max(230px, calc(100vw - 536px)); text-align: center; top: max(70px, var(--top, 70px)); left: 50%; transform: translateX(-50%); background: #10355acc; color: #fff;
     padding: 9px 20px; border-radius: 20px; font-size: 19px; opacity: 0; transition: opacity .3s; pointer-events: none; }
   #menu { position: fixed; inset: 0; background: linear-gradient(#0b4d8fcc, #0b2e52dd); color: #fff; display: flex;
     flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; overflow: auto; }
@@ -67,7 +67,9 @@
     font: bold clamp(34px, 7.5vw, 66px) "Segoe UI", Arial, sans-serif; -webkit-text-stroke: 8px #a01212; paint-order: stroke fill; }
   #warn.on { visibility: visible; animation: warnBeat .5s infinite alternate; }
   @keyframes warnBeat { to { transform: scale(1.06); } }
-  #bench, #buildMenu, #chestMenu, #liftMenu { position: fixed; inset: 0; background: #0b2e52cc; color: #fff; display: none; flex-direction: column;
+  #talkMenu button { font-size: 21px; padding: 13px 26px; border: 0; border-radius: 14px; background: #4caf50; color: #fff; font-weight: bold; cursor: pointer; margin: 4px; } #talkMenu #talkLater { background: #ffffff2e; }
+  #talkFace { font-size: 74px; line-height: 1.1; } #talkText { max-width: 520px; font-size: 21px; line-height: 1.5; background: #10355acc; border-radius: 18px; padding: 14px 22px; margin: 6px 16px; white-space: pre-line; }
+  #bench, #buildMenu, #chestMenu, #liftMenu, #talkMenu { position: fixed; inset: 0; background: #0b2e52cc; color: #fff; display: none; flex-direction: column;
     align-items: center; justify-content: safe center; text-align: center; padding: 16px; overflow: auto; }
   #bench h2, #buildMenu h2, #chestMenu h2, #liftMenu h2 { font-size: 36px; margin: 0 0 4px; }
   #cards { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 12px 0; }
@@ -101,8 +103,9 @@
     color: #fff; font-size: 30px; width: 76px; height: 76px; }
   #stick { width: 120px; height: 120px; left: 20px; bottom: 110px; pointer-events: none; }
   #stick i { position: absolute; left: 35px; top: 35px; width: 50px; height: 50px; border-radius: 50%; background: #fffa; }
-  #bUse { right: 20px; bottom: 200px; } #bJump { right: 20px; bottom: 110px; }
+  #bUse { right: 20px; bottom: 200px; } #bJump { right: 20px; bottom: 110px; } #bGuard { right: 108px; bottom: 200px; } body:not(.armed) #bGuard { display: none !important; }
   #bBoat { right: 108px; bottom: 120px; width: 56px; height: 56px; font-size: 24px; }
+  .arrow { width: 54px; height: 54px; font-size: 24px; } #bLow { right: 78px; bottom: 286px; } #bHigh { right: 78px; bottom: 402px; } #bRight { right: 20px; bottom: 344px; } #bLeft { right: 136px; bottom: 344px; } #bTurn { right: 20px; bottom: 402px; } #bRoll { right: 136px; bottom: 402px; } body:not(.building) .arrow { display: none !important; }
   .touch .pad { display: block; }
   .touchHelp { display: none; } .touch .touchHelp { display: block; } .touch .keyHelp { display: none; }
   #bPause { top: 14px; left: 50%; margin-left: -24px; width: 48px; height: 48px; font-size: 20px; }
@@ -111,13 +114,22 @@
   .star { background: #ffffff14; border: 3px solid #ffffff30; border-radius: 16px; padding: 10px; text-align: center; line-height: 1.5; } .star em { display: block; font: 34px/1.2 "Segoe UI Emoji", sans-serif; filter: grayscale(1); opacity: 0.6; }
   .star b { display: block; font-size: 18px; } .star.got { background: #2575c4; border-color: #ffd54a; } .star.got em { filter: none; opacity: 1; }
   button.star { font: inherit; color: #fff; cursor: pointer; } button.star:disabled { cursor: default; } .star.worn { background: #2e8b45; } #funRow { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
-  #starsOpen, #hatsOpen, #starsBack { margin-top: 16px; font: bold 18px "Segoe UI", Arial, sans-serif; padding: 10px 22px; border: 0; border-radius: 12px; background: #ffd54a; color: #143a5e; cursor: pointer; } #starsBack { flex: none; background: #4caf50; color: #fff; }
+  #starsOpen, #hatsOpen, #kingsCall, #starsBack { margin-top: 16px; font: bold 18px "Segoe UI", Arial, sans-serif; padding: 10px 22px; border: 0; border-radius: 12px; background: #ffd54a; color: #143a5e; cursor: pointer; } #starsBack { flex: none; background: #4caf50; color: #fff; }
   #again { margin-top: 18px; font: bold 17px "Segoe UI", Arial, sans-serif; padding: 9px 20px; border: 2px solid #fff6; border-radius: 12px; background: #0000; color: #fff; cursor: pointer; }
+  #moods { position: fixed; inset: 0; overflow: hidden; pointer-events: none; direction: ltr; } #moods span { position: absolute; left: 0; top: 0; line-height: 1; font-size: 50px; font-family: "Segoe UI Emoji", "Apple Color Emoji", sans-serif; filter: drop-shadow(0 2px 3px #0008); transform-origin: 0 0; will-change: transform; }
+  #miniBox { position: fixed; right: 14px; top: var(--top, 70px); width: 132px; height: 132px; padding: 0; border: 3px solid #fffb; border-radius: 50%; overflow: hidden; background: #266eb2; cursor: pointer; touch-action: none; }
+  #mini { position: static; display: block; width: 100%; height: 100%; } #miniBox b { position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); padding: 0 8px; border-radius: 8px; background: #10355add; color: #fff; font: bold 13px/18px "Segoe UI", Arial, sans-serif; } .touch #miniBox b { display: none; }
+  #mapMenu { position: fixed; inset: 0; z-index: 20; display: none; flex-direction: column; align-items: center; justify-content: safe center; gap: 10px; box-sizing: border-box; padding: 12px; overflow: auto; background: #0b2e52; color: #fff; text-align: center; font: bold 17px "Segoe UI", Arial, sans-serif; }
+  #mapMenu h2 { font-size: 28px; margin: 0; } #chart { position: static; display: block; width: min(94vw, calc(100vh - 230px)); height: auto; border: 5px solid #e8cf9a; border-radius: 16px; box-sizing: border-box; flex: none; }
+  #mapViews { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; } #mapMenu button { font: bold 17px "Segoe UI", Arial, sans-serif; padding: 10px 16px; border: 3px solid #0000; border-radius: 12px; background: #2575c4; color: #fff; cursor: pointer; }
+  #mapViews button.on { border-color: #ffd54a; } #mapMenu #mapBack { background: #4caf50; } #mapKey { white-space: pre-wrap; line-height: 1.6; }
+  #life .guard { transition: opacity .3s; } #life .guard.off { opacity: .3; filter: grayscale(1); }
   /* Phones: smaller texts that never cover each other */
   @media (max-width: 700px), (max-height: 500px) {
     #life { top: 8px; left: 8px; font-size: 14px; padding: 5px 9px; } #life div + div { font-size: 13px; } #clock { font-size: 12px; } #clock div { width: 128px; height: 9px; } #clock i { height: 15px; top: -3px; }
     #quest { top: 104px; left: 8px; font-size: 12px; padding: 4px 9px; line-height: 1.6; }
-    #bag { top: 8px; right: 8px; font-size: 14px; gap: 4px; flex-direction: column; align-items: flex-start; } #bag span { padding: 4px 9px; }
+    #bag { top: 8px; right: 8px; font-size: 14px; gap: 4px; flex-direction: column; align-items: flex-start; flex-wrap: nowrap; max-width: none; } #bag span { padding: 4px 9px; }
+    #miniBox { right: 8px; width: 84px; height: 84px; border-width: 2px; } #mapMenu h2 { font-size: 22px; } #mapMenu button { font-size: 15px; padding: 8px 11px; } #mapMenu { font-size: 14px; gap: 7px; }
     #bPause { top: 8px; left: 55%; margin-left: 0; width: 44px; height: 44px; } #warn { padding: 0 4vw; }
     #msg { width: max-content; max-width: 90vw; font-size: 16px; padding: 7px 14px; text-align: center; }
     #teach { font-size: 15px; padding: 6px 10px; border-width: 3px; } #stopLearn { top: 8px; right: 8px; font-size: 13px; padding: 3px 5px; } .lesson #bag { top: 52px; }
@@ -125,23 +137,36 @@
     #bench h2, #buildMenu h2, #chestMenu h2, #liftMenu h2 { font-size: 26px; } .card { width: 158px; padding: 9px; font-size: 14px; } .card b { font-size: 18px; } .card em { font-size: 34px; }
     .card button, #benchBack, #buildBack { font-size: 17px; padding: 9px 16px; } .piece { width: 98px; } .big { padding: 20px 6px; } .big em { font-size: 60px; } .big small { font-size: 14px; }
   }
-  @media (max-width: 700px) and (min-height: 501px) { #boss { top: 222px; width: 80vw; font-size: 17px; } #msg { top: 266px; } #big { top: 50%; } #warn { top: 38%; } .lesson #bPause { left: 51%; } #teach { top: 106px; left: 8px; right: 100px; width: auto; transform: none; } }
+  @media (max-width: 700px) and (min-height: 501px) { #boss { top: 222px; left: calc(50% - 48px); width: calc(100vw - 116px); font-size: 17px; } #msg { top: 266px; left: calc(50% - 48px); max-width: calc(100vw - 116px); } #big { top: 50%; } #warn { top: 38%; } .lesson #bPause { left: 51%; } #teach { top: 106px; left: 8px; right: 100px; width: auto; transform: none; } }
   @media (max-height: 500px) {
     #teach { top: 58px; width: 54vw; } .lesson #msg { top: 172px; } .lesson #bag { max-height: 130px; }
-    #bag { flex-wrap: wrap; max-height: 165px; }
-    #boss { top: 60px; width: 40vw; font-size: 15px; } #boss div { height: 11px; } #msg { top: 104px; max-width: 50vw; } #big { top: 58%; font-size: 72px; } #warn { top: 38%; left: 22vw; right: 22vw; padding: 0; font-size: 36px; }
-    #bar { bottom: 8px; } .slot { height: 60px; } .slot b { font-size: 22px; line-height: 26px; } #stick { bottom: 14px; } #bUse { bottom: 104px; } #bJump { bottom: 16px; } #bBoat { bottom: 26px; }
+    #bag { flex-wrap: wrap; max-height: 165px; } #miniBox { top: 8px; right: auto; left: 186px; width: 62px; height: 62px; }
+    #mapMenu { display: none; } #chart { width: calc(100vh - 190px); min-width: 170px; } #mapMenu { gap: 5px; padding: 6px; }
+    #boss { top: 72px; width: 40vw; font-size: 15px; } #boss div { height: 11px; } #msg { top: 110px; max-width: 43vw; } .building #msg { top: 72px; max-width: 46vw; } #big { top: 58%; font-size: 72px; } #warn { top: 38%; left: 22vw; right: 22vw; padding: 0; font-size: 36px; }
+    #bar { bottom: 8px; } .slot { height: 60px; width: min(74px, 9vw); } .slot b { font-size: 22px; line-height: 26px; } #stick { bottom: 14px; } #bUse { bottom: 104px; } #bJump { bottom: 16px; } #bGuard { bottom: 104px; } #bBoat { bottom: 26px; }
+    .arrow { width: 48px; height: 48px; font-size: 20px; } #bLow { right: 246px; bottom: 80px; } #bHigh { right: 246px; bottom: 184px; } #bRight { right: 194px; bottom: 132px; } #bLeft { right: 298px; bottom: 132px; } #bTurn { right: 194px; bottom: 184px; } #bRoll { right: 298px; bottom: 184px; }
   }
+  /* A phone with the address bar open: the building arrows stand above the stick, away from the map */
+  @media (max-width: 700px) and (min-height: 501px) and (max-height: 770px) {
+    #bLow { right: auto; left: 66px; bottom: 236px; } #bLeft { right: auto; left: 8px; bottom: 292px; } #bRight { right: auto; left: 124px; bottom: 292px; } #bHigh { right: auto; left: 66px; bottom: 348px; } #bRoll { right: auto; left: 8px; bottom: 348px; } #bTurn { right: auto; left: 124px; bottom: 348px; }
+    .building #msg { top: 206px; }
+  }
+  @media (max-width: 700px) and (min-height: 501px) and (max-height: 620px) { .building #quest { display: none; } .building #msg { top: 104px; left: 92px; max-width: 172px; font-size: 13px; padding: 5px 9px; } #boss { top: 208px; } #msg { top: 254px; }
+    #quest { max-width: 172px; } #miniBox { top: 58px; right: auto; left: 184px; width: 74px; height: 74px; } }
+  @media (min-width: 701px) and (max-width: 860px) and (min-height: 501px) { #boss { top: calc(var(--top, 70px) + 96px); } }
+  @media (max-height: 480px) { #talkFace { font-size: 34px; } #talkMenu #talkName { font-size: 21px; } #talkText { font-size: 16px; line-height: 1.35; padding: 8px 16px; margin: 3px 10px; max-width: 640px; } #talkMenu button { font-size: 16px; padding: 8px 20px; margin: 2px; } }
 </style>
 </head>
 <body>
 <canvas id="c"></canvas>
+<div id="moods"></div>
 <div id="cross"></div>
 <div id="target"><span></span><div><i></i></div></div>
 <div id="bag"></div>
 <div id="life"><div></div><div></div><div id="clock"><span></span><div><i></i></div></div></div>
 <div id="quest"></div>
 <div id="boss"><span></span><div><i></i></div></div>
+<button id="miniBox" aria-label="לפתוח את המפה"><canvas id="mini" width="240" height="240"></canvas><b>M</b></button>
 <div id="hurt"></div><div id="dark"></div>
 <div id="big"></div>
 <button id="stopLearn" aria-label="לבטל את הטוטוריאל">🎓 טוטוריאל <b>✕</b></button>
@@ -150,26 +175,35 @@
 <div id="warn"></div>
 <div class="pad" id="stick"><i></i></div>
 <button class="pad" id="bUse">👊</button>
-<button class="pad" id="bJump">⬆️</button>
+<button class="pad" id="bJump">⬆️</button><button class="pad" id="bGuard">🛡️</button>
+<button class="pad arrow" id="bLeft" aria-label="שמאלה">◀️</button><button class="pad arrow" id="bRight" aria-label="ימינה">▶️</button><button class="pad arrow" id="bHigh" aria-label="למעלה">🔼</button><button class="pad arrow" id="bLow" aria-label="למטה">🔽</button>
+<button class="pad arrow" id="bTurn" aria-label="לסובב ימינה">🔄</button><button class="pad arrow" id="bRoll" aria-label="לגלגל כמו גלגל">⚙️</button>
 <button class="pad" id="bBoat" aria-label="לקרוא לסירה">⛵</button>
 <button class="pad" id="bPause">⏸️</button>
 <div id="bar"></div>
 <div id="bench"><h2 id="benchTitle"></h2><div id="benchBag"></div><div id="cards"></div><button id="benchBack">חזרה למשחק</button></div>
 <div id="buildMenu"><h2>🏗️ מה בונים?</h2><div id="buildBag"></div><div id="pieces"></div><button id="buildBack">חזרה למשחק</button></div>
+<div id="talkMenu"><div id="talkFace"></div><h2 id="talkName"></h2><div id="talkText"></div><button id="talkYes"></button><button id="talkLater">להתראות 👋</button></div>
 <div id="liftMenu"><h2>🛗 המעלית שלי</h2><div id="liftWays"></div><div id="liftInfo"></div><button id="liftBack">חזרה למשחק</button><button id="liftBreak">לפרק את המעלית ולקבל הכול בחזרה</button></div>
 <div id="chestMenu"><h2>🧰 התיבה שלי</h2><div id="chestRows"></div><div id="chestAll"><button id="chestPut">לשים הכול</button><button id="chestTake">לקחת הכול</button></div><button id="chestBack">חזרה למשחק</button><button id="chestBreak">לפרק את התיבה ולקבל הכול בחזרה</button></div>
+<div id="mapMenu"><h2 id="mapTitle"></h2><div id="mapViews"><button data-view="near">🔍 קרוב אליי</button><button data-view="island">🏝️ האי שלי</button><button data-view="world">🌍 כל האיים</button></div><canvas id="chart" width="960" height="960"></canvas><div id="mapKey"></div><button id="mapBack">חזרה למשחק</button></div>
 <div id="menu">
   <h1>🏝️ אי ההישרדות</h1>
   <ul class="keyHelp">
     <li>🖱️ מזיזים את העכבר כדי להסתכל</li>
     <li>⬆️⬇️⬅️➡️ החיצים כדי ללכת</li>
-    <li>המקש הארוך (רווח) כדי לקפוץ, ו-Shift כדי לרוץ מהר</li>
+    <li>המקש הארוך (רווח) כדי לקפוץ, ולחיצה כפולה מהירה על W כדי לרוץ</li>
+    <li>🛡️ מחזיקים Shift כדי להרים את המגן ולחסום</li>
     <li>🖱️ כפתור שמאלי בעכבר כדי לחצוב או לבנות</li>
     <li>🪄 כפתור ימני בעכבר כדי לזרוק כדור קסם, כשיש שרביט</li>
     <li>👾 יש מפלצות בכל האי! הן רודפות רק כשמתקרבים אליהן</li>
+    <li>🧱 בזמן בנייה החיצים מזיזים את מה שבונים, והולכים עם W A S D</li>
+    <li>🔄 בזמן בנייה: R מסובב ימינה, T מגלגל כמו גלגל</li>
     <li>1 מכוש &nbsp; 2 בנייה &nbsp; 3 סדנה &nbsp; 4 קשת &nbsp; 5 שרביט</li>
     <li>⛵ לוחצים על הסירה או עומדים עליה כדי לעלות. L קורא לה לבוא</li>
     <li>🕳️ ליד הכניסה בסלעים לוחצים על E כדי לרדת מתחת לאדמה</li>
+    <li>🏕️ במחנה גרים אנשים שנותנים משימות. E כדי לדבר איתם</li>
+    <li>🗺️ לוחצים על M כדי לפתוח את המפה</li>
     <li>0 פעמיים: מתחילים הכול מחדש</li>
     <li>Esc כדי לעצור</li>
   </ul>
@@ -181,11 +215,13 @@
     <li>⬆️ קופצים, וגם יורדים מהסירה</li>
     <li>⛵ קוראים לסירה לבוא למים הקרובים</li>
     <li>🕳️ ליד הכניסה בסלעים לוחצים על 👊 כדי לרדת מתחת לאדמה</li>
-    <li>🔨 בסדנה בונים כלים חזקים</li>
+    <li>🛡️ בונים מגן בסדנה, ומחזיקים את הכפתור 🛡️ כדי לחסום</li>
+    <li>🏕️ במחנה גרים אנשים שנותנים משימות. 👊 כדי לדבר איתם</li>
+    <li>🗺️ לוחצים על המפה הקטנה כדי לפתוח מפה גדולה</li>
     <li>👾 יש מפלצות בכל האי! הן רודפות רק כשמתקרבים אליהן</li>
   </ul>
   <div id="menuRow"><button id="play">🔊 שחק עם קול</button><button id="playQuiet">🔇 שחק בלי קול</button></div>
-  <div id="funRow"><button id="starsOpen">⭐ ההישגים שלי</button><button id="hatsOpen">🎩 כובעים</button></div>
+  <div id="funRow"><button id="starsOpen">⭐ ההישגים שלי</button><button id="hatsOpen">🎩 כובעים</button><button id="kingsCall">👑 לזמן 10 מלכים</button></div>
   <button id="again">🔄 להתחיל הכול מחדש</button>
 </div>
 <div id="starMenu"><h2 id="starTitle"></h2><div id="starList"></div><button id="starsBack">חזרה</button></div>
@@ -193,7 +229,7 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const canvas = $('c'), menu = $('menu');
-const gl = canvas.getContext('webgl2', { antialias: true });
+const gl = canvas.getContext('webgl2', { antialias: false });
 if (!gl) menu.innerHTML = '<h1>המשחק לא נפתח בדפדפן הזה</h1><p>כדאי לקרוא לסבא 🙂</p>';
 
 // ---------- Small math helpers ----------
@@ -241,11 +277,25 @@ function shape(x, z, land) {
 function smallHeight(x, z) { // the island as it was before it grew
   return shape(x, z, 1 - smooth(0.6, 1, Math.hypot(x, z) / 150 + (noise(x / 38 + 9, z / 38) - 0.5) * 0.28));
 }
-function rawHeight(x, z) {
+function hillyHeight(x, z) { // the island before it had meadows
   const r = Math.hypot(x, z) / 1060 + (noise(x / 190 + 9, z / 190) - 0.5) * 0.12 + (noise(x / 45 + 9, z / 45) - 0.5) * 0.03;
   let land = 1 - smooth(0.68, 0.95, r);
   if (z < -70 && Math.abs(x) < 260) { const bend = Math.max(0, RIVER.z + 15 - z); land *= smooth(20, 46 + bend * 0.02, Math.hypot(x - RIVER.x - Math.sin(bend / 260) * bend * 0.06, Math.max(0, z - RIVER.z - 15))); }
   return shape(x, z, land);
+}
+const MEADOWS = []; // flat places, good for building
+for (const [x, z, r] of [[-30, -18, 17], [-64, 60, 32], [72, -64, 30], [92, 80, 36], [-98, -66, 32], ...Array.from({ length: 44 }, (_, i) => { const a = hash(i, 501) * 6.283, d = 190 + hash(i, 502) * 600; return [Math.cos(a) * d, Math.sin(a) * d, 34 + hash(i, 503) * 34]; })]) {
+  let y = 0, low = 99; for (let i = 0; i < 12; i++) { const h = hillyHeight(x + Math.cos(i * 0.524) * r * (i % 2 ? 0.9 : 0.4), z + Math.sin(i * 0.524) * r * (i % 2 ? 0.9 : 0.4)); y += h / 12; low = Math.min(low, h); }
+  if (low > 1.3 && !MEADOWS.some(m => Math.hypot(m.x - x, m.z - z) < m.r + r + 14)) MEADOWS.push({ x, z, r, y });
+}
+const meadowAt = (x, z) => MEADOWS.find(m => Math.abs(x - m.x) < m.r && Math.abs(z - m.z) < m.r && Math.hypot(x - m.x, z - m.z) < m.r);
+function rawHeight(x, z) {
+  const h = hillyHeight(x, z);
+  for (const m of MEADOWS) if (Math.abs(x - m.x) < m.r * 1.5 && Math.abs(z - m.z) < m.r * 1.5) {
+    const d = Math.hypot(x - m.x, z - m.z) / m.r + (noise(x / 14 + 7, z / 14) - 0.5) * 0.16, k = 1 - smooth(0.80, 1.40, d);
+    if (k > 0) return h + (m.y + noise(x / 11, z / 11) * 0.18 - h) * k;
+  }
+  return h;
 }
 function tileAt(i, j) {
   const k = j * TILES + i;
@@ -299,6 +349,10 @@ function keepInCave(o, body) {
     const gx = caveEdge(o.x + 0.05, o.z) - caveEdge(o.x - 0.05, o.z), gz = caveEdge(o.x, o.z + 0.05) - caveEdge(o.x, o.z - 0.05), l = Math.hypot(gx, gz) || 1;
     o.x += gx / l * miss; o.z += gz / l * miss;
   }
+}
+function heightBefore(x, z) { // the same, on the island without meadows
+  const g = (a, b) => hillyHeight(Math.floor(x / STEP) * STEP + a * STEP, Math.floor(z / STEP) * STEP + b * STEP), box = [g(0, 0), g(1, 0), g(0, 1), g(1, 1)];
+  return heightIn(box, 1, x / STEP - Math.floor(x / STEP), z / STEP - Math.floor(z / STEP));
 }
 function groundAt(wx, wz) {
   if (wz > DOWN - 200) return heightIn(underHeights, N, (wx + HALF) / STEP, (wz - DOWN + HALF) / STEP);
@@ -368,7 +422,11 @@ function pineTree(rows, spokes, parts) { // rings of hanging branches full of ne
       for (let p = 0; p < parts; p++) for (const sgn of [-1, 1]) {
         const q0 = 0.16 + p / parts * 0.80, q1 = Math.min(1.06, q0 + 1.25 / parts), A = spine(q0), B = spine(q1), w = (0.40 * (1 - q0 * 0.72)) * l * (parts > 4 ? 0.46 : 0.62) + 0.05, tip = q0 * 0.7 + 0.3 * t, col = lo.map((v, z) => (v + (hi[z] - v) * tip) * m), n = norm([dir[0] * 0.55 + side[0] * sgn * 0.3, 0.8, dir[1] * 0.55 + side[1] * sgn * 0.3]);
         const T = [B[0] + side[0] * sgn * w, B[1] - w * 0.38, B[2] + side[1] * sgn * w];
-        o.push(...A, ...n, ...col.map(v => v * 0.6), ...B, ...n, ...col, ...T, ...n, ...col.map(v => v * 1.15));
+        if (parts > 4) for (let i = 0; i < 4; i++) { // up close: thin needles, each a little different
+          const mixed = (a0, b0, u) => a0.map((v, z) => v + (b0[z] - v) * u), g = 0.72 + hash(r * 9 + p, j * 5 + i + sgn) * 0.5, P = mixed(A, B, i / 4), Q = mixed(A, B, i / 4 + 0.15), reach = 0.62 + hash(i + p * 3, j + r) * 0.38;
+          const E = [P[0] + (T[0] - A[0]) * reach, P[1] + (T[1] - A[1]) * reach - 0.02 * i, P[2] + (T[2] - A[2]) * reach];
+          o.push(...P, ...n, ...col.map(v => v * 0.55 * g), ...Q, ...n, ...col.map(v => v * 0.8 * g), ...E, ...n, ...col.map(v => v * 1.2 * g));
+        } else o.push(...A, ...n, ...col.map(v => v * 0.6), ...B, ...n, ...col, ...T, ...n, ...col.map(v => v * 1.15));
       }
     }
   }
@@ -394,6 +452,13 @@ function hide(out, rings, hi, lo, A = 12, lump = 0, ribs = 0) {
 }
 const bone = (out, line, col, A = 6) => { for (let i = 0; i + 1 < line.length; i++) limb(out, line[i].slice(0, 3), line[i][3], line[i + 1].slice(0, 3), line[i + 1][3], col, A); return out; }; // a bent horn, tooth or claw
 // A monster is built from parts that move: body, head, jaw, arms and legs. It looks to -z.
+function cut(data, y, over, lower) { // one half of an arm or a leg. Both halves keep a little around the joint, so no gap shows when it bends
+  const o = [];
+  for (let i = 0; i < data.length; i += 27) { const mid = (data[i + 1] + data[i + 10] + data[i + 19]) / 3; if (lower ? mid < y + over : mid > y - over) for (let j = 0; j < 27; j++) o.push(data[i + j]); }
+  return o;
+}
+const stretch = (data, x, y, z) => data.map((v, i) => i % 9 === 0 ? v * x : i % 9 === 1 ? v * y : i % 9 === 2 ? v * z : v);
+const bendAt = (x, y, z, ang) => chain(move3(x, y, z), tiltX(ang), move3(-x, -y, -z));
 function monsterParts({ skin, dark, eye, bulk = 1, head = 1, snout = 1, horns = 0, spikes = 0, tusks = 0, eyes = 1, ears = 0, crown = 0, ice = 0 }) {
   const HORN = ice ? [0.70, 0.88, 0.98] : [0.30, 0.26, 0.22], TOOTH = [0.80, 0.74, 0.58], CLAW = ice ? [0.62, 0.84, 0.96] : [0.13, 0.11, 0.10], MOUTH = [0.14, 0.03, 0.035], b = bulk;
   // The body, from the hips up. Its ribs show and its back is bent
@@ -405,7 +470,7 @@ function monsterParts({ skin, dark, eye, bulk = 1, head = 1, snout = 1, horns = 
     if (ice || b > 1.3) for (const x of [-1, 1]) bone(body, [[x * 0.13 * b, y, z - 0.05, 0.022], [x * 0.20 * b, y + l * 0.7, z + l * 0.55, 0.001]], HORN, 5);
   }
   // The head: a long skull, deep eyes and many teeth
-  const k = head * (b > 1.3 ? 1.08 : 1), H = v => v * k, n = snout, face = [];
+  const k = head * (b > 1.3 ? 1.08 : 1), H = v => v * k, n = snout, face = [], eyesOut = [], brow = {}, lid = [], tongue = []; // brows, eyelids, eyes and tongue move on their own, so a monster can make faces
   blob(face, [0, H(0.09), H(-0.06)], [H(0.140), H(0.135), H(0.175)], skin, dark, 2.2, 0.05, 14, 10);
   blob(face, [0, H(0.025), H(-0.20 * n)], [H(0.088), H(0.055), H(0.125 * n)], skin, dark, 2.4, 0.05, 12, 8);
   for (const x of [-1, 1]) {
@@ -413,10 +478,11 @@ function monsterParts({ skin, dark, eye, bulk = 1, head = 1, snout = 1, horns = 
     for (let e = 0; e < eyes; e++) {
       const r = e ? 0.62 : 1, ex = H(x * (e === 0 ? 0.066 : e === 1 ? 0.112 : e === 2 ? 0.040 : 0.095)), ey = H(e === 0 ? 0.098 : e === 1 ? 0.135 : e === 2 ? 0.168 : 0.188), ez = H(e === 0 ? -0.190 : e === 1 ? -0.150 : e === 2 ? -0.178 : -0.135);
       blob(face, [ex, ey, ez], [H(0.047 * r), H(0.034 * r), H(0.034)], [0.03, 0.02, 0.025], [0.03, 0.02, 0.025], 2, 0, 10, 6);
-      blob(face, [ex, ey - H(0.003), ez - H(0.021)], [H(0.021 * r), H(0.013 * r), H(0.017)], eye, eye, 2, 0, 8, 5);
-      if (!e) blob(face, [ex, ey - H(0.003), ez - H(0.0345)], [H(0.0045), H(0.012), H(0.006)], [0.02, 0.01, 0.01], [0.02, 0.01, 0.01], 2, 0, 6, 4); // a slit like a cat's eye
+      blob(eyesOut, [ex, ey - H(0.003) - H(0.095), ez - H(0.021)], [H(0.023 * r), H(0.016 * r), H(0.017)], eye, eye, 2, 0, 8, 5);
+      if (!e) blob(eyesOut, [ex, ey - H(0.003) - H(0.095), ez - H(0.0345)], [H(0.0050), H(0.014), H(0.006)], [0.02, 0.01, 0.01], [0.02, 0.01, 0.01], 2, 0, 6, 4); // a slit like a cat's eye
+      if (!e) blob(lid, [ex, H(-0.036), ez - H(0.012)], [H(0.050), H(0.036), H(0.044)], skin, dark, 2, 0, 10, 6); // hangs from its top edge
     }
-    limb(face, [x * H(0.016), H(0.104), H(-0.232)], H(0.020), [x * H(0.128), H(0.158), H(-0.150)], H(0.024), dark, 7); // angry brows
+    limb(brow[x] = [], [x * H(-0.056), H(-0.027), H(-0.043)], H(0.022), [x * H(0.056), H(0.027), H(0.039)], H(0.026), dark, 7); // brows, angry when nothing turns them
     blob(face, [x * H(0.024), H(0.052), H(-0.200 * n - 0.112 * n)], [H(0.010), H(0.013), H(0.012)], [0.03, 0.02, 0.02], [0.03, 0.02, 0.02], 2, 0, 6, 4);
     if (ears) bone(face, [[x * H(0.120), H(0.130), H(0.0), H(0.036)], [x * H(0.190), H(0.215), H(0.05), H(0.026)], [x * H(0.225), H(0.315), H(0.13), 0.001]], dark, 7);
     if (horns === 1) bone(face, [[x * H(0.085), H(0.180), H(-0.06), H(0.034)], [x * H(0.135), H(0.265), H(-0.04), H(0.026)], [x * H(0.150), H(0.345), H(-0.09), H(0.014)], [x * H(0.135), H(0.395), H(-0.15), 0.001]], HORN, 8);
@@ -441,6 +507,8 @@ function monsterParts({ skin, dark, eye, bulk = 1, head = 1, snout = 1, horns = 
     for (let i = 0; i < 5; i++) { const t = i / 4, tx = x * H(0.022 + Math.sin(t * 1.5) * 0.044), tz = H(-0.13 * n - 0.118 * n * Math.cos(t * 1.6)); limb(jaw, [tx, H(-0.016), tz], H(0.009), [tx, H(0.020 + hash(i, 35) * 0.016), tz], 0.0008, TOOTH, 5); }
     if (tusks) bone(jaw, [[x * H(0.070), H(-0.020), H(-0.205 * n), H(0.020)], [x * H(0.105), H(0.030), H(-0.245 * n), H(0.015)], [x * H(0.108), H(0.105), H(-0.250 * n), 0.001]], TOOTH, 7);
   }
+  blob(tongue, [0, H(0.004), H(-0.15 * n)], [H(0.034), H(0.010), H(0.120 * n)], [0.62, 0.13, 0.16], [0.42, 0.07, 0.10], 2, 0, 10, 5);
+  blob(tongue, [0, H(0.001), H(-0.235 * n)], [H(0.029), H(0.010), H(0.060 * n)], [0.66, 0.15, 0.18], [0.42, 0.07, 0.10], 2, 0, 8, 5);
   // Long thin arms with claws, and legs that bend back like an animal's
   const arm = x => {
     const w = 0.6 + 0.4 * b + (b > 1.3 ? 0.25 : 0), o = hide([], [[x * 0.02, -0.70, -0.07, 0.012, 0.012, 0.2], [x * 0.02, -0.67, -0.065, 0.036 * w, 0.024 * w, 0.4], [x * 0.03, -0.60, -0.04, 0.030 * w, 0.026 * w, 0.5], [x * 0.05, -0.48, 0.02, 0.044 * w, 0.045 * w, 0.7], [x * 0.065, -0.37, 0.055, 0.036 * w, 0.040 * w, 0.9], [x * 0.055, -0.33, 0.055, 0.041 * w, 0.044 * w, 0.8], [x * 0.03, -0.18, 0.02, 0.058 * w, 0.058 * w, 0.8], [x * 0.01, -0.04, 0, 0.066 * w, 0.070 * w, 0.9], [0, 0.05, 0, 0.02, 0.02, 0.9]], skin, dark, 10, 0.08);
@@ -453,7 +521,8 @@ function monsterParts({ skin, dark, eye, bulk = 1, head = 1, snout = 1, horns = 
     for (let i = -1; i < 2; i++) { bone(o, [[i * 0.026 * w, -0.565, -0.04, 0.022 * w], [i * 0.050 * w, -0.575, -0.125 * w, 0.017 * w]], dark, 6); bone(o, [[i * 0.050 * w, -0.572, -0.120 * w, 0.014 * w], [i * 0.062 * w, -0.592, -0.205 * w, 0.0008]], CLAW, 5); }
     return o;
   };
-  return { body, head: face, jaw, arm: arm(-1), armR: arm(1), leg: leg(-1), legR: leg(1) };
+  return { body, head: face, eyes: eyesOut, brow: brow[-1], browR: brow[1], lid, tongue, jaw, arm: cut(arm(-1), -0.35, 0.05), armR: cut(arm(1), -0.35, 0.05), leg: cut(leg(-1), -0.36, 0.05), legR: cut(leg(1), -0.36, 0.05),
+    fore: cut(arm(-1), -0.35, 0.05, true), foreR: cut(arm(1), -0.35, 0.05, true), shin: cut(leg(-1), -0.36, 0.05, true), shinR: cut(leg(1), -0.36, 0.05, true) };
 }
 function boulder(out, [cx, cy, cz], [rx, ry, rz], seed, A = 18, B = 12) { // a ball with flat broken sides
   const cuts = Array.from({ length: 11 }, (_, i) => { const y = hash(i, seed) * 1.7 - 0.7, a = hash(i, seed + 1) * 6.283, w = Math.sqrt(Math.max(0, 1 - y * y)); return [Math.cos(a) * w, y, Math.sin(a) * w, 0.62 + hash(i, seed + 2) * 0.24]; });
@@ -545,11 +614,11 @@ const PIECES = {
   chest:       { t: 'chest', mat: 'wood', icon: '🧰', name: 'תיבה', wood: 20, stone: 0, group: 'לבית' },
   lamp:        { t: 'lamp', mat: 'wood', icon: '💡', name: 'מנורה', wood: 5, stone: 10, group: 'לבית' },
   tramp:       { t: 'tramp', mat: 'wood', icon: '🤸', name: 'טרמפולינה', wood: 25, stone: 0, group: 'כיף', tip: 'עולים עליה וקופצים גבוה!' },
-  cabin:       { t: 'cabin', mat: 'wood', icon: '🧍', name: 'מעלית לאנשים', wood: 30, stone: 20, group: 'לבית', tip: 'יורדת מתחת לאדמה וחוזרת' },
+  cabin:       { t: 'cabin', mat: 'wood', icon: '🧍', name: 'מעלית לאנשים', wood: 30, stone: 20, group: 'אוטומציה', tip: 'יורדת מתחת לאדמה וחוזרת' },
+  lift:        { t: 'lift', mat: 'wood', icon: '🛗', name: 'מעלית לחומרים', wood: 20, stone: 0, iron: 5, group: 'אוטומציה', tip: 'כחול: לא מחוברת. ירוק: מחוברת!' },
   boat:        { t: 'boat', mat: 'wood', icon: '⛵', name: 'סירה מהירה', wood: 40, stone: 10, group: 'לים' },
-  belt:        { t: 'belt', mat: 'wood', icon: '⏩', name: 'מסוע', wood: 5, stone: 5, iron: 1, copper: 1, group: 'אוטומציה' },
+  belt:        { t: 'belt', mat: 'wood', icon: '⏩', name: 'מסוע', wood: 5, stone: 5, iron: 1, copper: 1, group: 'אוטומציה', tip: 'כחול: לא מחובר. ירוק: מחובר!' },
   box:         { t: 'box', mat: 'wood', icon: '📦', name: 'ארגז', wood: 30, stone: 0, iron: 5, group: 'אוטומציה' },
-  lift:        { t: 'lift', mat: 'wood', icon: '🛗', name: 'מעלית', wood: 20, stone: 0, iron: 5, group: 'אוטומציה', tip: 'מחברים אותה למסוע או לארגז' },
   turret:      { t: 'turret', mat: 'wood', icon: '🗼', name: 'מגדל הגנה', wood: 30, stone: 60, iron: 10, copper: 5, group: 'אוטומציה' },
 };
 // Monster levels. They live on the first island and under it. A new level joins on the night given in "from".
@@ -801,7 +870,7 @@ const shapes = {
   orb: () => blob([], [0, 0, 0], [0.32, 0.32, 0.32], [1.6, 1, 0.3], [1.6, 1, 0.3], 2, 0, 9, 6),
   belt() { // conveyor, moves towards -z
     const o = box([], [-1.2, -0.10, -1.5], [1.2, 0, 1.5], [0.24, 0.27, 0.34]);
-    for (const x of [-1.32, 1.32]) box(o, [x - 0.12, -0.22, -1.5], [x + 0.12, 0.10, 1.5], [0.98, 0.72, 0.18]);
+    for (const x of [-1.32, 1.32]) box(o, [x - 0.12, -0.22, -1.5], [x + 0.12, 0.10, 1.5], [1, 1, 1]);
     return o;
   },
   arrow: () => [[-0.55, 0.02, 0.3], [0.55, 0.02, 0.3], [0, 0.02, -0.35]].flatMap(p => [...p, 0, 1, 0, 1, 0.86, 0.3]),
@@ -884,10 +953,10 @@ const shapes = {
     return box(o, [0.90, 1.15, 0.2], [0.98, 1.5, 0.42], gold);
   },
   lift() {
-    const o = box([], [-0.95, 0, -0.95], [0.95, 0.16, 0.95], [0.42, 0.48, 0.60]);
-    for (const x of [-0.82, 0.82]) for (const z of [-0.82, 0.82]) box(o, [x - 0.09, 0, z - 0.09], [x + 0.09, 2.7, z + 0.09], [0.30, 0.36, 0.50]);
-    for (const q of [-0.82, 0.82]) { box(o, [-0.9, 2.55, q - 0.09], [0.9, 2.75, q + 0.09], [1.0, 0.76, 0.25]); box(o, [q - 0.09, 2.55, -0.9], [q + 0.09, 2.75, 0.9], [1.0, 0.76, 0.25]); }
-    return box(o, [-0.6, 0.16, -0.6], [0.6, 0.24, 0.6], [0.20, 0.66, 0.66]);
+    const o = box([], [-0.95, 0, -0.95], [0.95, 0.16, 0.95], [0.62, 0.66, 0.72]);
+    for (const x of [-0.82, 0.82]) for (const z of [-0.82, 0.82]) box(o, [x - 0.09, 0, z - 0.09], [x + 0.09, 2.7, z + 0.09], [0.95, 0.95, 0.95]);
+    for (const q of [-0.82, 0.82]) { box(o, [-0.9, 2.55, q - 0.09], [0.9, 2.75, q + 0.09], [1, 1, 1]); box(o, [q - 0.09, 2.55, -0.9], [q + 0.09, 2.75, 0.9], [1, 1, 1]); }
+    return box(o, [-0.6, 0.16, -0.6], [0.6, 0.24, 0.6], [0.30, 0.32, 0.36]);
   },
   box() {
     const o = box([], [-0.85, 0, -0.85], [0.85, 1.1, 0.85], PLANK);
@@ -950,7 +1019,7 @@ const shapes = {
   },
   // Character: each part hangs from its own joint
   body() {
-    const coat = [0.72, 0.34, 0.12], coat2 = [0.56, 0.24, 0.09], bag = [0.14, 0.36, 0.36], bag2 = [0.09, 0.24, 0.25], strap = [0.10, 0.18, 0.19];
+    const coat = [0.50, 0.27, 0.13], coat2 = [0.40, 0.20, 0.09], bag = [0.14, 0.36, 0.36], bag2 = [0.09, 0.24, 0.25], strap = [0.10, 0.18, 0.19];
     const o = blob([], [0, 0.34, 0], [0.265, 0.37, 0.165], coat, coat2, 2.9, 0, 20, 14);
     blob(o, [0, 0.55, 0], [0.285, 0.115, 0.145], coat, coat2, 2.3, 0, 18, 10); // shoulders
     blob(o, [0, 0.0, 0], [0.235, 0.13, 0.165], [0.15, 0.22, 0.36], [0.11, 0.17, 0.29], 2.8, 0, 18, 9);
@@ -985,9 +1054,9 @@ const shapes = {
     return o;
   },
   arm() {
-    const coat = [0.70, 0.33, 0.12], coat2 = [0.55, 0.24, 0.09], skin = [0.86, 0.64, 0.49], shade = [0.74, 0.52, 0.39];
+    const coat = [0.49, 0.26, 0.13], coat2 = [0.41, 0.21, 0.10], skin = [0.86, 0.64, 0.49], shade = [0.74, 0.52, 0.39];
     const o = blob([], [0, -0.06, 0], [0.084, 0.105, 0.086], coat, coat2, 2.3, 0, 14, 9);
-    limb(o, [0, -0.04, 0], 0.080, [0, -0.38, 0], 0.062, coat2, 14); blob(o, [0, -0.375, 0], [0.070, 0.028, 0.070], coat, coat2, 2.6, 0, 14, 6);
+    limb(o, [0, -0.04, 0], 0.080, [0, -0.21, 0], 0.071, coat2, 14); blob(o, [0, -0.21, 0], [0.072, 0.070, 0.073], coat2, coat2, 2, 0, 14, 9); limb(o, [0, -0.21, 0], 0.071, [0, -0.38, 0], 0.062, coat2, 14); blob(o, [0, -0.375, 0], [0.070, 0.028, 0.070], coat, coat2, 2.6, 0, 14, 6);
     blob(o, [0, -0.455, 0], [0.052, 0.072, 0.038], skin, shade, 2.4, 0, 12, 8);
     for (let i = 0; i < 4; i++) limb(o, [0.0, -0.49, -0.036 + i * 0.024], 0.012, [0.012, -0.55, -0.038 + i * 0.025], 0.009, shade, 5);
     return limb(o, [0, -0.43, -0.036], 0.014, [0.0, -0.485, -0.066], 0.010, skin, 5);
@@ -1060,11 +1129,12 @@ const NOISE = `
 const VERT = `
   layout(location=0) in vec3 aPos; layout(location=1) in vec3 aNor; layout(location=2) in vec3 aCol;
   layout(location=3) in mat4 iM; layout(location=7) in vec3 iTint;
-  uniform mat4 uView, uSun; uniform float uTime, uWind; uniform highp int uMat; uniform vec3 uEye; uniform float uFade;
+  uniform mat4 uView, uSun; uniform float uTime, uWind; uniform highp int uMat; uniform vec3 uEye, uMe; uniform float uFade;
   out vec3 vPos, vNor, vCol, vLoc; out vec2 vTurn; out vec4 vSun; invariant gl_Position;
   void main() {
     vec4 p = iM * vec4(aPos * (uFade > 0.0 ? smoothstep(uFade, uFade * 0.72, distance(iM[3].xz, uEye.xz)) : 1.0), 1.0);
     p.xz += uWind * max(0.0, aPos.y) * vec2(sin(uTime * 1.6 + p.x * 0.4 + p.z * 0.3), cos(uTime * 1.3 + p.z * 0.4));
+    if (uWind > 0.1 && uWind < 0.2) { vec2 away = p.xz - uMe.xz; float d = length(away); float press = smoothstep(1.0, 0.25, d) * step(abs(p.y - uMe.y + 1.6), 1.2) * max(0.0, aPos.y); p.xz += away / max(d, 0.05) * press * 0.7; p.y -= press * 0.6; } // grass bends under the feet
     if (uWind > 0.1) p.y -= 1.2 * smoothstep(2.0, 1.1, distance(p.xz, uEye.xz));
     vPos = p.xyz; vNor = mat3(iM) * aNor; vCol = aCol * iTint;
     vTurn = normalize(iM[0].xz + vec2(1e-5, 0.0)); // which way the model is turned
@@ -1107,16 +1177,16 @@ const depthProg = program(`
 // uMode: 0 objects, 1 island ground, 2 sea, 3 see-through building preview
 const mainProg = program(VERT, `
   in vec3 vPos, vNor, vCol, vLoc; in vec2 vTurn; in vec4 vSun; uniform highp int uMat; out vec4 color;
-  uniform highp sampler2DShadow uShadow; uniform vec3 uEye, uLight, uMe, uFog; uniform float uTime, uNight, uSunPow; uniform int uMode, uBiome, uLampCount; uniform vec3 uLamps[8];
+  uniform highp sampler2DShadow uShadow; uniform vec3 uEye, uLight, uMe, uFog; uniform float uTime, uNight, uSunPow, uWet; uniform int uMode, uBiome, uLampCount; uniform vec3 uLamps[8];
   ${NOISE}
   vec3 turned(vec3 v) { return vec3(vTurn.x * v.x - vTurn.y * v.z, v.y, vTurn.y * v.x + vTurn.x * v.z); }
   vec3 bump(vec3 n, vec3 slope) { return normalize(n - slope + n * dot(slope, n)); } // small light and shadow on every roughness
-  float ripple(vec2 p) { return soft(p * 0.32 + uTime * 0.32) + soft(p * 0.75 - uTime * 0.40) * 0.45 + soft(p * 1.9 + vec2(uTime * 0.7, -uTime * 0.5)) * 0.18; }
+  float ripple(vec2 p) { return soft(p * 0.32 + uTime * 0.32) + soft(p * 0.75 - uTime * 0.40) * 0.45 + soft(p * 1.9 + vec2(uTime * 0.7, -uTime * 0.5)) * 0.18 + soft(p * 4.6 + vec2(-uTime * 0.9, uTime * 0.6)) * 0.07; }
   void main() {
     vec3 n = normalize(vNor), eye = normalize(uEye - vPos), c = vCol;
     float far = distance(uEye, vPos), alpha = 1.0;
     float brush = soft(vPos.xz * 0.9 + vPos.y * 0.6) * 0.6 + soft(vPos.xz * 3.1 - vPos.y * 1.7) * 0.4;
-    float near = smoothstep(55.0, 8.0, far), blades = 0.5, grit = 0.5, shine = 0.0, leafy = 0.0, ember = 0.0; vec3 rough = vec3(0.0); // far away the small details melt together
+    float near = smoothstep(55.0, 8.0, far), blades = 0.5, grit = 0.5, shine = 0.0, leafy = 0.0, ember = 0.0, velvet = 0.0; vec3 rough = vec3(0.0); // far away the small details melt together
     if (uMode == 1) {
       float patch_ = soft(vPos.xz * 0.07) * 0.6 + soft(vPos.xz * 0.23 + 9.0) * 0.4;
       blades = soft(vPos.xz * 7.0) * 0.45 + soft(vPos.zx * vec2(23.0, 17.0)) * 0.35 + soft(vPos.xz * 47.0) * 0.20;
@@ -1129,10 +1199,15 @@ const mainProg = program(VERT, `
       float bare = smoothstep(0.60, 0.72, soft(vPos.xz * 0.19 + 31.0) * 0.72 + grit * 0.28); // some earth between the grass
       c = mix(c, vec3(0.42, 0.31, 0.20) * (0.65 + 0.7 * grit), bare * 0.75);
       vec3 cliff = mix(vec3(0.33, 0.29, 0.26), vec3(0.62, 0.56, 0.49), smoothstep(0.25, 0.75, layers)) * (0.75 + 0.5 * grit);
+      float dry = smoothstep(0.50, 0.78, soft(vPos.xz * 0.045 + 60.0) * 0.65 + soft(vPos.xz * 0.5 + 20.0) * 0.35);
+      c = mix(c, vec3(0.40, 0.36, 0.17) * (0.55 + 0.9 * blades), dry * 0.55 * (1.0 - bare)); // sun-dried grass
+      float pebble = smoothstep(0.80, 0.86, soft(vPos.xz * 15.0 + 12.0)) * bare * near;
+      c = mix(c, vec3(0.47, 0.44, 0.40) * (0.6 + 0.7 * grit), pebble);
       float rocky = smoothstep(0.82, 0.70, n.y + (blades - 0.5) * 0.12);
       c = mix(c, cliff, rocky);
       rough = steps_ * rocky;
-      vec3 beach = vec3(0.86, 0.75, 0.55) * (0.80 + 0.35 * grit);
+      if (far < 45.0 && uBiome == 0) { float g0 = soft(vPos.xz * 4.2); rough += vec3(soft(vPos.xz * 4.2 + vec2(0.35, 0.0)) - g0, 0.0, soft(vPos.xz * 4.2 + vec2(0.0, 0.35)) - g0) * (0.55 + 0.7 * bare) * (1.0 - rocky); } // lumps of earth
+      vec3 beach = vec3(0.70, 0.60, 0.45) * (0.66 + 0.55 * grit) * (0.88 + 0.24 * soft(vPos.xz * 1.1));
       if (uBiome == 1) {
         c = mix(vec3(0.11, 0.095, 0.10), vec3(0.34, 0.26, 0.24), patch_ * 0.4 + layers * 0.6) * (0.65 + 0.7 * grit);
         beach = vec3(0.24, 0.21, 0.22) * (0.7 + 0.6 * grit); rough = steps_;
@@ -1155,7 +1230,7 @@ const mainProg = program(VERT, `
       float depth = vCol.x, wave = soft(vPos.xz * 0.35 + uTime * 0.35) + soft(vPos.xz * 0.6 - uTime * 0.28);
       float h0 = ripple(vPos.xz), calm = 1.0 / (1.0 + far * 0.018);
       n = normalize(vec3((h0 - ripple(vPos.xz + vec2(0.25, 0.0))) * 1.5 * calm, 1.0, (h0 - ripple(vPos.xz + vec2(0.0, 0.25))) * 1.5 * calm));
-      c = mix(vec3(0.13, 0.41, 0.41), vec3(0.015, 0.15, 0.27), smoothstep(0.0, 5.5, depth));
+      c = mix(vec3(0.17, 0.37, 0.35), vec3(0.02, 0.12, 0.19), smoothstep(0.0, 5.0, depth));
       c += vec3(0.02, 0.10, 0.10) * smoothstep(0.7, 1.3, h0);
       float lace = 0.35 + 0.65 * smoothstep(0.35, 0.65, soft(vPos.xz * 4.0 + uTime * 0.3));
       float foam = smoothstep(0.32, 0.0, depth + sin(uTime * 1.2 + wave * 3.0) * 0.18) * lace + smoothstep(1.50, 1.62, wave) * 0.22 * lace;
@@ -1165,9 +1240,15 @@ const mainProg = program(VERT, `
     if (uMode == 0) {
       vec3 q = vLoc; float hi = max(c.r, max(c.g, c.b)), lo = min(c.r, min(c.g, c.b));
       bool glow = hi > 1.15;
-      if (uMat == 6) { leafy = 1.0; }
+      if (uMat == 12) {
+        float skin = step(0.6, c.r) * step(0.60, c.g / c.r) * step(c.g / c.r, 0.85) * step(c.b / c.r, 0.70);
+        vec4 fold = hill(q * vec3(6.0, 9.0, 6.0)), weave = far < 12.0 ? hill(q * 60.0) : vec4(0.0, 0.0, 0.0, 0.5);
+        c *= mix(0.62 + 0.40 * fold.w + 0.28 * weave.w, 0.94 + 0.10 * weave.w, skin);
+        rough = turned(fold.xyz * mix(0.42, 0.04, skin) + weave.xyz * mix(0.16, 0.04, skin)); shine = mix(0.03, 0.10, skin); velvet = skin;
+      } else if (uMat == 6) { leafy = 1.0; c *= mix(vec3(1.0), vec3(1.10, 0.92, 0.72), smoothstep(0.50, 0.78, soft(vPos.xz * 0.045 + 60.0) * 0.65 + soft(vPos.xz * 0.5 + 20.0) * 0.35)); }
       else if (uMat == 5 && c.g > c.r * 1.12 && c.g > c.b * 1.08) { // real leaves
         c *= vec3(0.62, 0.52, 0.42) * (0.84 + 0.32 * soft(q.xz * 1.3 + q.y)); leafy = 1.0;
+        c *= mix(vec3(0.80, 0.90, 0.95), vec3(1.16, 0.98, 0.78), soft(vPos.xz * 0.06 + 5.0)) * (0.80 + 0.35 * vol(q * 7.0)); // no two trees are the same green
       } else if (uMat == 5 && !(c.r > c.g * 1.30 && c.r < c.g * 1.9 && c.g > c.b * 1.15)) leafy = 1.0;
       else if (uMat >= 7) { // monsters: old wrinkled hide, 8 with fire, 9 with magic and 10 with poison under the skin
         if (!glow) {
@@ -1178,7 +1259,7 @@ const mainProg = program(VERT, `
       } else if (uMat == 0) { // people, animals and machines: fine cloth, skin and paint
         float fine = far < 25.0 ? vol(q * 34.0) * 0.6 + 0.2 : 0.5;
         if (!glow) { c *= 0.86 + 0.20 * fine; c = mix(vec3(dot(c, vec3(0.3, 0.6, 0.1))), c, 0.84); }
-      } else if (!glow && uMat < 4 && c.g > c.r * 1.12 && c.g > c.b * 1.08) { // leaves and grass
+      } else if (!glow && uMat < 4 && uMat != 2 && c.g > c.r * 1.12 && c.g > c.b * 1.08) { // leaves and grass
         vec4 f1 = hill(q * 5.5), f2 = far < 70.0 ? hill(q * 15.0) : vec4(0.0, 0.0, 0.0, 0.5); float leaf = f1.w * 0.45 + f2.w * 0.55, big = soft(q.xz * 1.5 + q.y * 1.1);
         c *= vec3(0.56, 0.45, 0.36) * mix(0.95, 0.30 + 1.35 * leaf, mix(0.45, 1.0, near)) * (0.72 + 0.56 * big);
         c = mix(c, c * vec3(1.45, 1.10, 0.75), smoothstep(0.62, 0.85, big) * 0.6);
@@ -1212,16 +1293,21 @@ const mainProg = program(VERT, `
     float lit = 1.0;
     if (all(greaterThan(s, vec3(0.0))) && all(lessThan(s, vec3(1.0)))) {
       s.z -= 0.0012; lit = 0.0;
-      for (int i = 0; i < 4; i++) lit += texture(uShadow, s + vec3(float(i & 1) - 0.5, float(i >> 1) - 0.5, 0.0) * vec3(0.0008, 0.0008, 0.0)) * 0.25;
+      for (int i = 0; i < 8; i++) { float a = float(i) * 2.399; lit += texture(uShadow, s + vec3(cos(a), sin(a), 0.0) * 0.00042 * sqrt(float(i) + 0.5)) * 0.125; }
       lit = mix(lit, 1.0, smoothstep(0.40, 0.5, max(abs(s.x - 0.5), abs(s.y - 0.5))));
     }
+    lit *= mix(1.0, 0.42, smoothstep(0.50, 0.68, soft(vPos.xz * 0.011 + uTime * 0.011) * 0.7 + soft(vPos.xz * 0.034 + uTime * 0.02) * 0.3) * (1.0 - uNight)); // shadows of clouds travel over the land
+    float puddle = uMode == 2 || uMode == 3 || uMat == 5 || uMat == 6 ? 0.0 : uWet * smoothstep(0.35, 0.9, n.y); c *= 1.0 - 0.30 * puddle; // rain makes everything darker and shiny
     // Colours become amounts of light, are lit, and then pass through a "camera" at the end
     c = pow(max(c, 0.0), vec3(2.2));
     float facing = dot(n, uLight), sun = max(facing, 0.0) * lit;
     if (leafy > 0.0) sun = (max(facing * 0.75 + 0.25, 0.0) + 0.55 * pow(max(-dot(eye, uLight), 0.0), 3.0)) * lit; // the sun shines through leaves
+    float low = smoothstep(0.86, 0.45, uLight.y) * (1.0 - uNight); // the sun is near the horizon
+    if (velvet > 0.0) sun = max(facing * 0.8 + 0.2, 0.0) * lit;
     vec3 light = mix(vec3(0.17, 0.15, 0.12), vec3(0.42, 0.55, 0.78), n.y * 0.5 + 0.5) * (0.35 + 0.65 * clamp(uSunPow, 0.0, 1.0));
+    light *= vec3(0.94, 0.95, 1.0); light += vec3(0.16, 0.15, 0.07) * max(-n.y, 0.0) * uSunPow * (1.0 - uNight); // light returned by the ground
     light = mix(light, vec3(0.050, 0.070, 0.150) + vec3(0.020, 0.028, 0.050) * n.y, uNight);
-    light += mix(vec3(2.75, 2.35, 1.80), vec3(0.42, 0.58, 1.0), uNight) * sun * uSunPow;
+    light += mix(mix(vec3(2.85, 2.42, 1.86), vec3(3.10, 2.10, 1.12), low), vec3(0.42, 0.58, 1.0), uNight) * sun * uSunPow;
     // The player's lantern
     vec3 lamp = uMe - vPos; float lampFar = length(lamp);
     light += vec3(1.0, 0.60, 0.26) * uNight * pow(smoothstep(12.0, 0.5, lampFar), 1.6) * (0.35 + 0.75 * max(dot(n, lamp / max(lampFar, 0.01)), 0.0));
@@ -1232,23 +1318,27 @@ const mainProg = program(VERT, `
     c *= light;
     if (uMode == 0) c += c * 0.35 * pow(1.0 - max(dot(n, eye), 0.0), 3.0) * (1.0 - 0.6 * uNight);
     if (shine > 0.0) c += vec3(1.0, 0.95, 0.85) * pow(max(dot(n, normalize(eye + uLight)), 0.0), 24.0) * shine * lit * uSunPow;
-    if (uMode == 2) { float mirror = 0.04 + 0.75 * pow(1.0 - max(dot(n, eye), 0.0), 4.0); c = mix(c, pow(uFog, vec3(2.2)) * mix(vec3(0.85, 0.95, 1.05), vec3(1.0), uNight), mirror); alpha = max(alpha, mirror); }
-    if (uMode == 2) c += vec3(1.0, 0.95, 0.8) * pow(max(dot(n, normalize(eye + uLight)), 0.0), 220.0) * 0.8 * uSunPow;
-    c *= 1.05; c = mix(vec3(dot(c, vec3(0.25, 0.65, 0.10))), c, 0.86);
+    if (puddle > 0.0) c += pow(uFog, vec3(2.2)) * puddle * (0.02 + 0.16 * pow(1.0 - max(dot(n, eye), 0.0), 3.0));
+    if (uMode == 2) { float mirror = 0.05 + 0.85 * pow(1.0 - max(dot(n, eye), 0.0), 4.0); vec3 m2 = reflect(-eye, n); m2.y = abs(m2.y); vec2 q2 = m2.xz / (m2.y + 0.12) * 1.5 + uTime * 0.012; float puff = soft(q2) * 0.55 + soft(q2 * 2.1 + 5.0) * 0.30 + soft(q2 * 4.3) * 0.15;
+      vec3 above = mix(uFog, mix(vec3(0.13, 0.33, 0.66), vec3(0.02, 0.04, 0.16), uNight), smoothstep(0.0, 0.65, m2.y)); above = mix(above, mix(vec3(1.0), vec3(0.12, 0.15, 0.30), uNight), smoothstep(0.48, 0.68, puff) * smoothstep(0.02, 0.22, m2.y) * 0.85 * (1.0 - uWet));
+      c = mix(c, pow(above, vec3(2.2)), mirror); alpha = max(alpha, mirror); }
+    if (uMode == 2) c += vec3(1.0, 0.95, 0.8) * pow(max(dot(n, normalize(eye + uLight)), 0.0), 260.0) * 3.0 * uSunPow * (0.4 + 0.6 * lit);
+    c *= 1.05; { float grey = dot(c, vec3(0.25, 0.65, 0.10)); c = mix(vec3(grey), c, 0.78); c *= mix(vec3(0.95, 0.99, 1.07), vec3(1.05, 1.0, 0.94), smoothstep(0.02, 0.6, grey)); }
     c = pow(clamp(c * (2.51 * c + 0.03) / (c * (2.43 * c + 0.59) + 0.14), 0.0, 1.0), vec3(1.0 / 2.2)); // like film in a camera
-    if (uMode == 3) { c = vCol.r > 1.5 ? vec3(1.0, 0.35, 0.3) : mix(vCol, vec3(0.3, 0.75, 1.0), 0.75); alpha = 0.55; }
+    if (uMode == 3) { c = vCol.r > 1.5 ? vec3(1.0, 0.35, 0.3) : mix(vCol, vCol.g > vCol.r * 4.0 ? vec3(0.25, 1.0, 0.35) : vec3(0.3, 0.75, 1.0), 0.75); alpha = 0.55; } // green means joined
     if (uMode == 1 && uBiome == 1) { // rivers of glowing lava between the stones
       float crack = abs(exact(vPos.xz * 0.16 + 4.0) - 0.5) + abs(brush - 0.5) * 0.06;
       float hot = smoothstep(0.035, 0.008, crack) * smoothstep(1.4, 2.2, vPos.y);
       c = mix(c, mix(vec3(1.0, 0.30, 0.05), vec3(1.0, 0.80, 0.25), soft(vPos.xz * 0.8 + uTime * 0.4)), hot);
     }
-    if (uMode == 0 && uMat >= 7) {
+    if (uMode == 0 && uMat >= 7 && uMat < 12) {
       c += vec3(0.10, 0.13, 0.20) * pow(1.0 - max(dot(n, eye), 0.0), 2.5) * uNight; // the moon draws their outline
       c = mix(c, uMat == 8 ? vec3(1.0, 0.42, 0.08) : uMat == 10 ? vec3(0.45, 1.0, 0.18) : vec3(0.85, 0.30, 1.0), ember);
       float hot = max(vCol.r, max(vCol.g, vCol.b)); if (hot > 2.0) c = vec3(1.0, 0.85, 0.20) * (0.65 + 0.35 * max(dot(n, eye), 0.0)); // a boss that is about to strike
       else if (hot > 1.15) c = vCol / hot; // glowing eyes
     } else if (uMode == 0 && vCol.r > 1.25) c = vec3(1.0, 0.85, 0.25); // lamps
-    c = mix(c, uFog, smoothstep(70.0, 300.0, far) * 0.85);
+    vec3 haze = mix(uFog, vec3(1.0, 0.90, 0.72), pow(max(-dot(eye, uLight), 0.0), 5.0) * 0.40 * (1.0 - uNight) * clamp(uSunPow, 0.0, 1.0) * (1.0 - uWet)); // the air glows near the sun
+    c = mix(c, haze, smoothstep(40.0, 300.0, far) * 0.85);
     color = vec4(c, alpha);
   }`);
 const firstProg = program(VERT, 'void main() {}'); // finds out what is in front, so that hidden things are never painted
@@ -1259,7 +1349,9 @@ const skyProg = program(`
   ${NOISE}
   void main() {
     vec3 d = normalize(uFwd + uRight * vP.x * uTan.x + uUp * vP.y * uTan.y);
-    vec3 c = mix(uFog, mix(vec3(0.16, 0.38, 0.72), vec3(0.02, 0.04, 0.16), uNight), smoothstep(0.0, 0.65, d.y));
+    vec3 c = mix(uFog, mix(vec3(0.11, 0.30, 0.64), vec3(0.02, 0.04, 0.16), uNight), smoothstep(0.0, 0.70, d.y));
+    float low = smoothstep(0.86, 0.45, uLight.y) * (1.0 - uNight), nearSun = pow(max(dot(d, uLight), 0.0), 3.0);
+    c = mix(c, vec3(1.0, 0.72, 0.42), low * nearSun * smoothstep(0.75, 0.0, d.y) * 0.75);
     if (d.y > 0.0) {
       vec2 g = vec2(atan(d.z, d.x) * 40.0, d.y * 60.0), spot = fract(g) - 0.5;
       float star = rnd(floor(g) + 3.0);
@@ -1269,7 +1361,13 @@ const skyProg = program(`
     if (d.y > 0.02) {
       vec2 q = d.xz / (d.y + 0.12) * 1.5 + uTime * 0.012;
       float f = soft(q) * 0.46 + soft(q * 2.1 + 5.0) * 0.27 + soft(q * 4.3) * 0.14 + soft(q * 9.1 + 2.0) * 0.08 + soft(q * 19.0) * 0.05;
-      c = mix(c, mix(vec3(1.0), vec3(0.70, 0.75, 0.82), smoothstep(0.58, 0.80, f)) * mix(vec3(1.0), vec3(0.12, 0.15, 0.30), uNight), smoothstep(0.48, 0.68, f) * smoothstep(0.02, 0.22, d.y) * 0.92);
+      vec2 q3 = q + uLight.xz * 0.22; float beside = soft(q3) * 0.46 + soft(q3 * 2.1 + 5.0) * 0.27 + soft(q3 * 4.3) * 0.14 + 0.065; // how thick the cloud is on its way to the sun
+      float shade = clamp(0.62 + (f - beside) * 3.2 - smoothstep(0.56, 0.84, f) * 0.35, 0.0, 1.0);
+      vec3 cloud = mix(vec3(0.50, 0.57, 0.68), mix(vec3(1.0, 0.99, 0.96), vec3(1.0, 0.82, 0.62), low), shade) * mix(vec3(1.0), vec3(0.12, 0.15, 0.30), uNight);
+      cloud += vec3(1.0, 0.85, 0.6) * pow(s, 10.0) * (1.0 - smoothstep(0.52, 0.70, f)) * 0.5 * (1.0 - uNight); // the edge near the sun shines
+      float wisp = soft(q * vec2(0.7, 3.1) + 20.0) * 0.6 + soft(q * vec2(1.9, 8.0) + 3.0) * 0.4;
+      c = mix(c, mix(vec3(1.0), vec3(0.15, 0.18, 0.32), uNight), smoothstep(0.55, 0.9, wisp) * smoothstep(0.08, 0.4, d.y) * 0.30);
+      c = mix(c, cloud, smoothstep(0.47, 0.64, f) * smoothstep(0.02, 0.20, d.y) * 0.95);
     }
     c = mix(c, uFog * 0.92, uWet * 0.8);
     float band = (acos(clamp(dot(d, normalize(vec3(0.0, -0.12, -1.0))), -1.0, 1.0)) - 0.56) / 0.12; // red is outside, purple is inside
@@ -1282,6 +1380,76 @@ const skyProg = program(`
   }`);
 
 gl.useProgram(skyProg.p); gl.uniform1i(skyProg.u.uNoise, 1);
+const filmProg = program(`
+  layout(location=0) in vec3 aPos; out vec2 vP; void main() { vP = aPos.xy * 0.5 + 0.5; gl_Position = vec4(aPos.xy, 0.0, 1.0); }`, `
+  in vec2 vP; out vec4 color; uniform sampler2D uPic; uniform highp sampler2D uDepth; uniform vec2 uLens, uAB; uniform vec3 uSunAt; uniform float uTime, uNight, uFine; uniform sampler2D uDark; uniform vec2 uDarkPx;
+  float rnd(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float deep(vec2 p) { return (texture(uDepth, p).r * 2.0 - 1.0 + uAB.x) / uAB.y; } // one divided by the distance, so flat ground stays flat
+  void main() {
+    vec3 c = texture(uPic, vP).rgb; float raw = texture(uDepth, vP).r, mine = deep(vP), z = 1.0 / mine, spin = rnd(gl_FragCoord.xy) * 3.1416;
+    if (raw < 0.99999) { // dark corners, where things touch each other
+      float dark = 0.0, all = 0.0001;
+      for (int i = 0; i < 4; i++) { vec2 p = vP + (vec2(float(i & 1), float(i >> 1)) * 2.0 - 1.0) * uDarkPx; vec2 v = texture(uDark, p).rg; float same = 1.0 / (0.02 + abs(v.g - min(mine * 2.0, 1.0)) / max(min(mine * 2.0, 1.0), 0.004)); dark += v.r * same; all += same; }
+      c *= 1.0 - dark / all;
+    }
+    vec3 glow = max(textureLod(uPic, vP, 3.0).rgb - 0.80, 0.0) * 0.28 + max(textureLod(uPic, vP, 4.5).rgb - 0.76, 0.0) * 0.28 + max(textureLod(uPic, vP, 6.0).rgb - 0.70, 0.0) * 0.25;
+    c += glow * mix(1.0, 1.8, uNight) * (1.0 - c * 0.6);
+    if (uSunAt.z > 0.0 && uFine > 0.5) { // rays of the sun between the trees
+      vec2 to = (uSunAt.xy - vP) / 14.0, p = vP + to * rnd(gl_FragCoord.yx); float open = 0.0;
+      for (int i = 0; i < 14; i++) { if (p.x > 0.0 && p.x < 1.0 && p.y > 0.0 && p.y < 1.0) open += step(0.99999, texture(uDepth, p).r); p += to; }
+      c += vec3(1.0, 0.78, 0.48) * open / 14.0 * uSunAt.z * smoothstep(1.1, 0.0, length((uSunAt.xy - vP) * vec2(uLens.y / uLens.x, 1.0))) * 0.42 * (1.0 - c * 0.7);
+    }
+    c = mix(vec3(dot(c, vec3(0.3, 0.6, 0.1))), c, 0.84); c = mix(c, c * c * (3.0 - 2.0 * c), 0.14); // deeper dark and brighter light
+    float edge = length((vP - 0.5) * vec2(1.0, 0.85)); c *= 1.0 - smoothstep(0.35, 0.85, edge) * 0.34;
+    c += (rnd(gl_FragCoord.xy + fract(uTime) * 61.0) - 0.5) * 0.022;
+    color = vec4(c, 1.0);
+  }`);
+const darkProg = program(`
+  layout(location=0) in vec3 aPos; out vec2 vP; void main() { vP = aPos.xy * 0.5 + 0.5; gl_Position = vec4(aPos.xy, 0.0, 1.0); }`, `
+  in vec2 vP; out vec4 color; uniform highp sampler2D uDepth; uniform vec2 uLens, uAB; uniform float uFine;
+  float deep(vec2 p) { return (texture(uDepth, p).r * 2.0 - 1.0 + uAB.x) / uAB.y; } // one divided by the distance, so flat ground stays flat
+  void main() {
+    float mine = deep(vP), z = 1.0 / mine, dark = 0.0, count = uFine > 0.5 ? 6.0 : 4.0;
+    vec2 cell = mod(floor(gl_FragCoord.xy), 4.0); float turn = mod(cell.x * 5.0 + cell.y * 11.0, 16.0) / 16.0;
+    if (z < 75.0) for (float i = 0.0; i < count; i++) {
+      float a = (i + turn) * 3.1416 / count * 3.0, r = 0.65 * (i + 0.35 + turn * 0.6) / count; vec2 o = vec2(cos(a), sin(a)) * uLens * min(r * mine, 0.12) * 0.5;
+      float d1 = deep(vP + o), d2 = deep(vP - o), both = (d1 + d2 - 2.0 * mine) * z * z / r;
+      dark += clamp(both * 0.8 - 0.05, 0.0, 1.0) * step(d1 * z, 1.0 + 1.6 * r * mine) * step(d2 * z, 1.0 + 1.6 * r * mine);
+    }
+    color = vec4(min(dark / count * 1.4, 0.55) * smoothstep(75.0, 25.0, z), min(mine * 2.0, 1.0), 0.0, 1.0);
+  }`);
+gl.useProgram(darkProg.p); gl.uniform1i(darkProg.u.uDepth, 3);
+gl.useProgram(filmProg.p); gl.uniform1i(filmProg.u.uDark, 4); gl.uniform1i(filmProg.u.uPic, 2); gl.uniform1i(filmProg.u.uDepth, 3);
+const film = { w: 0, h: 0, ok: true, draw: gl.createFramebuffer(), out: gl.createFramebuffer(), pic: gl.createTexture(), deep: gl.createTexture(), dark: gl.createTexture(), half: gl.createFramebuffer(), c: gl.createRenderbuffer(), d: gl.createRenderbuffer() };
+function sizeFilm(w, h) {
+  if (film.w === w && film.h === h && film.easy === easy) return; film.w = w; film.h = h; film.easy = easy;
+  const many = Math.min(easy ? 2 : 4, gl.getParameter(gl.MAX_SAMPLES));
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, film.pic); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+  gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_2D, film.deep); gl.texImage2D(gl.TEXTURE_2D, 0, gl.DEPTH_COMPONENT24, w, h, 0, gl.DEPTH_COMPONENT, gl.UNSIGNED_INT, null);
+  for (const q of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, q, gl.NEAREST);
+  gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D, film.dark); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, Math.ceil(w / 2), Math.ceil(h / 2), 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+  for (const q of [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER]) gl.texParameteri(gl.TEXTURE_2D, q, gl.LINEAR);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, film.half); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, film.dark, 0);
+  for (const t of [gl.TEXTURE2, gl.TEXTURE3, gl.TEXTURE4]) { gl.activeTexture(t); for (const q of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, q, gl.CLAMP_TO_EDGE); }
+  gl.activeTexture(gl.TEXTURE0);
+  gl.bindRenderbuffer(gl.RENDERBUFFER, film.c); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, many, gl.RGBA8, w, h);
+  gl.bindRenderbuffer(gl.RENDERBUFFER, film.d); gl.renderbufferStorageMultisample(gl.RENDERBUFFER, many, gl.DEPTH_COMPONENT24, w, h);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, film.draw); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, film.c); gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, film.d);
+  film.ok = gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
+  gl.bindFramebuffer(gl.FRAMEBUFFER, film.out); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, film.pic, 0); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, film.deep, 0);
+  film.ok = film.ok && gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE; // otherwise the picture is drawn without the lens
+}
+function develop(w, h, set) { // from the drawn world to the picture on the screen
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER, film.draw); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, film.out);
+  gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT, gl.NEAREST);
+  gl.bindFramebuffer(gl.READ_FRAMEBUFFER, film.draw); gl.invalidateFramebuffer(gl.READ_FRAMEBUFFER, [gl.COLOR_ATTACHMENT0, gl.DEPTH_ATTACHMENT]);
+  gl.activeTexture(gl.TEXTURE2); gl.generateMipmap(gl.TEXTURE_2D); gl.activeTexture(gl.TEXTURE0);
+  gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(skyModel.vao);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, film.half); gl.viewport(0, 0, Math.ceil(w / 2), Math.ceil(h / 2)); gl.useProgram(darkProg.p); set(darkProg.u); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, w, h);
+  gl.useProgram(filmProg.p); set(filmProg.u); gl.uniform2f(filmProg.u.uDarkPx, 1 / Math.ceil(w / 2), 1 / Math.ceil(h / 2)); gl.drawArrays(gl.TRIANGLES, 0, 3); gl.enable(gl.DEPTH_TEST);
+}
 function makeModel(data, wind = 0) {
   const m = { vao: gl.createVertexArray(), inst: gl.createBuffer(), points: gl.createBuffer(), verts: data.length / 9, count: 0, wind };
   gl.bindVertexArray(m.vao);
@@ -1319,11 +1487,98 @@ const M = {};
 for (const k in shapes) M[k] = makeModel(shapes[k](), { oak: 0.012, pine: 0.01, oakShade: 0.012, pineShade: 0.01, oakNear: 0.012, pineNear: 0.01, turf: 0.22, bush: 0.03, grass: 0.16, flower: 0.12 }[k] || 0);
 const SIGHTS = { oak: 90, pine: 90, oakNear: 50, pineNear: 50, oakFar: 320, pineFar: 320, rock: 200, bush: 130, grass: 75, flower: 75, oakShade: 68, pineShade: 68 }, CULLED = Object.keys(SIGHTS); // how far away each of them can still be seen
 for (const k of CULLED) { M[k].sight = SIGHTS[k]; if (!/^(oak|pine)(Near|Shade)?$/.test(k)) M[k].fade = SIGHTS[k]; M[k].edge = k === 'grass' || k === 'flower' ? 1.5 : k === 'bush' ? 4 : k.endsWith('Far') ? 6 : 13; }
-const monsterModels = LEVELS.map(l => l && Object.fromEntries(Object.entries(monsterParts(l.look)).map(([k, data]) => { const m = makeModel(data); m.mat = l.look.mat ?? 7; return [k, m]; })));
+const monsterModels = LEVELS.map(l => l && Object.fromEntries(Object.entries(monsterParts(l.look)).map(([k, data]) => { const m = makeModel(data); m.mat = k === 'eyes' || k === 'tongue' ? 7 : l.look.mat ?? 7; return [k, m]; })));
 const STEEL = [0.72, 0.82, 0.94], GOLD = [1.0, 0.80, 0.24];
 const held = {};
 for (const k in handTools) held[k] = [k === 'pick' ? M.pick : null, makeModel(handTools[k](STEEL)), makeModel(handTools[k](GOLD))];
-M.armR = makeModel(shapes.arm()); M.legR = makeModel(shapes.leg());
+const ARM = stretch(shapes.arm(), 0.84, 1.10, 0.84), LEG = stretch(shapes.leg(), 0.86, 1.20, 0.86);
+for (const k of ['arm', 'armR']) { M[k] = makeModel(cut(ARM, -0.23, 0.08)); M[k === 'arm' ? 'fore' : 'foreR'] = makeModel(cut(ARM, -0.23, 0.08, true)); }
+for (const k of ['leg', 'legR']) { M[k] = makeModel(cut(LEG, -0.41, 0.08)); M[k === 'leg' ? 'shin' : 'shinR'] = makeModel(cut(LEG, -0.41, 0.08, true)); }
+M.body = makeModel(stretch(shapes.body(), 0.92, 0.92, 0.88)); M.head = makeModel(shapes.head());
+for (const k of ['body', 'head', 'arm', 'armR', 'fore', 'foreR', 'leg', 'legR', 'shin', 'shinR', 'cap']) M[k].mat = 12; // skin, cloth and jeans
+const shift = (data, x, y, z) => data.map((v, i) => i % 9 === 0 ? v + x : i % 9 === 1 ? v + y : i % 9 === 2 ? v + z : v);
+function repaint(data, look) { // the same body in other clothes, without the bag
+  const o = [];
+  for (let i = 0; i < data.length; i += 27) {
+    const [r, g, b] = data.slice(i + 6, i + 9);
+    if (look.nobag && g > r * 1.35 && Math.abs(g - b) < 0.035) continue;
+    const to = b > r * 1.35 && b > g * 1.2 ? look.legs : r > g * 1.6 && r > b * 2.4 && r > 0.3 && r < 0.6 ? look.coat : r > g * 1.3 && r < 0.30 ? look.hair : r > 0.6 && g / r > 0.6 && g / r < 0.82 && b / r < 0.7 ? 'skin' : g > r * 1.35 && Math.abs(g - b) < 0.05 ? look.cap : null;
+    for (let j = 0; j < 27; j += 9) {
+      const v = data.slice(i + j, i + j + 9), c = v.slice(6), m = (c[0] + c[1] + c[2]) / 3;
+      if (to === 'skin') for (let q = 0; q < 3; q++) v[6 + q] = c[q] * look.skin[q];
+      else if (to) { const own = to === look.legs ? 0.27 : to === look.coat ? 0.29 : to === look.hair ? 0.12 : 0.28; for (let q = 0; q < 3; q++) v[6 + q] = to[q] * clamp(m / own, 0.65, 1.25); }
+      o.push(...v);
+    }
+  }
+  return o;
+}
+const FOLK = [ // the people of the camp. count goes up from the start of the job, once is for something that happens one time
+  { id: 'builder', icon: '👷', name: 'הבנאי', at: [-2.7, 1.5], look: { coat: [0.80, 0.42, 0.08], legs: [0.30, 0.27, 0.22], hair: [0.16, 0.10, 0.06], cap: [0.92, 0.70, 0.08], skin: [0.80, 0.72, 0.66] }, beard: true, hat: 'cap',
+    jobs: [
+      { short: '🌲 להביא 20 עץ', bring: { wood: 20 }, gift: { stone: 30 }, say: 'שלום! אני בונה פה מחנה, ונגמר לי העץ. תביא לי 20 עץ?' },
+      { short: '🏠 לבנות 5 דברים', count: () => builds.length, max: 5, gift: { iron: 5 }, say: 'אתה חזק! עכשיו תראה לי שאתה יודע לבנות. תבנה 5 דברים, איפה שתרצה.' },
+      { short: '🪨 להביא 60 אבן', bring: { stone: 60 }, gift: { copper: 4, wood: 40 }, say: 'אני רוצה לבנות קיר חזק נגד המפלצות. תביא לי 60 אבן?' },
+      { short: '🤸 לקפוץ 10 פעמים', count: () => tally.bounce, max: 10, gift: { iron: 6 }, say: 'בוא ננוח קצת! תבנה טרמפולינה ותקפוץ עליה 10 פעמים.' }] },
+  { id: 'guard', icon: '💂‍♀️', name: 'השומרת', at: [2.8, 1.2], look: { coat: [0.13, 0.20, 0.33], legs: [0.12, 0.12, 0.14], hair: [0.10, 0.07, 0.05], cap: [0.10, 0.14, 0.24], skin: [1, 1, 1] }, tail: true, hat: 'cap',
+    jobs: [
+      { short: '⚔️ לנצח 3 מפלצות', count: () => tally.monster, max: 3, gift: { wood: 40, stone: 20 }, say: 'עצור! אה, זה אתה. אני שומרת על המחנה. תעזור לי לנצח 3 מפלצות?' },
+      { short: '🗡️ לבנות חרב', flag: () => gear.sword > 0, once: true, gift: { iron: 6 }, say: 'לוחם צריך חרב! תבנה חרב בסדנה ותחזור אליי.' },
+      { short: '⚔️ לנצח 10 מפלצות', count: () => tally.monster, max: 10, gift: { copper: 5, iron: 5 }, say: 'יש היום הרבה מפלצות באי. תנצח 10, ותקבל פרס גדול.' },
+      { short: '👑 לנצח מלך מפלצות', count: () => tally.king, max: 1, gift: { copper: 10, iron: 10 }, say: 'זאת המשימה הכי קשה שלי. תנצח מלך מפלצות אחד! אל תשכח להביא מגן.' }] },
+  { id: 'explorer', icon: '🕵️', name: 'החוקר', at: [-1.7, -2.6], look: { coat: [0.52, 0.44, 0.30], legs: [0.36, 0.30, 0.20], hair: [0.42, 0.40, 0.38], cap: [0.4, 0.3, 0.2], skin: [0.93, 0.88, 0.84] }, hat: 'hatCowboy',
+    jobs: [
+      { short: '🕳️ לרדת מתחת לאדמה', flag: () => inCave(me), gift: { iron: 4 }, say: 'שמעתי שיש עולם שלם מתחת לאדמה! תרד לשם ותספר לי מה ראית?' },
+      { short: '⛏️ לשבור 8 סלעים', count: () => tally.rock, max: 8, gift: { copper: 3, wood: 30 }, say: 'אני חוקר אבנים. תשבור 8 סלעים ותראה לי מה יש בפנים.' },
+      { short: '🗺️ למצוא אוצר', count: () => tally.treasure, max: 1, gift: { iron: 6, copper: 4 }, say: 'כל יום מתחבא אוצר באי, והוא מסומן ב-❌ במפה. תמצא אוצר אחד!' },
+      { short: '🔩 להביא 10 ברזל', bring: { iron: 10 }, gift: { wood: 120, stone: 120 }, say: 'אני בונה מכונה סודית, וחסר לי ברזל. תביא לי 10 ברזל?' }] },
+  { id: 'fisher', icon: '🎣', name: 'הדייגת', at: [1.9, -2.5], look: { coat: [0.86, 0.68, 0.12], legs: [0.16, 0.26, 0.24], hair: [0.46, 0.22, 0.09], cap: [0.8, 0.62, 0.1], skin: [0.66, 0.55, 0.48] }, tail: true, hat: 'cap',
+    jobs: [
+      { short: '⛵ לשוט בסירה', flag: () => !!me.boat, gift: { wood: 50 }, say: 'היי! אני הכי אוהבת את הים. תעלה על סירה ותשוט קצת, ואז תחזור לספר לי.' },
+      { short: '🌲 להפיל 8 עצים', count: () => tally.tree, max: 8, gift: { stone: 50, iron: 3 }, say: 'אני רוצה לבנות סירה חדשה. תפיל 8 עצים? את העץ תשאיר אצלך!' },
+      { short: '🏝️ להגיע לאי רחוק', flag: () => ISLES.some(i => Math.hypot(i.x - me.x, i.z - me.z) < 95), gift: { iron: 12, copper: 6 }, say: 'מעבר לים יש איים מסוכנים. תפליג לאחד מהם ותחזור בשלום!' },
+      { short: '⚔️ לנצח 5 מפלצות', count: () => tally.monster, max: 5, gift: { copper: 4, wood: 40 }, say: 'המפלצות מפחידות לי את הדגים! תנצח 5 מהן?' }] },
+];
+for (const p of FOLK) {
+  const paint = (d, more) => repaint(d, { ...p.look, ...more });
+  const legs = [...shift(LEG, -0.125, 0, 0), ...shift(LEG, 0.125, 0, 0)], armL = shift(ARM, -0.295, 0.535, 0), head = paint(shapes.head());
+  if (p.tail) { blob(head, [0, 0.20, 0.17], [0.13, 0.20, 0.11], p.look.hair, p.look.hair.map(v => v * 0.7), 2.3, 0.08, 14, 9); blob(head, [0, -0.02, 0.21], [0.075, 0.20, 0.065], p.look.hair, p.look.hair.map(v => v * 0.7), 2.2, 0.08, 12, 9); }
+  if (p.beard) blob(head, [0, 0.105, -0.075], [0.135, 0.095, 0.125], p.look.hair, p.look.hair.map(v => v * 0.8), 2.2, 0.10, 14, 9);
+  if (p.hat === 'cap') head.push(...paint(shapes.cap(), { nobag: false })); else head.push(...shapes[p.hat]());
+  p.parts = { body: makeModel(paint([...stretch(shapes.body(), 0.92, 0.92, 0.88), ...legs, ...armL], { nobag: true })), head: makeModel(head), arm: makeModel(paint(cut(ARM, -0.23, 0.08))), fore: makeModel(paint(cut(ARM, -0.23, 0.08, true))) };
+  for (const k in p.parts) p.parts[k].mat = 12;
+}
+{ // two tents and a fire
+  const o = [], C = [0.60, 0.54, 0.40], D = [0.50, 0.44, 0.32], W = 1.35, H = 2.0, L = 1.6;
+  for (const x of [-1, 1]) for (let i = 0; i < 5; i++) for (let j = 0; j < 6; j++) { // cloth that hangs a little between the poles
+    const at = (a, b) => { const v = a / 5, z = (b / 6 * 2 - 1) * L, sag = Math.sin(v * Math.PI) * 0.10 * (1 + 0.5 * Math.cos(b * 1.7)); return [x * (W * (1 - v) - sag), H * v - (v > 0.9 ? 0.05 * (1 - (z / L) ** 2) : 0), z, ...norm([x * H, W, Math.cos(b * 1.7) * 0.25]), ...((j + 1) % 6 < 2 ? D : C)]; };
+    quadTris(o, at(i, j), at(i + 1, j), at(i + 1, j + 1), at(i, j + 1));
+  }
+  o.push(-W, 0, L, 0, 0, 1, ...D, W, 0, L, 0, 0, 1, ...D, 0, H, L, 0, 0, 1, ...D);
+  for (const x of [-1, 1]) o.push(x * W, 0, -L, 0, 0, -1, ...C, x * 0.42, 0, -L - 0.1, 0, 0, -1, ...C, 0, H, -L, 0, 0, -1, ...C);
+  for (const z of [-L - 0.05, L + 0.02]) limb(o, [0, -0.2, z], 0.045, [0, H + 0.22, z], 0.035, BEAM, 7);
+  box(o, [-0.55, 0.02, -0.6], [0.55, 0.16, 1.3], [0.45, 0.16, 0.13]);
+  M.tent = makeModel(o); M.tent.mat = 12;
+  const f = [];
+  for (let i = 0; i < 9; i++) blob(f, [Math.cos(i * 0.698) * 0.62, 0.06, Math.sin(i * 0.698) * 0.62], [0.17, 0.13, 0.15], ROCK1, ROCK2, 2.4, 0.15, 8, 6);
+  for (let i = 0; i < 5; i++) limb(f, [Math.cos(i * 1.257) * 0.42, 0.04, Math.sin(i * 1.257) * 0.42], 0.07, [Math.cos(i * 1.257 + 2.8) * 0.10, 0.42, Math.sin(i * 1.257 + 2.8) * 0.10], 0.055, BEAM, 7);
+  for (const [x, z, a] of [[1.7, 0.2, 1.4], [-1.6, -0.5, 1.9]]) limb(f, [x - Math.cos(a) * 0.6, 0.18, z - Math.sin(a) * 0.6], 0.19, [x + Math.cos(a) * 0.6, 0.18, z + Math.sin(a) * 0.6], 0.18, BEAM, 10); // to sit on
+  M.campfire = makeModel(f); M.campfire.mat = 3;
+  M.flame = makeModel(cone(cone([], 0.05, 0.20, 0.85, 0.01, [1.8, 1.2, 0.3], [1.6, 0.9, 0.2], 7), 0.05, 0.13, 0.60, 0.01, [1.8, 1.2, 0.3], [1.6, 0.9, 0.2], 6, 0.12, 0.08));
+}
+function shieldShape(face, rim) { // on the raised left arm: x is sideways, z runs up and down and -y points forward
+  const o = [], Y = -0.60, wide = t => t < 0.25 ? 0.40 : 0.40 * Math.sqrt(Math.max(0, 1 - ((t - 0.25) / 0.75) ** 2)); // a flat top and a pointed bottom
+  for (let i = 0; i < 14; i++) {
+    const t = (i + 0.5) / 14, w = Math.max(0.05, wide(t)), z = -0.46 + i * 0.07;
+    box(o, [-w, Y - 0.03, z], [w, Y + 0.03, z + 0.071], face);
+    for (const s of [-1, 1]) box(o, [s * w - 0.035, Y - 0.05, z], [s * w + 0.035, Y + 0.05, z + 0.071], rim);
+  }
+  box(o, [-0.42, Y - 0.05, -0.50], [0.42, Y + 0.05, -0.44], rim);
+  box(o, [-0.03, Y - 0.05, -0.44], [0.03, Y + 0.045, 0.44], rim); box(o, [-0.36, Y - 0.05, -0.17], [0.36, Y + 0.045, -0.11], rim);
+  blob(o, [0, Y - 0.05, -0.14], [0.11, 0.07, 0.11], rim, rim, 2, 0, 10, 6);
+  return o;
+}
+held.shield = [null, makeModel(shieldShape([0.50, 0.30, 0.15], STEEL)), makeModel(shieldShape([0.12, 0.34, 0.62], GOLD))];
+M.way = makeModel(shapes.arrow()); // shows where a conveyor will go, before it is built
 const ghosts = Object.fromEntries(Object.keys(PIECES).map(id => [id, makeModel(shapes[id]())]));
 
 function surface(half, step, vertex) {
@@ -1462,11 +1717,14 @@ function pay(c, sign = -1) { // sign 1 gives the price back
   for (const k in extra) extra[k] += sign * (c[k] || 0);
 }
 let wood = 30, stone = 0, gone = new Set(), builds = [];
-let gear = { axe: 0, pick: 0, sword: 0, wand: 0, bow: 0 };
+let gear = { axe: 0, pick: 0, sword: 0, wand: 0, bow: 0, shield: 0 };
+let guardPad = false, guardSaid = -9, sprint = false, tapAt = -9; // the shield button on a phone, and running after two quick presses
+const guarding = () => !!gear.shield && playing && !me.boat && !me.ride && !frozen && swing <= 0 && !!(keys.ShiftLeft || keys.ShiftRight || guardPad); // the shield works only while it is held up
 let arrows = 0; // the player can carry only a limited number // level of each tool the player has built
 let boats = [];
 let bossHp = {}; // health left for each wounded boss: only hits change it, and only a new game fills it up
-const newTally = () => ({ tree: 0, rock: 0, monster: 0, treasure: 0, bounce: 0 });
+const newTally = () => ({ tree: 0, rock: 0, monster: 0, treasure: 0, bounce: 0, king: 0 });
+let camp = null, helped = {}, work = null; // where the people live, how many jobs were done for each of them, and the job of now
 let hat = ''; // the hat the player wears
 let stars = [], tally = newTally(), hunt = null, huntDay = 0; // achievements, what was done so far, and today's treasure
 let beaten = []; // islands whose boss is gone for now
@@ -1513,17 +1771,37 @@ try {
         if (up > 0.15) house.forEach(b => b.y += up);
       }
     }
+    if (s.far === 4) { // some hills became meadows, so houses move together with the ground under them
+      const old = builds.filter(b => Math.abs(b.x) < BIG && Math.abs(b.z) < BIG), seen = new Set();
+      for (const first of old) if (!seen.has(first)) {
+        const house = [first]; seen.add(first);
+        for (const b of house) for (const o of old) if (!seen.has(o) && Math.hypot(o.x - b.x, o.z - b.z) < 4.6) { seen.add(o); house.push(o); }
+        const up = Math.max(...house.map(b => groundAt(b.x, b.z) - heightBefore(b.x, b.z)));
+        if (Math.abs(up) > 0.05) house.forEach(b => b.y += up);
+      }
+    }
     if (Math.abs(me.x) < BIG && Math.abs(me.z) < BIG) me.y = Math.max(me.y, groundAt(me.x, me.z));
-    parts = s.parts ?? parts; beaten = s.beaten ?? [...parts]; bossBack = s.bossBack ?? {}; hat = s.hat ?? ''; stars = s.stars ?? []; tally = { ...newTally(), ...s.tally }; hunt = s.hunt ?? null; if (hunt) hunt.y = groundAt(hunt.x, hunt.z); huntDay = s.huntDay ?? 0; bossHp = s.bossHp ?? {}; robots = (s.robots ?? []).map(newRobot); }
+    parts = s.parts ?? parts; beaten = s.beaten ?? [...parts]; bossBack = s.bossBack ?? {}; hat = s.hat ?? ''; stars = s.stars ?? []; tally = { ...newTally(), ...s.tally }; camp = s.camp ?? null; helped = s.helped ?? {}; work = s.work ?? null; hunt = s.hunt ?? null; if (hunt) hunt.y = groundAt(hunt.x, hunt.z); huntDay = s.huntDay ?? 0; bossHp = s.bossHp ?? {}; robots = (s.robots ?? []).map(newRobot); }
 } catch (e) { /* start fresh */ }
 function save() {
-  try { localStorage.setItem(SAVE, JSON.stringify({ far: 4, bossBack, hat, stars, tally, hunt, huntDay, lesson, voiceOn, wood: wood + onTheWay('wood'), stone: stone + onTheWay('stone'), extra: Object.fromEntries(Object.keys(extra).map(k => [k, extra[k] + onTheWay(k)])), arrows, gone: [...gone], growing: growing.map(g => g.id), builds: builds.map(({ p, t, x, y, z, r, low, store, lift }) => ({ p, t, x, y, z, r, low, store, lift })), x: me.x, y: me.y, z: me.z, clock, day, hearts, gear, parts, beaten, bossHp, boats: boats.map(({ x, z, face }) => ({ x, z, face })), robots: robots.map(({ kind, hx, hz }) => ({ kind, hx, hz })) })); }
+  try { localStorage.setItem(SAVE, JSON.stringify({ far: 5, bossBack, hat, stars, tally, camp, helped, work, hunt, huntDay, lesson, voiceOn, wood: wood + onTheWay('wood'), stone: stone + onTheWay('stone'), extra: Object.fromEntries(Object.keys(extra).map(k => [k, extra[k] + onTheWay(k)])), arrows, gone: [...gone], growing: growing.map(g => g.id), builds: builds.map(({ p, t, x, y, z, r, low, store, lift }) => ({ p, t, x, y, z, r, low, store, lift })), x: me.x, y: me.y, z: me.z, clock, day, hearts, gear, parts, beaten, bossHp, boats: boats.map(({ x, z, face }) => ({ x, z, face })), robots: robots.map(({ kind, hx, hz }) => ({ kind, hx, hz })) })); }
   catch (e) { /* play without saving */ }
 }
 
 // ---------- Trees, rocks and plants ----------
+if (!camp) { // the flattest free place not far from the middle of the island
+  let best = 1e9;
+  for (let x = -108; x <= 108; x += 6) for (let z = -108; z <= 108; z += 6) {
+    const r = Math.hypot(x, z), y = groundAt(x, z);
+    if (r < 28 || r > 110 || y < 1.6 || Math.hypot(x - MOUTH.x, z - MOUTH.z) < 26 || builds.some(b => Math.hypot(b.x - x, b.z - z) < 18)) continue;
+    let steep = r * 0.006; for (let i = 0; i < 12; i++) steep += Math.abs(groundAt(x + Math.cos(i * 0.524) * (i % 2 ? 7 : 4), z + Math.sin(i * 0.524) * (i % 2 ? 7 : 4)) - y) / 6;
+    if (steep < best) { best = steep; camp = { x, z }; }
+  }
+}
 const things = [], allThings = []; // allThings remembers every tree and rock, so they can grow back
 function addThing(t) {
+  if (camp && Math.hypot(t.x - camp.x, t.z - camp.z) < 10) return; // no trees between the tents
+  if (t.z < DOWN - 200 && (t.kind === 'oak' || t.kind === 'pine' || t.kind === 'rock') && hash(Math.round(t.x * 7), Math.round(t.z * 7)) > 0.22 && meadowAt(t.x, t.z)) return; // a meadow is open, with only a few trees
   allThings.push(t);
   if (!gone.has(t.id)) things.push({ ...t, hp: 5, max: 5, shake: 0, fall: 0 });
 }
@@ -1613,7 +1891,9 @@ function placeThings(plants = true) {
   if (plants) for (const k of ['bush', 'grass', 'flower']) {
     const near = [...filled.values()].filter(t => Math.max(Math.abs(t.x - me.x), Math.abs(t.z - me.z)) < TILE / 2 + SIGHTS[k] + 5).map(t => t.plants[k]), all = new Float32Array(near.reduce((n, a) => n + a.length, 0));
     let o = 0; for (const a of near) { all.set(a, o); o += a.length; }
-    M[k].all = all;
+    const wide = k === 'bush' ? 2.3 : 1.55, floors = builds.filter(b => b.t === 'floor' && b.low && !inCave(b) && Math.abs(b.x - me.x) < SIGHTS[k] && Math.abs(b.z - me.z) < SIGHTS[k]); // nothing grows through the floor of a house
+    if (floors.length) { let n = 0; for (let i = 0; i < all.length; i += 19) if (!floors.some(b => Math.abs(b.x - all[i + 12]) < wide && Math.abs(b.z - all[i + 14]) < wide)) { if (n !== i) all.copyWithin(n, i, i + 19); n += 19; } M[k].all = all.slice(0, n); }
+    else M[k].all = all;
   }
 }
 let landIn = 0;
@@ -1651,9 +1931,23 @@ placeThings();
 const CELL = 3, NUDGE = CELL / 40, COST = 10, DIRS = [[0, -1], [1, 0], [0, 1], [-1, 0]];
 const keyOf = b => [b.t, b.x.toFixed(2), b.y.toFixed(2), b.z.toFixed(2), b.t === 'wall' ? b.r % 2 : ''].join();
 const matOf = b => chain(move3(b.x, b.y, b.z), spinY(b.r * Math.PI / 2));
+const ALONE = [0.10, 0.36, 1.25], JOINED = [0.12, 1.05, 0.22];
+function joined(extra) { // the conveyors and lifts that are connected: a conveyor to a box or a lift, also through other conveyors, and a lift to a conveyor or a box
+  const all = (extra ? builds.filter(b => b.t !== extra.t || Math.hypot(b.x - extra.x, b.z - extra.z) > 0.5).concat(extra) : builds).filter(b => b.t === 'belt' || b.t === 'box' || b.t === 'lift');
+  const lines = all.filter(b => b.t === 'belt'), ends = all.filter(b => b.t !== 'belt'), good = new Set();
+  const at = (b, d) => [b.x + DIRS[b.r % 4][0] * d, b.z + DIRS[b.r % 4][1] * d];
+  const meets = (b, o) => Math.abs(b.y - o.y) < 2.5 && [-1.5, 1.5].some(d => { const [x, z] = at(b, d); return Math.hypot(o.x - x, o.z - z) < 1.65; });
+  const next = new Map(lines.map(b => { const [x, z] = at(b, 1.7); return [b, lines.find(o => o !== b && o.r % 4 !== (b.r + 2) % 4 && Math.abs(o.x - x) < 1.5 && Math.abs(o.z - z) < 1.5 && Math.abs(o.y - b.y) < 2.5)]; }));
+  for (const b of lines) if (ends.some(o => meets(b, o))) good.add(b);
+  for (let more = true; more;) { more = false; for (const [b, n] of next) if (n && good.has(b) !== good.has(n)) { good.add(b).add(n); more = true; } }
+  for (const l of ends) if (l.t === 'lift' && (lines.some(b => meets(b, l)) || ends.some(o => o.t === 'box' && beside(o, l)))) good.add(l);
+  return good;
+}
 function placeBuilds() {
   const list = f => builds.filter(f).map(b => [mul(matOf(b), tiltX(b.shake ? Math.sin(b.shake * 40) * b.shake * 0.1 : 0))]);
-  for (const id in PIECES) place(M[id], list(b => b.p === id));
+  for (const id in PIECES) if (id !== 'belt' && id !== 'lift') place(M[id], list(b => b.p === id));
+  const good = joined(); // blue on its own, green when it is connected
+  for (const id of ['belt', 'lift']) place(M[id], builds.filter(b => b.p === id).map(b => [mul(matOf(b), tiltX(b.shake ? Math.sin(b.shake * 40) * b.shake * 0.1 : 0)), good.has(b) ? JOINED : ALONE]));
   const legs = f => builds.filter(f).map(b => [matOf(b), b.mat === 'stone' ? [0.9, 1.4, 2.7] : WHITE]); // stone stands on stone
   place(M.skirt, legs(b => b.t === 'wall' && b.low && b.look !== 'fence')); place(M.posts, legs(b => (b.t === 'floor' || b.t === 'belt' || b.t === 'cabin') && b.low));
   belts = builds.filter(b => b.t === 'belt');
@@ -1674,6 +1968,42 @@ function waterNear(x, z, angle, reach) { // first spot in this direction that is
     if ([0, 1.57, 3.14, 4.71].every(a => groundAt(px + Math.sin(a) * 1.4, pz + Math.cos(a) * 1.4) < -0.75)) return { x: px, z: pz };
   }
 }
+function aimedWall() { // the wall in front of the player, for a ramp that leads to its top
+  const fx = Math.sin(me.yaw), fz = -Math.cos(me.yaw); let best = null, near = 6.5;
+  for (const w of builds) {
+    if (w.t !== 'wall' || w.look === 'fence' || w.look === 'door' || Math.abs(w.y - me.y) > 1.6) continue;
+    const flat = w.r % 2 === 0, d = flat ? (w.z - me.z) / fz : (w.x - me.x) / fx; if (!(d > 0.2 && d < near)) continue;
+    if (Math.abs(flat ? me.x + fx * d - w.x : me.z + fz * d - w.z) <= 1.6) { best = w; near = d; }
+  }
+  return best;
+}
+let raise = 0, slide = 0, level = null; // while building, the arrows move the next piece up, down and to the sides. The pieces after it go on at the same height
+const moving = () => !!PIECES[tool] && tool !== 'boat' && lesson === null; // in the lesson the arrows are only for walking
+function movePiece(side, up) {
+  if (!moving()) return;
+  if (up && isMachine(PIECES[tool].t)) return say('את זה שמים על האדמה או על רצפה. רצפה אפשר להעלות! 🟫');
+  const was = raise; raise = clamp(raise + up * 0.5, -9, 9); slide = clamp(slide + side * 0.5, -6, 6);
+  const b = plan(tool);
+  if (up < 0 && b.y < groundAt(b.x, b.z) - 2) { raise = was; say('יותר נמוך אי אפשר, זה כבר בתוך האדמה 🕳️'); }
+  else if (up && raise === was) say('יותר גבוה אי אפשר מכאן. אפשר לטפס ולבנות משם 🧗');
+}
+let spin = 0, wheel = null; // R turns the next piece to the right, and T rolls it like the wheel of a car: floor, ramp, wall, ramp the other way
+const quarter = () => (spin + (wheel?.at === 3 ? 2 : 0)) % 4;
+function turnRight() {
+  if (!PIECES[tool]) return say('קודם בוחרים מה לבנות, ואז מסובבים 🔄');
+  if (tool === 'boat') return say('סירה מסתובבת לאן שמסתכלים ⛵');
+  spin = (spin + 1) % 4;
+}
+function rollOver() {
+  const p = PIECES[tool];
+  if (!p) return say('קודם בוחרים מה לבנות, ואז מסובבים 🔄');
+  const from = wheel?.from ?? tool, look = PIECES[from].look, first = { floor: 0, ramp: 1, wall: 2 }[PIECES[from].t];
+  if (first === undefined || look === 'fence' || (p.mat !== 'wood' && p.mat !== 'stone')) return say('את זה אפשר לסובב רק ימינה 🔄');
+  const at = ((wheel?.at ?? first) + 1) % 4, kind = ['floor', 'ramp', 'wall', 'ramp'][at], side = spin, high = raise, off = slide;
+  const next = kind === PIECES[from].t ? from : Object.keys(PIECES).find(k => PIECES[k].t === kind && PIECES[k].mat === p.mat && !PIECES[k].look && !PIECES[k].retired);
+  setTool(next); piece = from; spin = side; raise = high; slide = off; wheel = { from, at }; drawBar();
+}
+const rampUnder = () => builds.find(b => b.t === 'ramp' && over(b, me.x, me.z) && Math.abs(me.y - rampHeight(b, me.x, me.z)) < 0.8 && Math.sin(me.yaw) * DIRS[b.r % 4][0] - Math.cos(me.yaw) * DIRS[b.r % 4][1] > 0.7); // the player walks up this one
 function plan(piece) { // where the next piece would go
   const { t, mat, look } = PIECES[piece];
   if (t === 'boat') {
@@ -1681,7 +2011,8 @@ function plan(piece) { // where the next piece would go
     return { p: piece, t, x: spot ? spot.x : me.x + Math.sin(me.yaw) * 5, y: spot ? 0 : me.y + 0.5, z: spot ? spot.z : me.z - Math.cos(me.yaw) * 5, r: me.yaw / (Math.PI / 2), ok: !!spot && boats.length < MAX_BOATS };
   }
   // A piece moves in very small steps, 39 places between one square and the next. Close to another piece it clicks onto its edge.
-  const r = ((Math.round(me.yaw / (Math.PI / 2)) % 4) + 4) % 4, [dx, dz] = DIRS[r], h = CELL / 2, wall = t === 'wall', machine = isMachine(t);
+  const climb = t === 'floor' || t === 'ramp' ? rampUnder() : null, quarters = quarter(), aim = t === 'ramp' && !climb && !quarters ? aimedWall() : null, facing = ((Math.round(me.yaw / (Math.PI / 2)) + quarters) % 4 + 4) % 4;
+  const r = !aim ? facing : DIRS.findIndex(([a, b]) => aim.r % 2 ? a === Math.sign(aim.x - me.x) : b === Math.sign(aim.z - me.z)), [dx, dz] = DIRS[r], h = CELL / 2, wall = t === 'wall', machine = isMachine(t);
   const fx = Math.sin(me.yaw), fz = -Math.cos(me.yaw), tilt = Math.min(0.3, me.pitch) * 2.4;
   let far = wall ? clamp(2.0 + tilt, 1.0, 4.4) : clamp(3.1 + tilt, machine ? 1.9 : t === 'ramp' ? 2.4 : 0.6, 4.4); // looking down brings it closer
   if (t === 'roof') { if (!builds.some(b => b.t === 'roof' && over(b, me.x, me.z) && b.y > me.y)) far = 0; }
@@ -1689,12 +2020,17 @@ function plan(piece) { // where the next piece would go
   const middle = o => o.t === 'wall' ? [o.x - DIRS[o.r % 4][0] * h, o.z - DIRS[o.r % 4][1] * h] : [o.x, o.z]; // the middle of its square
   const wx = me.x + fx * Math.max(0, far) - (wall ? dx * h : 0), wz = me.z + fz * Math.max(0, far) - (wall ? dz * h : 0), line = ['belt', 'box', 'lift', 'turret'];
   const friends = builds.filter(o => (machine ? line.includes(t) && (line.includes(o.t) || o.t === 'floor') : !isMachine(o.t)) && Math.abs(o.x - wx) < 4.6 && Math.abs(o.z - wz) < 4.6).map(middle);
+  let joins = 0;
   const fit = (v, axis) => {
-    let best = Math.round(v / NUDGE) * NUDGE, d = t === 'roof' || t === 'belt' ? 0.7 : 0.45;
-    for (const o of friends) { const n = o[axis] + Math.round((v - o[axis]) / CELL) * CELL; if (Math.abs(n - v) < d) { d = Math.abs(n - v); best = n; } }
+    let best = Math.round(v / NUDGE) * NUDGE, d = t === 'belt' || t === 'lift' ? 1.1 : 1.25, hit = 0; // pieces like to join each other
+    for (const o of friends) { const n = o[axis] + Math.round((v - o[axis]) / CELL) * CELL; if (Math.abs(n - v) < d) { d = Math.abs(n - v); best = n; hit = 1; } }
+    joins += hit;
     return Math.round(best * 1000) / 1000;
   };
   let x = fit(wx, 0), z = fit(wz, 1);
+  if (aim) { x = aim.x - dx * h; z = aim.z - dz * h; }
+  if (climb) { x = climb.x + DIRS[climb.r % 4][0] * CELL; z = climb.z + DIRS[climb.r % 4][1] * CELL; } // the next piece goes on from the top of the ramp
+  if (slide) { const [sx, sz] = DIRS[(((Math.round(me.yaw / (Math.PI / 2)) % 4) + 4) % 4 + 1) % 4]; x += sx * slide; z += sz * slide; }
   const turned = t === 'belt' && belts.find(o => Math.abs(o.x - x) < 1 && Math.abs(o.z - z) < 1); // a conveyor may be turned by placing it again
   if (turned) { x = turned.x; z = turned.z; }
   const near = builds.filter(b => !isMachine(b.t) && b.t !== 'roof' && Math.abs(b.x - x) < 4.6 && Math.abs(b.z - z) < 4.6)
@@ -1710,19 +2046,25 @@ function plan(piece) { // where the next piece would go
     y = near.y + Math.round((me.y - near.y) / CELL + 0.05 + up) * CELL;
     low = y - Math.min(...corners) < CELL - 0.2;
   } else { y = base; low = true; }
+  if (t === 'ramp' && quarters === 2 && !climb && near && me.y - groundAt(x, z) > 2) { y -= CELL; low = y - Math.min(...corners) < CELL - 0.2; } // a ramp that goes down from a high floor
+  if (climb) { y = climb.y + (t === 'ramp' && (r - climb.r + 4) % 4 === 2 ? 0 : CELL); low = false; }
+  if (aim) { y = aim.y; low = y - Math.min(...corners) < CELL - 0.2; }
+  if (level !== null && near && !climb && !aim && Math.abs(near.y - level) < 0.01 && me.y - level < 1.5 && me.pitch <= 0.3) { y = level; low = y - Math.min(...corners) < CELL - 0.2; }
   if (t === 'roof') { y = (near ? near.y + Math.round((me.y - near.y) / CELL) * CELL : base) + CELL; low = false; }
+  if (raise && !machine) { y += raise; low = t !== 'roof' && y - Math.min(...corners) < CELL - 0.2; }
   const b = { p: piece, look, t, x: wall ? x + dx * h : x, y, z: wall ? z + dz * h : z, r, low, mat };
   let old;
   if (!machine) {
     const across = o => r % 2 ? [Math.abs(o.x - b.x), Math.abs(o.z - b.z)] : [Math.abs(o.z - b.z), Math.abs(o.x - b.x)]; // how far in front, and how far to the side
-    const same = builds.filter(o => o.t === t && Math.abs(o.y - y) < 1 && (!wall || o.r % 2 === r % 2));
-    old = same.find(o => { const [front, side] = across(o); return wall ? front < 0.4 && side < 1.2 : front < 1 && side < 1; });
+    const same = builds.filter(o => o.t === t && Math.abs(o.y - y) < (raise ? 0.3 : 1) && (!wall || o.r % 2 === r % 2));
+    old = same.find(o => { const [front, side] = across(o); return wall ? front < 0.4 && side < (slide ? 0.3 : 1.2) : slide ? front < 0.3 && side < 0.3 : front < 1 && side < 1; });
     if (old) { b.x = old.x; b.y = old.y; b.z = old.z; } // a wall may become a door, a window or stone
     else if (same.some(o => { const [front, side] = across(o); return side < 2.98 && (wall ? front < 0.02 : front < 2.98 && Math.abs(o.y - b.y) < 0.01); })) { // two pieces that cover each other a little do not flicker
       if (wall) { b.x += dx * 0.03; b.z += dz * 0.03; } else b.y += 0.02;
     }
   }
   const allowed = (!inCave(me) || caveEdge(b.x, b.z) > 1) && Math.hypot(b.x - MOUTH.x, b.z - mouthZ(b)) > 9; // the way in and out stays free
+  b.snug = !machine && (!!aim || !!climb || (joins === 2 && !!near)); // it will be joined to another piece
   b.ok = allowed && Math.max(...corners) > 0.3 && (machine ? turned ? turned.r !== r : !builds.some(o => crowded(t, x, z)(o) && !(['bed', 'chest', 'lamp', 'tramp'].includes(t) && Math.abs(o.y - y) > 2)) : b.y > Math.min(...corners) - 2.5 && (!old || old.p !== piece));
   return b;
 }
@@ -1747,6 +2089,9 @@ function build() {
   if (end && b.t === 'cabin') { builds.push({ ...b, ...end }); setTool('pick'); say('המעלית מוכנה! נכנסים פנימה ו' + (isTouch ? 'לוחצים 👊' : 'לוחצים על E') + ' כדי לנסוע 🛗'); }
   else if (end) { b.lift = 'up'; builds.push({ ...b, ...end }); setTool('pick'); say(isTouch ? 'המעלית מוכנה! מתקרבים ולוחצים 👊 כדי להגדיר אותה 🛗' : 'המעלית מוכנה! מתקרבים ולוחצים על E כדי להגדיר אותה 🛗'); }
   builds.push(b); placeBuilds(); drawBag(); save();
+  if (b.t === 'floor') placeThings();
+  if (raise) level = b.y;
+  raise = slide = 0;
 }
 
 // ---------- Player ----------
@@ -1763,10 +2108,11 @@ function rampHeight(b, x, z) {
   return b.y + clamp((x - b.x) * dx + (z - b.z) * dz + 1.5, 0, 3);
 }
 const over = (b, x, z) => Math.abs(x - b.x) <= 1.55 && Math.abs(z - b.z) <= 1.55;
-function supportAt(x, z, y) {
+const roofHeight = (b, x, z) => b.y + Math.max(0, 1.62 - Math.max(Math.abs(x - b.x), Math.abs(z - b.z))) * 0.84 + 0.01; // four slopes that meet in the middle
+function supportAt(x, z, y) { // from the sky (999) it looks through roofs, so nobody comes home on top of the house
   let h = groundAt(x, z);
-  for (const b of builds) if (b.t !== 'wall' && (b.t === 'floor' || b.t === 'ramp' || b.t === 'belt' || (b.t === 'cabin' && Math.hypot(b.x - x, b.z - z) < 1.3)) && over(b, x, z)) {
-    const top = b.t === 'ramp' ? rampHeight(b, x, z) : b.t === 'cabin' ? b.y + 0.1 : b.y;
+  for (const b of builds) if (b.t !== 'wall' && (b.t === 'floor' || b.t === 'ramp' || b.t === 'belt' || (b.t === 'roof' && y < 900) || (b.t === 'cabin' && Math.hypot(b.x - x, b.z - z) < 1.3)) && over(b, x, z)) {
+    const top = b.t === 'ramp' ? rampHeight(b, x, z) : b.t === 'roof' ? roofHeight(b, x, z) : b.t === 'cabin' ? b.y + 0.1 : b.y;
     if (top <= y + 0.6 && top > h) h = top;
   }
   return h;
@@ -1786,7 +2132,7 @@ function pushOut(o, body, tall) {
     const dx = o.x - b.x, dz = o.z - b.z, d = Math.hypot(dx, dz), r = 1.0 + body;
     if (d < r && d > 0.001) { o.x = b.x + dx / d * r; o.z = b.z + dz / d * r; }
   }
-  for (const b of builds) if (b.t === 'wall' && o.y + tall > b.y && o.y < b.y + tallOf(b) - 0.35) {
+  for (const b of builds) if (b.t === 'wall' && o.y + tall > b.y && o.y < b.y + tallOf(b) - (o === me && b.look !== 'fence' ? 0.8 : 0.35)) { // the player steps from a ramp over the top of the wall it leads to
     const flat = b.r % 2 === 0;
     if (o === me && b.look === 'door' && o.y < b.y + 0.5 && Math.abs(flat ? o.x - b.x : o.z - b.z) < 0.68) continue;
     const hx = flat ? 1.5 : 0.12, hz = flat ? 0.12 : 1.5;
@@ -1805,9 +2151,23 @@ const STRENGTH = { wood: 5, stone: 12, ice: 12, magma: 12 };
 const TONES = { wood: PLANK, stone: [0.66, 0.73, 0.85], ice: STUFF.ice.tone, magma: STUFF.magma.tone };
 const nearWall = (m, mat) => builds.find(b => b.mat === mat && Math.abs(b.y - m.y) < 2.5 && // close enough to touch it
   Math.hypot(Math.max(0, Math.abs(m.x - b.x) - (b.r % 2 ? 0.15 : 1.5)), Math.max(0, Math.abs(m.z - b.z) - (b.r % 2 ? 1.5 : 0.15))) < 0.5 * m.size + 0.5);
+const KINGS = 10;
+function callKings() { // the button in the menu: ten kings climb out of the ground all around the player, or go away again
+  if (monsters.some(m => m.called)) { for (const m of monsters) if (m.called) puff(m.x, m.y + 1.5, m.z, LEVELS[4].hi, 10); monsters = monsters.filter(m => !m.called); return say('המלכים הלכו הביתה 👋'); }
+  if (lesson !== null) return say('קודם מסיימים את הטוטוריאל 🎓');
+  let n = 0;
+  if (!me.boat && !me.ride) for (let i = 0; i < KINGS; i++) for (const far of [16, 13, 20, 10, 24]) {
+    const a = i / KINGS * Math.PI * 2 + 0.3, x = me.x + Math.sin(a) * far, z = me.z - Math.cos(a) * far;
+    if (inCave(me) && caveEdge(x, z) < 2.5) continue;
+    const m = addMonster(4, { x, z });
+    if (!m) continue;
+    Object.assign(m, { called: true, wait: 2.5, face: Math.atan2(me.x - x, z - me.z), hx: undefined, hz: undefined }); n++; break;
+  }
+  say(n ? '👑 ' + n + ' מלכים באים! תתכונן!' : 'פה אין להם מקום. מנסים על היבשה 👑');
+}
 function bashWall(m, dt) { // wood stops level 1, stone stops levels 1 to 3, nothing stops the king for long
   const l = LEVELS[m.level];
-  if (!l.breaks) return;
+  if (!l.breaks || m.called) return; // called kings never break what the player has built
   const w = builds.find(b => {
     if (!l.breaks.includes(b.mat || 'wood') || !separates(b, me, m)) return false;
     const flat = b.r % 2 === 0;
@@ -1976,7 +2336,7 @@ function moveOrbs(dt) {
   for (const p of pools) {
     p.life -= dt; p.wait -= dt;
     if (Math.random() < 0.15) puff(p.x + Math.random() - 0.5, p.y + 0.2, p.z + Math.random() - 0.5, STUFF[p.ice ? 'ice' : 'magma'].tone, 1);
-    if (p.wait <= 0 && safeFor < 6 && me.y < p.y + (p.ice ? 1.6 : 0.9) && Math.hypot(p.x - me.x, p.z - me.z) < p.r) { hurt({ level: 5, x: p.x, z: p.z }); break; }
+    if (p.wait <= 0 && safeFor < 6 && me.y < p.y + (p.ice ? 1.6 : 0.9) && Math.hypot(p.x - me.x, p.z - me.z) < p.r) { hurt({ level: 5, x: p.x, z: p.z, pool: true }); break; }
   }
   pools = pools.filter(p => p.life > 0);
   for (const o of orbs) {
@@ -1984,7 +2344,7 @@ function moveOrbs(dt) {
     o.x += o.vx * dt; o.y += o.vy * dt; o.z += o.vz * dt; o.life -= dt;
     if (o.y < groundAt(o.x, o.z)) { o.life = 0; if (!o.ice) addPool(o.x, o.z, 0.3); }
     else if (builds.some(w => separates(w, was, { x: o.x, z: o.z }))) o.life = 0;
-    else if (Math.hypot(o.x - me.x, o.y - me.y - 0.9, o.z - me.z) < 0.85) { o.life = 0; if (o.ice) { if (safeFor < 6) freeze(); } else if (safeFor < 6) hurt({ level: 5, x: o.x - o.vx, z: o.z - o.vz }); }
+    else if (Math.hypot(o.x - me.x, o.y - me.y - 0.9, o.z - me.z) < 0.85) { o.life = 0; if (o.ice) { if (safeFor < 6 && !blocked({ x: o.x - o.vx, z: o.z - o.vz })) freeze(); } else if (safeFor < 6) hurt({ level: 5, x: o.x - o.vx, z: o.z - o.vz }); }
     if (o.life <= 0) puff(o.x, o.y, o.z, o.ice ? STUFF.ice.tone : [1, 0.5, 0.15], 8);
   }
   orbs = orbs.filter(o => o.life > 0);
@@ -2016,8 +2376,8 @@ function guide(dt) { // arrows to the islands, and the boss's health
   const arrow = (x, z) => `<i style="transform: rotate(${Math.atan2(x - me.x, me.z - z) - me.yaw}rad)">⬆️</i> ${Math.round(Math.hypot(x - me.x, z - me.z))}`;
   const mine = [...boats].sort((a, b) => Math.hypot(a.x - me.x, a.z - me.z) - Math.hypot(b.x - me.x, b.z - me.z))[0];
   const boatLine = me.boat ? '⛵ ' + Math.round(Math.abs(me.boat.v) * 3.6) + ' קמ"ש<br>' : mine ? '⛵ הסירה ' + arrow(mine.x, mine.z) + '<br>' : '⛵ בונים סירה ליד הים<br>';
-  if (inCave(me)) $('quest').innerHTML = '☀️ למעלה ' + arrow(MOUTH.x, MOUTH.z + DOWN) + '<br>🔩 ברזל: יש הרבה<br>🟠 נחושת: נדירה!';
-  else $('quest').innerHTML = boatLine + (hunt ? '🗺️ האוצר ' + arrow(hunt.x, hunt.z) + '<br>' : '') + '🕳️ מתחת לאדמה ' + arrow(MOUTH.x, MOUTH.z) + '<br>' + (!me.boat && onFirst() ? [] : ISLES).map(i => {
+  if (inCave(me)) $('quest').innerHTML = (work && !work.full ? workLine(arrow) : '') + '☀️ למעלה ' + arrow(MOUTH.x, MOUTH.z + DOWN) + '<br>🔩 ברזל: יש הרבה<br>🟠 נחושת: נדירה!';
+  else $('quest').innerHTML = workLine(arrow) + boatLine + (hunt ? '🗺️ האוצר ' + arrow(hunt.x, hunt.z) + '<br>' : '') + '🕳️ מתחת לאדמה ' + arrow(MOUTH.x, MOUTH.z) + '<br>' + (!me.boat && onFirst() ? [] : ISLES).map(i => {
     if (beaten.includes(i.id)) { const t = Math.ceil(bossBack[i.id] ?? BOSS_REST); return '✅ ' + i.icon + ' הבוס חוזר בעוד ' + Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); }
     return `${i.icon} ${i.name} ${arrow(i.x, i.z)}`;
   }).join('<br>');
@@ -2026,11 +2386,22 @@ function guide(dt) { // arrows to the islands, and the boss's health
   if (boss) { $('boss').firstElementChild.textContent = (LEVELS[boss.level].name || '👑 מלך המפלצות') + (!LEVELS[boss.level].boss ? '' : isNight() ? ' 🌙 חזק!' : ' ☀️ חלש'); $('boss').querySelector('i').style.width = boss.hp / boss.max * 100 + '%'; }
 }
 function drawLife() {
-  const [a, b] = $('life').children;
-  a.textContent = '❤️'.repeat(hearts) + '🖤'.repeat(HEARTS - hearts);
+  const [a, b] = $('life').children; document.body.classList.toggle('armed', !!gear.shield);
+  a.innerHTML = '❤️'.repeat(hearts) + '🖤'.repeat(HEARTS - hearts) + (gear.shield ? ` <span class="guard">🛡️</span>` : '');
   b.textContent = (isNight() ? '🌙 לילה ' : '☀️ יום ') + day;
 }
+function blocked(from) { // a raised shield stops everything that comes from the front
+  if (!guarding()) return false;
+  const dx = from.x - me.x, dz = from.z - me.z, d = Math.hypot(dx, dz) || 1;
+  if (d > 0.3 && (dx * Math.sin(me.yaw) - dz * Math.cos(me.yaw)) / d < 0.2) return false;
+  puff(me.x + dx / d * 0.7, me.y + 1.1, me.z + dz / d * 0.7, [1.5, 1.35, 0.6], 18);
+  me.px = -dx / d * 2.5; me.pz = -dz / d * 2.5;
+  if (time - guardSaid > 6) { guardSaid = time; say('🛡️ המגן עצר את המכה!'); }
+  return true;
+}
 function hurt(m) {
+  if (!m.pool && blocked(m)) { m.wait = gear.shield > 1 ? 2.6 : 1.3; m.awe = time + m.wait - 0.1; return; }
+  m.joy = time + 1.8; // it is proud of itself
   hearts = Math.max(0, hearts - (weak(m) ? 1 : LEVELS[m.level].harm * (m.strong || 1))); safeFor = 8; m.wait = 1.3;
   const dx = me.x - m.x, dz = me.z - m.z, d = Math.hypot(dx, dz) || 1;
   me.px = dx / d * 7; me.pz = dz / d * 7;
@@ -2051,7 +2422,7 @@ function startAgain() { // key 0: a completely new game, with the tutorial
   arrows = 0;
   parts = []; rockets = []; robots = []; items = []; riding = [];
   builds = []; placeBuilds(); gone.clear(); day = 1; clock = 0.1; beatenDens.clear();
-  hat = ''; stars = []; tally = newTally(); hunt = null; huntDay = 0;
+  hat = ''; stars = []; tally = newTally(); helped = {}; work = null; hunt = null; huntDay = 0;
   beaten = []; bossBack = {}; bossHp = {}; boats = []; monsters = []; orbs = []; hearts = HEARTS; safeFor = 0;
   for (const i of ISLES) i.awake = false;
   me.boat = me.leftBoat = me.ride = null; $('dark').style.opacity = 0; me.vy = me.px = me.pz = 0;
@@ -2093,6 +2464,8 @@ function nature(dt) {
     const ox = m.x, oz = m.z, l = LEVELS[m.level];
     // Island monsters come only when the player is near, and otherwise walk back to their place
     const calm = m.den ? !sees(m, d) : m.home && (d > (l.boss ? 30 : 20) || Math.hypot(me.x - m.home.x, me.z - m.home.z) > 74);
+    if (m.calm && !calm) m.awe = time + 0.9; // it has just noticed the player
+    m.calm = !!calm;
     if (calm && m.den && (m.rest -= dt) < 0) { const a = Math.random() * 6.28, r = Math.random() * 9; m.rest = 5 + Math.random() * 9; m.hx = m.bx + Math.sin(a) * r; m.hz = m.bz + Math.cos(a) * r; } // walks around its place
     if (calm) { dx = m.hx - m.x; dz = m.hz - m.z; d = Math.hypot(dx, dz) || 1; }
     else if (l.boss) { bossPower(m, d, dx, dz, dt); if (!monsters.length) return; }
@@ -2121,24 +2494,87 @@ function nature(dt) {
     if (!calm && !m.wait && safeFor < 6 && (!l.boss || m.charge > 0) && touches(m, d)) { hurt(m); if (!monsters.length) return; }
   }
 }
-const PARTS = ['body', 'head', 'jaw', 'arm', 'armR', 'leg', 'legR'];
+// What a monster feels shows on its face. lid: 0 open to 1 closed, sad: 0 angry brows to 1 worried brows, up: raised brows, jaw: how far it opens, wide: big eyes, lick: tongue out
+const FEEL = {
+  sleepy: { lid: 0.55, sad: 0.45, up: 0.25, jaw: 0.05, wide: 0.90, lick: 0 },
+  yawn: { lid: 0.92, sad: 0.80, up: 0.80, jaw: 0.75, wide: 0.90, lick: 0.25 },
+  wow: { lid: 0, sad: 0.62, up: 1, jaw: 0.42, wide: 1.55, lick: 0 },
+  angry: { lid: 0.22, sad: 0, up: 0, jaw: 0.20, wide: 1.05, lick: 0 },
+  roar: { lid: 0.10, sad: 0, up: 0.10, jaw: 0.70, wide: 1.25, lick: 0.8 },
+  ouch: { lid: 0.85, sad: 0.95, up: 0.15, jaw: 0.30, wide: 0.90, lick: 0 },
+  scared: { lid: 0, sad: 1, up: 0.75, jaw: 0.24, wide: 1.40, lick: 0 },
+  laugh: { lid: 0.62, sad: 0.50, up: 0.75, jaw: 0.45, wide: 0.95, lick: 0.35 },
+};
+function feeling(m) {
+  if (m.shake > 0) return 'ouch';
+  if (m.joy > time) return 'laugh';
+  if (m.awe > time) return 'wow';
+  if (m.calm) return (time + m.hop0 * 7) % 17 < 2.2 ? 'yawn' : 'sleepy';
+  if (m.hp <= m.max * 0.34) return 'scared';
+  return m.reach > 0.55 ? 'roar' : 'angry';
+}
+function makeFace(m) { // every face changes softly into the next one
+  const name = feeling(m), to = FEEL[name], f = m.look ??= { ...FEEL.sleepy, side: 0 }, k = 1 - Math.exp(-Math.min(0.1, Math.max(0, time - (m.faceAt ?? time))) * (name === 'ouch' ? 16 : 7));
+  const gone = clamp(time - (m.faceAt ?? time), 0, 0.1);
+  if (gone > 0) { // its weight goes into a turn
+    m.bank = (m.bank ?? 0) + (clamp(around(m.face - (m.face0 ?? m.face)) / gone * 0.06, -0.22, 0.22) - (m.bank ?? 0)) * (1 - Math.exp(-gone * 6)); m.face0 = m.face;
+    const step = Math.floor(m.hop / Math.PI); if (step !== m.step) { if (m.step !== undefined && playing && m.gait > 0.5 && m.size > 1.4 && m.y > 0.2 && Math.hypot(m.x - me.x, m.z - me.z) < 26) dust(m.x, m.y, m.z, m.size > 2.5 ? 6 : 3, m.size * 0.7); m.step = step; }
+  }
+  m.faceAt = time; m.mood = name;
+  for (const q in to) f[q] += (to[q] - f[q]) * k;
+  const turn = Math.atan2(me.x - m.x, m.z - me.z) - m.face, side = m.calm ? Math.sin(time * 0.7 + m.hop0) * 0.6 : clamp(Math.atan2(Math.sin(turn), Math.cos(turn)), -1, 1);
+  f.side += (side - f.side) * k;
+  const beat = (time * 0.31 + m.hop0) % 1, blink = beat < 0.05 ? Math.sin(beat / 0.05 * Math.PI) : 0;
+  return { ...f, lid: Math.max(f.lid, name === 'wow' ? 0 : blink), jaw: f.jaw + (name === 'laugh' ? Math.abs(Math.sin(time * 11)) * 0.22 : name === 'scared' ? Math.sin(time * 30) * 0.03 : name === 'roar' ? Math.sin(time * 6) * 0.07 : 0), nod: name === 'laugh' ? Math.sin(time * 11) * 0.07 : name === 'scared' ? Math.sin(time * 26) * 0.02 : 0 };
+}
+const MOODS = { job: '❗', busy: '💬', gift: '🎁', sleepy: '😴', yawn: '🥱', wow: '😲', angry: '😠', roar: '😡', ouch: '😖', scared: '😨', laugh: '😂' };
+function showMoods(e, f, r, u, k, kx) { // a small face above every monster that is near, so its mood is easy to see
+  const box = $('moods'), list = [];
+  for (const m of monsters) {
+    if (!m.mood || m.age < 1) continue;
+    const l = LEVELS[m.level].look, tall = m.size * (m.size < 1.3 ? 1.2 : 1), p = [m.x - e[0], m.y + tall * (l.horns || l.crown || l.ears ? 1.95 : 1.68) - e[1], m.z - e[2]], z = dot(p, f);
+    if (z < 1.2 || z > 34) continue;
+    const x = (dot(p, r) * kx / z + 1) / 2 * innerWidth, y = (1 - dot(p, u) * k / z) / 2 * innerHeight;
+    if (x > -20 && x < innerWidth + 20 && y < innerHeight) list.push([z, x, Math.max(y, 96), m.mood]);
+  }
+  if (lesson === null && !inCave(me)) for (const q of FOLK) {
+    const p = [q.x - e[0], q.y + 2.25 - e[1], q.z - e[2]], z = dot(p, f); if (z < 1.2 || z > 45) continue;
+    const x = (dot(p, r) * kx / z + 1) / 2 * innerWidth, y = (1 - dot(p, u) * k / z) / 2 * innerHeight, sign = !work ? 'job' : work.who !== q.id ? '' : work.full ? 'gift' : 'busy';
+    if (sign && x > -20 && x < innerWidth + 20 && y < innerHeight) list.push([z, x, Math.max(y, 96), sign]);
+  }
+  list.sort((a, b) => a[0] - b[0]); list.length = Math.min(list.length, 12);
+  while (box.children.length < list.length) box.append(document.createElement('span'));
+  [...box.children].forEach((s, i) => {
+    const a = list[i]; s.style.display = a ? '' : 'none'; if (!a) return;
+    if (s.textContent !== MOODS[a[3]]) s.textContent = MOODS[a[3]];
+    const size = clamp(8 / a[0], 0.4, 1);
+    s.style.transform = `translate(${a[1].toFixed(1)}px, ${a[2].toFixed(1)}px) scale(${size.toFixed(2)}) translate(-50%, -100%)`;
+  });
+}
+const PARTS = ['fore', 'foreR', 'shin', 'shinR', 'eyes', 'brow', 'browR', 'lid', 'tongue', 'body', 'head', 'jaw', 'arm', 'armR', 'leg', 'legR'];
 function onScreen(m) { // or close enough to throw a shadow on it
   const l = Math.hypot(look[0], look[2]) || 1, dx = m.x - eye[0], dz = m.z - eye[2], on = (dx * look[0] + dz * look[2]) / l;
   return Math.hypot(dx, dz) < 14 || (on > 0 && Math.abs(dx * look[2] - dz * look[0]) / l < on * innerWidth / innerHeight * 0.63 / Math.max(0.35, l) + 9);
 }
 function placeMonsters() { // nothing here is sudden: they climb slowly out of the ground, and lift their claws little by little
   for (let i = 1; i < LEVELS.length; i++) {
-    const at = Object.fromEntries(PARTS.map(k => [k, []])), look = LEVELS[i].look, bend = look.bend ?? 0.16, b = look.bulk ?? 1;
+    const at = Object.fromEntries(PARTS.map(k => [k, []])), look = LEVELS[i].look, bend = look.bend ?? 0.16, b = look.bulk ?? 1, h = (look.head ?? 1) * (b > 1.3 ? 1.08 : 1);
     for (const m of monsters) if (m.level === i && Math.hypot(m.x - eye[0], m.y + 0.8 * m.size - eye[1], m.z - eye[2]) > 0.9 + 0.7 * m.size && onScreen(m)) { // one that walks right past the camera does not fill the screen
       const a = Math.sin(m.hop) * 0.62 * m.gait, r = m.reach, own = m.hop0 ??= Math.random() * 6, tall = m.size * (m.size < 1.3 ? 1.2 : 1) * (m.den ? 1 - smooth(120, 143, Math.hypot(m.x - me.x, m.z - me.z)) : 1), breath = Math.sin(time * 1.9 + own), low = (1 - smooth(0, 1.6, m.age)) * 1.7 * m.size;
       const tint = warning(m) || (m.spit > 0 && Math.sin(time * 14) > 0) ? [40, 34, 9] : m.shake > 0.2 ? [1.6, 0.6, 0.6] : WHITE;
       const root = chain(move3(m.x, m.y + (0.60 + Math.abs(Math.cos(m.hop)) * 0.035 * m.gait) * tall - low, m.z), spinY(m.face), size3(tall, tall, tall));
-      const body = chain(root, tiltZ(Math.sin(m.hop) * 0.06 * m.gait), tiltX(-bend + breath * 0.02 + r * bend * 0.35));
-      const head = chain(body, move3(0, 0.70, -0.24), tiltX(bend * (1 - r * 0.35) - 0.05), tiltZ(Math.sin(time * 0.8 + own) * 0.15), spinY(Math.sin(time * 0.55 + own * 2) * 0.22 * (1 - r)));
+      const f = makeFace(m), body = chain(root, tiltZ(Math.sin(m.hop) * 0.07 * m.gait - m.bank), spinY(-Math.sin(m.hop) * 0.16 * m.gait), tiltX(-bend - m.gait * 0.07 + breath * 0.02 + r * bend * 0.35 + (m.shake > 0 ? m.shake * 0.7 : 0)));
+      const head = chain(body, move3(0, 0.70, -0.24), tiltX(bend * (1 - r * 0.35) - 0.05), tiltZ(Math.sin(time * 0.8 + own) * 0.15), spinY(Math.sin(time * 0.55 + own * 2) * 0.22 * (1 - r) + f.side * (m.calm ? 0.1 : 0.45)), tiltX(f.nod));
       const put = (k, mat) => at[k].push([mat, tint]), side = (x, q) => chain(body, move3(x * 0.285 * b, 0.51, -0.07), tiltZ(x * (0.10 + 0.10 * r)), tiltX(bend * 0.9 + q * 0.9 + r * (0.95 + Math.sin(time * 3.4 + x + own) * 0.28)));
-      put('body', body); put('head', head); put('jaw', chain(head, move3(0, -0.012, 0), tiltX(-(0.14 + breath * 0.05 + r * 0.42))));
-      put('arm', side(-1, -a)); put('armR', side(1, a));
-      put('leg', chain(root, move3(-0.105 * b, 0, 0.02), tiltX(a))); put('legR', chain(root, move3(0.105 * b, 0, 0.02), tiltX(-a)));
+      put('body', body); put('head', head); const jaw = chain(head, move3(0, -0.012, 0), tiltX(-(0.10 + breath * 0.03 + f.jaw)));
+      put('jaw', jaw); put('tongue', chain(jaw, tiltX(-0.10 * f.lick), size3(1, 1, 0.55 + f.lick * 0.62)));
+      put('eyes', chain(head, move3(f.side * 0.016 * h, 0.095 * h, 0), size3(1, f.wide, 1)));
+      put('lid', chain(head, move3(0, 0.136 * h, 0), size3(1, 0.10 + 0.98 * f.lid, 1)));
+      for (const x of [-1, 1]) put(x < 0 ? 'brow' : 'browR', chain(head, move3(x * 0.072 * h, (0.131 + f.up * 0.034) * h, -0.193 * h), tiltZ(-x * f.sad * 0.78)));
+      const aL = side(-1, -a), aR = side(1, a), elbow = q => 0.12 + m.gait * 0.30 + r * (0.45 + Math.sin(time * 3.4 + q + own + 0.9) * 0.40);
+      put('arm', aL); put('armR', aR); put('fore', chain(aL, bendAt(-0.06, -0.35, 0.055, elbow(-1)))); put('foreR', chain(aR, bendAt(0.06, -0.35, 0.055, elbow(1))));
+      const lL = chain(root, move3(-0.105 * b, 0, 0.02), tiltX(a)), lR = chain(root, move3(0.105 * b, 0, 0.02), tiltX(-a)), hock = q => -m.gait * (0.08 + Math.max(0, q) * 0.85);
+      put('leg', lL); put('legR', lR); put('shin', chain(lL, bendAt(0, -0.36, 0.08, hock(Math.cos(m.hop))))); put('shinR', chain(lR, bendAt(0, -0.36, 0.08, hock(-Math.cos(m.hop)))));
     }
     for (const k of PARTS) if (at[k].length || monsterModels[i][k].count) place(monsterModels[i][k], at[k]);
   }
@@ -2226,7 +2662,7 @@ function careForBoats(dt) { // nobody gets stuck: a boat always waits on the isl
   // Right after stepping off, only standing on the boat itself gets back in
   const onIt = near && Math.hypot(near.x - me.x, near.z - me.z) < 1.9 && time - (me.leftAt || 0) > 1.2;
   if (near && !me.boat && (near !== me.leftBoat || onIt)) boardBoat(near);
-  else if (keys.KeyE && !me.boat && !nearDoor() && !doorUsed && !nearLift() && !nearCabin() && !inCave(me)) boardNearest();
+  else if (keys.KeyE && !me.boat && !nearDoor() && !doorUsed && !nearLift() && !nearCabin() && !nearPerson() && !chestBy() && !inCave(me)) boardNearest();
   if ((boatCheckIn -= dt) > 0 || me.boat) return;
   boatCheckIn = 2;
   const isle = ISLES.find(i => Math.hypot(me.x - i.x, me.z - i.z) < 78) || (Math.hypot(me.x, me.z) < 1100 && { x: 0, z: 0, main: true });
@@ -2247,15 +2683,18 @@ function move(dt) {
   }
   const f = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) - stick.y;
   const s = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + stick.x;
-  const len = Math.hypot(f, s), want = len > 0.1 ? (keys.ShiftLeft || keys.ShiftRight || stick.run ? 9.5 : 6.5) * Math.min(1, len) : 0;
+  if (!(keys.KeyW || keys.ArrowUp)) sprint = false;
+  const len = Math.hypot(f, s), want = len > 0.1 ? (guarding() ? 3.8 : sprint || stick.run || (!gear.shield && (keys.ShiftLeft || keys.ShiftRight)) ? 9.5 : 6.5) * Math.min(1, len) : 0;
   const x0 = me.x, z0 = me.z;
-  me.speed += (want - me.speed) * Math.min(1, dt * 12);
-  if (len > 0.1) {
-    const dir = me.yaw + Math.atan2(s, f);
+  me.speed += (want - me.speed) * Math.min(1, dt * (want > me.speed ? 9 : 22));
+  if (len > 0.1) me.dir = me.yaw + Math.atan2(s, f);
+  if (me.speed > 0.15 && me.dir !== undefined) { // a body does not stop in one moment
+    const dir = me.dir, far = 0.25 + me.speed * dt;
+    if (len <= 0.1 && me.onGround && me.y - supportAt(me.x + Math.sin(dir) * far, me.z - Math.cos(dir) * far, me.y) > 0.7) me.speed = 0; // nobody slides off an edge after letting go of the keys
     me.x += Math.sin(dir) * me.speed * dt; me.z -= Math.cos(dir) * me.speed * dt;
-    if (!using && !casting) me.face = turnTo(me.face, dir, Math.min(1, dt * 12));
+    if (!using && !casting && !guarding()) me.face = turnTo(me.face, dir, Math.min(1, dt * 12));
   }
-  if (using || casting || tool !== 'pick') me.face = turnTo(me.face, me.yaw, Math.min(1, dt * 14));
+  if (using || casting || guarding() || tool !== 'pick') me.face = turnTo(me.face, me.yaw, Math.min(1, dt * 14));
   me.x += (me.px || 0) * dt; me.z += (me.pz || 0) * dt; // pushed by a monster
   me.px = (me.px || 0) * Math.exp(-6 * dt); me.pz = (me.pz || 0) * Math.exp(-6 * dt);
   const ride = beltAt(me.x, me.z); // conveyors carry the player too
@@ -2271,6 +2710,7 @@ function move(dt) {
   me.walk += me.speed * dt * 1.7;
   if (me.onGround && (keys.Space || jumping)) { me.vy = 8.5; me.onGround = false; }
   const floor = supportAt(me.x, me.z, me.y);
+  if (me.y < floor) { me.y = floor; if (me.vy < 0) me.vy = 0; } // a ramp that rises under a jump lifts the player, who never goes through it
   const spring = me.vy <= 0 && me.y - floor < 0.6 && builds.find(b => b.t === 'tramp' && Math.hypot(b.x - me.x, b.z - me.z) < 1.25 && Math.abs(b.y - me.y) < 1.3);
   if (spring) { me.vy = keys.Space || jumping ? 32.9 : 24.3; me.onGround = false; tally.bounce++; puff(spring.x, spring.y + 0.5, spring.z, [1.0, 0.76, 0.22], 6); }
   if (me.onGround && me.y - floor < 0.55) { me.y = floor; me.vy = 0; return; } // stay glued when walking downhill
@@ -2280,7 +2720,7 @@ function move(dt) {
   if (me.vy > 0 && builds.some(b => (b.t === 'floor' || b.t === 'roof') && over(b, me.x, me.z) && me.y + TALL <= b.y - 0.1 && ny + TALL > b.y - 0.2)) { me.vy = 0; return; }
   me.onGround = ny <= floor && me.vy <= 0;
   me.y = me.onGround ? floor : ny;
-  if (me.onGround) me.vy = 0;
+  if (me.onGround) { if (me.vy < -5) { me.land = Math.min(1, -me.vy / 15); if (me.y > 0.2) dust(me.x, me.y, me.z, 5); } me.vy = 0; } // the knees take the landing
 }
 function findTarget() {
   let best = null, score = 1e9;
@@ -2292,7 +2732,7 @@ function findTarget() {
   for (const m of monsters) if (Math.abs(m.y - me.y) < 2 && !wallBetween(me, m)) check(m, m.x, m.z, 0.5 * m.size, -4);
   if (best) return best;
   for (const t of close) if (!t.fall && Math.abs(t.y - me.y) < 3) check(t, t.x, t.z, t.r, 0);
-  for (const b of builds) if (Math.abs(b.y + (b.t === 'wall' || b.t === 'ramp' ? 1 : b.t === 'roof' ? -2 : 0) - me.y) < 2) check(b, b.x, b.z, 0.3, 4);
+  for (const b of builds) if (Math.abs(b.y + (b.t === 'wall' || b.t === 'ramp' ? 1 : b.t === 'roof' && me.y < b.y - 0.5 ? -2 : 0) - me.y) < 2) check(b, b.x, b.z, 0.3, 4);
   return best;
 }
 function strike() {
@@ -2315,7 +2755,7 @@ function hitMonster(m, power, from) {
     m.px = dx / d * push; m.pz = dz / d * push;
     puff(m.x, m.y + 0.8 * m.size, m.z, LEVELS[m.level].hi, m.hp > 0 ? 7 : 22);
     if (m.hp <= 0) {
-      monsters.splice(monsters.indexOf(m), 1); tally.monster++; if (m.den) beatenDens.set(m.den, time + 240); // another one comes after four minutes
+      monsters.splice(monsters.indexOf(m), 1); tally.monster++; if (m.level === 4) tally.king++; if (m.den) beatenDens.set(m.den, time + 240); // another one comes after four minutes
       if (LEVELS[m.level].boss) return beatBoss(m.home);
       hearts = Math.min(HEARTS, hearts + (m.home ? 1 : m.level)); drawLife();
       if (m.level === 4 && !inCave(me)) fireworks(8);
@@ -2355,13 +2795,13 @@ function shootArrow() {
 function launch(ball) { // an arrow or a magic ball
   const from = [me.x + Math.cos(me.yaw) * 0.35, me.y + 1.35, me.z + Math.sin(me.yaw) * 0.35];
   // Fly to whatever is under the little circle in the middle of the screen
-  let far = 40;
+  let far = ball ? 185 : 40;
   for (const m of monsters) {
     const v = [m.x - eye[0], m.y + 0.65 * m.size - eye[1], m.z - eye[2]], along = dot(v, look);
     if (along > 2 && along < far && Math.hypot(...v.map((n, i) => n - look[i] * along)) < 0.75 * m.size + 0.3) far = along;
   }
   const d = norm(from.map((n, i) => eye[i] + look[i] * far - n));
-  shots.push({ x: from[0], y: from[1], z: from[2], d, ball, life: ball ? 1.4 : 0.75 });
+  shots.push({ x: from[0], y: from[1], z: from[2], d, ball, life: ball ? 3.5 : 0.75 }); // a magic ball flies 182 steps, five times as far as before
   if (ball) puff(...from, STUFF.magic.tone, 5);
 }
 function moveShots(dt) {
@@ -2369,7 +2809,7 @@ function moveShots(dt) {
   if (tool === 'bow' && using && !drawIn && frozen <= 0 && !me.boat) shootArrow();
   if (casting && !drawIn && frozen <= 0 && !me.boat) { launch(true); drawIn = BALL_EVERY; }
   for (const a of shots) for (let i = 0; i < 4 && a.life > 0; i++) { // small steps, so a fast arrow never jumps over anything
-    const was = { x: a.x, y: a.y - 0.5, z: a.z }, k = (a.ball ? 26 : 38) * dt / 4;
+    const was = { x: a.x, y: a.y - 0.5, z: a.z }, k = (a.ball ? 52 : 38) * dt / 4;
     a.x += a.d[0] * k; a.y += a.d[1] * k; a.z += a.d[2] * k; a.life -= dt / 4;
     const m = monsters.find(m => Math.hypot(m.x - a.x, m.y + 0.65 * m.size - a.y, m.z - a.z) < 0.65 * m.size + (a.ball ? 0.35 : 0.15));
     if (m) { a.life = 0; hitMonster(m, a.ball ? BALL_POWER : ARROW_POWER, was); if (a.ball) puff(a.x, a.y, a.z, STUFF.magic.tone, 18); }
@@ -2412,19 +2852,40 @@ function act(dt) {
     box.querySelector('i').style.width = (target.hp === undefined ? 100 : target.hp / target.max * 100) + '%';
   }
 }
+function dust(x, y, z, n, big = 1) { // a little earth from under a foot
+  const [r, g, b] = inCave({ z }) ? [0.42, 0.38, 0.35] : [0.50, 0.40, 0.27];
+  for (let i = 0; i < n; i++) chips.push({ x: x + (Math.random() - 0.5) * 0.4 * big, y: y + 0.05, z: z + (Math.random() - 0.5) * 0.4 * big, vx: (Math.random() - 0.5) * 1.6 * big, vy: 0.8 + Math.random() * 1.2 * big, vz: (Math.random() - 0.5) * 1.6 * big, life: 0.4, spin: Math.random() * 6, tone: [r, g, b] });
+}
+const around = a => Math.atan2(Math.sin(a), Math.cos(a));
 function placePlayer() {
-  const run = Math.min(1, me.speed / 6), a = Math.sin(me.walk) * 0.85 * run, air = me.onGround ? 0 : 0.5;
-  const bob = Math.abs(Math.cos(me.walk)) * 0.06 * run;
-  const root = chain(move3(me.x, me.y + 0.78 + bob, me.z), spinY(me.face), tiltX(-0.12 * run));
-  const joint = (x, y, z, ang) => chain(root, move3(x, y, z), tiltX(ang));
+  const dt = clamp(time - (me.at ?? time), 0, 0.1), ease = q => 1 - Math.exp(-dt * q); me.at = time;
+  const run = Math.min(1, me.speed / 6), w = me.walk, a = Math.sin(w) * 0.74 * run, air = me.onGround ? 0 : 0.5, fast = clamp((me.speed - 6.5) / 3, 0, 1);
+  if (dt > 0) { // leans into turns, forward when it speeds up and back when it stops
+    me.bank = (me.bank ?? 0) + (clamp(around(me.face - (me.face0 ?? me.face)) / dt * 0.045, -0.20, 0.20) * run - (me.bank ?? 0)) * ease(8);
+    me.tip = (me.tip ?? 0) + (clamp((me.speed - (me.speed0 ?? me.speed)) / dt * 0.007, -0.16, 0.16) - (me.tip ?? 0)) * ease(10);
+    me.land = (me.land ?? 0) * Math.exp(-dt * 7); me.face0 = me.face; me.speed0 = me.speed;
+    const step = Math.floor(w / Math.PI); if (step !== me.step) { if (fast > 0.5 && me.onGround && !me.boat && me.y > 0.2) dust(me.x, me.y, me.z, 2); me.step = step; }
+  }
+  const low = me.land ?? 0, bob = Math.abs(Math.cos(w)) * 0.06 * run, breath = Math.sin(time * 1.8) * (1 - run);
+  const root = chain(move3(me.x, me.y + 0.94 + bob - low * 0.17, me.z), spinY(me.face), tiltZ(-(me.bank ?? 0)), tiltX(-0.10 * run - 0.08 * fast - (me.tip ?? 0) - low * 0.16));
+  const twist = Math.sin(w) * 0.13 * run, torso = chain(root, spinY(-twist), tiltX(breath * 0.012));
+  const joint = (x, y, z, ang) => chain(torso, move3(x, y, z), tiltX(ang)), left = -a * 0.95 + air + breath * 0.03;
   const hit = swing > 0 ? (swing < 0.5 ? 0.6 + swing * 3.6 : 2.4 - (swing - 0.5) * 3.6) : 0;
-  const right = swing > 0 ? hit : casting || tool !== 'pick' ? 1.2 : a * 0.8 + 0.25;
-  place(M.body, [[root]]);
-  place(M.head, [[joint(0, 0.70, 0, clamp(me.pitch * 0.4, -0.3, 0.3))]]);
-  place(M.arm, [[joint(-0.335, 0.58, 0, -a * 0.8 + air)]]); place(M.armR, [[joint(0.335, 0.58, 0, right)]]);
-  place(M.leg, [[joint(-0.14, 0, 0, a + air)]]); place(M.legR, [[joint(0.14, 0, 0, -a - air * 0.6)]]);
+  const right = swing > 0 ? hit : casting || tool !== 'pick' ? 1.2 : a * 0.85 + 0.15 + breath * 0.03;
+  me.guard = (me.guard ?? 0) + ((guarding() ? 1 : 0) - (me.guard ?? 0)) * ease(18); const up = me.guard;
+  const armL = chain(torso, move3(-0.295, 0.535, 0), spinY(0.5 * up), tiltX(left + (1.42 - left) * up)), armR = joint(0.295, 0.535, 0, right), hand = chain(armR, bendAt(0, -0.23, 0, swing > 0 ? 0.15 : casting || tool !== 'pick' ? 0 : 0.22 + run * 0.35));
+  place(M.body, [[torso]]);
+  me.headAt = chain(torso, move3(0, 0.665 + breath * 0.004, 0), spinY(twist), tiltX(clamp(me.pitch * 0.4, -0.3, 0.3) + (me.tip ?? 0) * 0.5), size3(0.74, 0.76, 0.74));
+  place(M.head, [[me.headAt]]);
+  place(M.arm, [[armL]]); place(M.fore, [[chain(armL, bendAt(0, -0.23, 0, (0.20 + run * 0.65 + fast * 0.35) * (1 - up)))]]);
+  place(M.armR, [[armR]]); place(M.foreR, [[hand]]);
+  const knee = q => -(0.06 + run * (0.16 + Math.max(0, q) * (0.95 + fast * 0.35)) + low * 1.25), squat = low * 0.72; // the knee folds while the leg swings forward
+  const legL = chain(root, move3(-0.112, 0, 0), tiltX(a + air + squat + run * 0.10)), legR = chain(root, move3(0.112, 0, 0), tiltX(-a - air * 0.6 + squat + run * 0.10));
+  place(M.leg, [[legL]]); place(M.legR, [[legR]]);
+  place(M.shin, [[chain(legL, bendAt(0, -0.41, 0, air ? -0.95 : knee(Math.cos(w))))]]); place(M.shinR, [[chain(legR, bendAt(0, -0.41, 0, air ? -0.45 : knee(-Math.cos(w))))]]);
   for (const k in held) held[k].forEach((m, level) => {
-    if (m) place(m, (casting ? k === 'wand' : tool === 'bow' || tool === 'wand' ? k === tool : tool === 'pick' && holding === k) && gear[k] === level ? [[joint(0.335, 0.58, 0, right)]] : []);
+    if (m && k === 'shield') place(m, gear.shield === level ? [[up > 0.35 ? armL : chain(torso, move3(0, 0.36, 0.44), spinY(Math.PI), tiltX(Math.PI / 2), move3(0, 0.60, 0))]] : []);
+    else if (m) place(m, (casting ? k === 'wand' : tool === 'bow' || tool === 'wand' ? k === tool : tool === 'pick' && holding === k) && gear[k] === level ? [[hand]] : []);
   });
   place(M.chip, chips.map(c => [chain(move3(c.x, c.y, c.z), spinY(c.spin + c.life * 9), tiltX(c.life * 12)), c.tone]));
 }
@@ -2632,6 +3093,8 @@ function placeMachines() {
 }
 const ROBOT_PRICE = { wood: 80, stone: 40, iron: 10, copper: 5 };
 const MACHINES = [
+  { icon: '🧍', name: 'מעלית לאנשים', text: 'נוסעים בה למערה ובחזרה!', price: PIECES.cabin, tool: 'cabin' },
+  { icon: '🛗', name: 'מעלית לחומרים', text: 'מעלה או מורידה חומרים!<br>מחברים אותה למסוע או לארגז', price: PIECES.lift, tool: 'lift' },
   { icon: '🤖', name: 'רובוט עצים', text: 'עף וחוטב עצים לבד!', price: ROBOT_PRICE, robot: 'wood', max: 4 },
   { icon: '🤖', name: 'רובוט אבנים', text: 'עף ושובר סלעים לבד!', price: ROBOT_PRICE, robot: 'stone', max: 4 },
   { icon: '⛏️', name: 'רובוט כורה', text: 'אוסף ברזל ונחושת לבד!<br>עובד מתחת לאדמה', price: { wood: 80, stone: 60, iron: 20, copper: 10 }, robot: 'mine', max: 4 },
@@ -2639,7 +3102,6 @@ const MACHINES = [
   { icon: '💗', name: 'רחפן ריפוי', text: 'מחזיר לך לבבות', price: { wood: 60, stone: 60, iron: 10, copper: 10 }, robot: 'heal', max: 1 },
   { icon: '🗼', name: 'מגדל הגנה', text: 'שומר על הבסיס ויורה לבד', price: PIECES.turret, tool: 'turret' },
   { icon: '📦', name: 'ארגז', text: 'הרובוטים שמים בו את מה שאספו', price: PIECES.box, tool: 'box' },
-  { icon: '🛗', name: 'מעלית', text: 'מעלה או מורידה חומרים!<br>מחברים אותה למסוע או לארגז', price: PIECES.lift, tool: 'lift' },
   { icon: '⏩', name: 'מסוע', text: 'מסיע חומרים עד לארגז', price: PIECES.belt, tool: 'belt' },
 ];
 function machineCards() {
@@ -2789,7 +3251,7 @@ function warn(text) { // a very big warning before a boss uses a power
   $('warn').textContent = text; $('warn').classList.add('on');
   clearTimeout(warnTimer); warnTimer = setTimeout(() => $('warn').classList.remove('on'), 2000);
 }
-const TOUCH_WORDS = [['לוחצים על E', 'לוחצים על 👊'], ['העכבר מכוון, רווח יורדים', 'האצבע מכוונת, ⬆️ יורדים'], ['לוחצים על העכבר', 'לוחצים על הכפתור העגול'], ['לוחצים עליה כדי לפתוח', 'לוחצים על 👊 כדי לפתוח'], ['לוחצים על 3 🔨', 'לוחצים על הסדנה 🔨']];
+const TOUCH_WORDS = [['מחזיקים Shift', 'מחזיקים 🛡️'], ['לוחצים על E', 'לוחצים על 👊'], ['העכבר מכוון, רווח יורדים', 'האצבע מכוונת, ⬆️ יורדים'], ['לוחצים על העכבר', 'לוחצים על הכפתור העגול'], ['לוחצים עליה כדי לפתוח', 'לוחצים על 👊 כדי לפתוח'], ['לוחצים על 3 🔨', 'לוחצים על הסדנה 🔨']];
 function say(text) {
   if (isTouch) for (const [a, b] of TOUCH_WORDS) text = text.replace(a, b);
   $('msg').textContent = text; $('msg').style.opacity = 1;
@@ -2804,6 +3266,7 @@ const RECIPES = [
   { id: 'pick', icon: '⛏️', name: 'מכוש חזק', does: ['שובר סלעים מהר ונותן יותר אבן', 'שתי מכות והסלע נשבר!'], cost: [{ wood: 50, stone: 10 }, { wood: 60, stone: 60 }] },
   { id: 'sword', icon: '⚔️', name: 'חרב', does: ['פי 2 יותר חזקה נגד מפלצות', 'פי 3 יותר חזקה נגד מפלצות!'], cost: [{ wood: 40, stone: 30 }, { wood: 80, stone: 80 }] },
   { id: 'wand', icon: '🪄', name: 'שרביט קסם', does: ['יורה כדורי קסם!<br>פי 5 יותר חזק מחרב זהב.<br>גבישים יש באי הקסם'], cost: [{ wood: 20, stone: 0, magic: 30 }] },
+  { id: 'shield', icon: '🛡️', name: 'מגן', does: ['מחזיקים Shift והמגן<br>עוצר מכות מקדימה!', 'חזק יותר: המפלצת<br>נבהלת לזמן ארוך!'], cost: [{ wood: 50, stone: 20 }, { wood: 80, stone: 100 }] },
   { id: 'bow', icon: '🏹', name: 'קשת', does: ['יורים במפלצות מרחוק!<br>מקבלים גם 10 חצים'], cost: [{ wood: 50, stone: 20 }] },
 ];
 let hinted = false;
@@ -2831,7 +3294,7 @@ function drawBench() {
   $('benchBack').textContent = room ? 'חזרה לסדנה' : 'חזרה למשחק';
   $('benchBag').textContent = bagText();
   if (!room) return $('cards').replaceChildren(...[['tools', '🧰', 'כלים', 'לחצוב ולהילחם חזק יותר'],
-    ['auto', '🤖', 'אוטומציה', automation() ? 'רובוטים, רחפנים ומסועים' : '🔒 ' + parts.length + ' מתוך 3 חלקים']].map(([id, icon, name, text]) => {
+    ['auto', '🤖', 'אוטומציה', automation() ? 'מעליות, רובוטים ומסועים' : '🔒 ' + parts.length + ' מתוך 3 חלקים']].map(([id, icon, name, text]) => {
     const b = document.createElement('button');
     b.className = 'big'; b.innerHTML = `<em>${icon}</em>${name}<small>${text}</small>`;
     b.onclick = () => { room = id; drawBench(); };
@@ -2842,7 +3305,7 @@ function drawBench() {
     const level = gear[r.id], cost = r.cost[level], card = document.createElement('div');
     card.className = 'card';
     card.innerHTML = `<em>${r.icon}</em><b>${r.name} ${r.cost.length === 1 ? '' : cost ? 'רמה ' + (level + 1) : 'זהב'}</b>` +
-      (cost ? `${r.does[level]}<br>${costText(cost)}` : r.id === 'bow' ? 'יש לך קשת! לוחצים על 4' : r.id === 'wand' ? isTouch ? 'יש לך שרביט! בוחרים 🪄 למטה' : 'יש לך שרביט! הכפתור הימני בעכבר זורק כדורי קסם' : r.id === 'sword' ? 'חרב חזקה מאוד! 🏆' : 'הכי חזק שיש! 🏆');
+      (cost ? `${isTouch ? r.does[level].replace("Shift", "🛡️") : r.does[level]}<br>${costText(cost)}` : r.id === 'bow' ? 'יש לך קשת! לוחצים על 4' : r.id === 'shield' ? isTouch ? 'המגן הכי חזק! מחזיקים את 🛡️ כדי לחסום' : 'המגן הכי חזק! מחזיקים Shift כדי לחסום' : r.id === 'wand' ? isTouch ? 'יש לך שרביט! בוחרים 🪄 למטה' : 'יש לך שרביט! הכפתור הימני בעכבר זורק כדורי קסם' : r.id === 'sword' ? 'חרב חזקה מאוד! 🏆' : 'הכי חזק שיש! 🏆');
     if (cost) {
       const b = document.createElement('button');
       b.textContent = canPay(cost) ? 'לבנות!' : 'חסר עוד קצת';
@@ -2857,7 +3320,7 @@ function craft(id) {
   const cost = RECIPES.find(r => r.id === id).cost[gear[id]];
   if (!cost || !canPay(cost)) return;
   pay(cost); gear[id]++;
-  if (id === 'bow') arrows = 10; else holding = id;
+  if (id === 'bow') arrows = 10; else if (id === 'shield') drawLife(); else holding = id;
   drawBar();
   drawBag(); drawBench(); save();
 }
@@ -2870,7 +3333,7 @@ function openBench() {
 }
 function closeBench() {
   benchOpen = false; if (tool === 'bench') setTool('pick');
-  $('bench').style.display = $('buildMenu').style.display = $('chestMenu').style.display = $('liftMenu').style.display = 'none'; start();
+  $('bench').style.display = $('buildMenu').style.display = $('chestMenu').style.display = $('liftMenu').style.display = $('talkMenu').style.display = $('mapMenu').style.display = 'none'; start();
 }
 // ----- Chest -----
 let chest = null;
@@ -2971,7 +3434,7 @@ let piece = 'wall'; // the last piece chosen in the building menu
 function openBuild() {
   openBench(); $('bench').style.display = 'none'; $('buildMenu').style.display = 'flex';
   $('buildBag').textContent = bagText();
-  const groups = {};
+  const groups = automation() ? { 'אוטומציה': [] } : {}; // first, so nobody has to look for it
   for (const id in PIECES) if (!PIECES[id].retired) if (PIECES[id].group !== 'אוטומציה' || automation()) (groups[PIECES[id].group] ??= []).push(id);
   $('pieces').replaceChildren(...Object.entries(groups).flatMap(([name, ids]) => {
     const h = document.createElement('h3'), row = document.createElement('div');
@@ -2980,7 +3443,7 @@ function openBuild() {
       const p = PIECES[id], b = document.createElement('button');
       b.className = 'piece' + (id === piece ? ' on' : '') + (canPay(p) ? '' : ' poor');
       b.innerHTML = `<b>${p.icon}</b>${p.name}<br><small>${costText(p)}</small>`;
-      b.onclick = () => { closeBench(); setTool(id); say(p.name + ' ' + p.icon + (p.tip ? ' ' + p.tip : p.t === 'bed' ? ' בלילה עומדים עליה כדי לישון' : ' לוחצים על העכבר כדי לבנות')); };
+      b.onclick = () => { closeBench(); setTool(id); say(p.name + ' ' + p.icon + (p.tip ? ' ' + p.tip : p.t === 'bed' ? ' בלילה עומדים עליה כדי לישון' : isTouch ? ' החיצים מזיזים את זה' : ' החיצים מזיזים, R ו-T מסובבים')); };
       return b;
     }));
     return [h, row];
@@ -2997,12 +3460,12 @@ function drawBar() {
     b.className = 'slot' + (id === now ? ' on' : '');
     b.innerHTML = `<b>${icon}</b>${key} ${name}`;
     b.onpointerdown = e => { e.preventDefault(); if (playing) choose(key - 1); };
-    b.ontouchend = e => e.preventDefault(); // or the same tap also presses what the opened menu puts under the finger
     return b;
   }));
 }
 function setTool(id) {
-  tool = id; swing = 0; using = casting = false;
+  tool = id; swing = 0; using = casting = false; raise = slide = 0; spin = 0; wheel = null; if (!PIECES[id]) level = null;
+  document.body.classList.toggle('building', moving()); if (moving()) for (const k in keys) if (k.startsWith('Arrow')) keys[k] = false;
   if (PIECES[id]) piece = id;
   drawBar();
 }
@@ -3018,19 +3481,22 @@ function start() { playing = true; menu.style.display = 'none'; lock(); if (less
 function pause() {
   playing = using = casting = jumping = false;
   for (const k in keys) keys[k] = false;
-  menu.style.display = 'flex'; $('play').textContent = '🔊 להמשיך עם קול'; $('playQuiet').textContent = '🔇 להמשיך בלי קול'; hush();
+  menu.style.display = 'flex'; $('kingsCall').textContent = monsters.some(m => m.called) ? '👋 שהמלכים ילכו' : '👑 לזמן 10 מלכים'; $('play').textContent = '🔊 להמשיך עם קול'; $('playQuiet').textContent = '🔇 להמשיך בלי קול'; hush();
   save();
 }
 function use(on) {
   if (me.ride || (on && frozen > 0)) return;
   if (on && playing && isTouch && tool !== 'pick' && !me.boat && !nearestMonster(me.x, me.z, 12)) { // the door and the elevator open with any tool
+    if (nearPerson()) return openTalk(nearPerson());
     if (nearDoor()) return goThrough();
     if (nearCabin()) return rideCabin(nearCabin());
+    if (!PIECES[tool] && chestBy(0.5)) return openChest(chestBy(0.5));
   }
+  if (on && playing && tool === 'pick' && frozen <= 0 && nearPerson() && !findTarget()) return openTalk(nearPerson());
   const b = on && playing && tool === 'pick' && !me.boat && clickedBoat();
   if (b) return boardBoat(b);
   if (on && playing && tool === 'pick' && frozen <= 0 && nearDoor() && !findTarget()) return goThrough();
-  if (on && playing && tool === 'pick' && !me.boat && frozen <= 0) { if (isTouch && nearCabin()) return rideCabin(nearCabin()); const c = findTarget(); if (c && c.t === 'chest') return openChest(c); if (isTouch && c && c.t === 'lift') return openLift(c); }
+  if (on && playing && tool === 'pick' && !me.boat && frozen <= 0) { if (isTouch && nearCabin()) return rideCabin(nearCabin()); const seen = findTarget(), c = seen?.monster ? seen : chestBy(isTouch ? 0.5 : 0.7) ?? seen; if (c && c.t === 'chest') return openChest(c); if (isTouch && c && c.t === 'lift') return openLift(c); }
   if (tool === 'wand' && isTouch) { casting = on && playing; return; } // a phone has no right button
   using = on && playing && (tool === 'pick' || tool === 'bow' || tool === 'wand');
   if (on && playing && tool === 'bench') openBench();
@@ -3039,13 +3505,14 @@ function use(on) {
 function useTouch() { isTouch = true; document.body.classList.add('touch'); }
 if (matchMedia('(pointer: coarse)').matches) useTouch();
 addEventListener('touchstart', useTouch, { passive: true });
+$('kingsCall').onclick = () => { start(); callKings(); };
 $('playQuiet').onclick = () => { voiceOn = false; start(); };
 $('play').onclick = () => { voiceOn = true; start(); };
 document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && playing) pause(); });
 addEventListener('blur', () => { if (playing) { pause(); if (document.pointerLockElement) document.exitPointerLock(); } });
 addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('keydown', e => {
-  if (benchOpen && !e.repeat && /^(Escape|Digit[23]|Numpad[23])$/.test(e.code)) return closeBench();
+  if (benchOpen && !e.repeat && (/^(Escape|Digit[23]|Numpad[23])$/.test(e.code) || (e.code === 'KeyM' && $('mapMenu').style.display === 'flex'))) return closeBench();
   if (!playing) return;
   if (e.code === 'Escape') return pause();
   if (/^(Arrow|Space)/.test(e.code)) e.preventDefault();
@@ -3055,8 +3522,13 @@ addEventListener('keydown', e => {
     if (time - zeroAt > 5) { zeroAt = time; return say('להתחיל הכול מחדש? הכול ייעלם! לוחצים שוב על 0'); }
     startAgain(); save(); return location.reload(); // reloading also brings the newest version of the game
   }
+  const way = moving() && { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.code];
+  if (way) return movePiece(...way);
   if (e.code === 'KeyL' && !e.repeat) return callBoat();
+  if ((e.code === 'KeyR' || e.code === 'KeyT') && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) return e.code === 'KeyR' ? turnRight() : rollOver();
+  if (e.code === 'KeyM' && !e.repeat) return openMap();
   if (e.code === 'KeyX' && lesson !== null && !e.repeat) return $('stopLearn').onclick(); // the mouse is busy looking around, so the key works too
+  if ((e.code === 'KeyW' || e.code === 'ArrowUp') && !e.repeat) { const now = performance.now(); if (now - tapAt < 350) sprint = true; tapAt = now; } // two quick presses: run
   keys[e.code] = true;
   const n = /^(?:Digit|Numpad)([1-5])$/.exec(e.code);
   if (n) choose(n[1] - 1);
@@ -3112,6 +3584,10 @@ function hold(id, fn) {
 }
 hold('bUse', use);
 hold('bJump', on => jumping = on && playing);
+hold('bGuard', on => guardPad = on && playing);
+$('bTurn').onclick = () => { if (playing) turnRight(); };
+$('bRoll').onclick = () => { if (playing) rollOver(); };
+for (const [id, side, up] of [['bRight', 1, 0], ['bLeft', -1, 0], ['bHigh', 0, 1], ['bLow', 0, -1]]) $(id).onclick = () => { if (playing) movePiece(side, up); };
 $('bBoat').onclick = () => { if (playing) callBoat(); };
 $('bPause').onclick = () => { if (playing) pause(); };
 $('again').onclick = () => { // the same as pressing 0 twice
@@ -3131,8 +3607,8 @@ function sky() { // light and colours for the current time of day
     pow: (moon ? 0.4 * smooth(0.71, 0.75, c) * (1 - smooth(0.92, NIGHT_TO, c)) : 1 - night) * (1 - 0.6 * wet),
     fog: mix(mix(mix([0.68, 0.87, 0.98], [0.07, 0.10, 0.26], night), [1.0, 0.56, 0.36], glow * 0.75), [0.56, 0.64, 0.72], wet * 0.8) };
 }
-const WORLD = [...new Set([M.under, M.caveTop, M.mouth, M.ladder, M.torch, M.ore, M.metal, M.pool, M.shot, M.spike, ...ISLES.map(i => i.model), M.crystal, M.belt, M.box, M.lift, M.dog, M.dogLeg, M.dogTail, M.prize, M.gem, M.dolphin, M.cap, M.hatParty, M.hatCowboy, M.hatBunny, M.hatWizard, M.hatCrown, M.robot, M.rotor, M.cargo, M.orb, M.drone, M.turret, M.gun, M.beam, M.oak, M.pine, M.oakNear, M.pineNear, M.oakFar, M.pineFar, M.rock, M.bush, M.wall, M.stone, M.floor, M.ramp, M.skirt, M.posts,
-  M.body, M.head, M.arm, M.armR, M.leg, M.legR, ...Object.values(held).flat().filter(Boolean), M.chip, ...monsterModels.slice(1).flatMap(Object.values), M.leaf, ...Object.keys(PIECES).map(id => M[id])])];
+const WORLD = [...new Set([M.tent, M.campfire, M.flame, ...FOLK.flatMap(p => Object.values(p.parts)), M.under, M.caveTop, M.mouth, M.ladder, M.torch, M.ore, M.metal, M.pool, M.shot, M.spike, ...ISLES.map(i => i.model), M.crystal, M.belt, M.box, M.lift, M.dog, M.dogLeg, M.dogTail, M.prize, M.gem, M.dolphin, M.cap, M.hatParty, M.hatCowboy, M.hatBunny, M.hatWizard, M.hatCrown, M.robot, M.rotor, M.cargo, M.orb, M.drone, M.turret, M.gun, M.beam, M.oak, M.pine, M.oakNear, M.pineNear, M.oakFar, M.pineFar, M.rock, M.bush, M.wall, M.stone, M.floor, M.ramp, M.skirt, M.posts,
+  M.body, M.head, M.arm, M.armR, M.leg, M.legR, M.fore, M.foreR, M.shin, M.shinR, ...Object.values(held).flat().filter(Boolean), M.chip, ...monsterModels.slice(1).flatMap(Object.values), M.leaf, ...Object.keys(PIECES).map(id => M[id])])];
 // 1 nature, 2 buildings, 3 wooden and stone things that move, 4 the rock of the cave, and 0 for everything else
 for (const id in PIECES) if (M[id]) M[id].mat = id === 'boat' ? 3 : 2;
 for (const k of ['leaf', 'skirt', 'posts', 'turret', 'belt', 'box', 'lift']) M[k].mat = 2;
@@ -3208,7 +3684,108 @@ function weather() { // it rains on every second day, before noon, and then come
   if (now !== rained && playing) { rained = now; if (now === 'rain') say('יורד גשם! 🌧️'); if (now === 'bow') say('הגשם נגמר, ויש קשת בענן! 🌈'); }
 }
 const DROPS = Array.from({ length: 420 }, (_, i) => [0.618, 0.755, 0.569].map(q => (i * q + q) % 1));
+function placePeople() {
+  const near = !inCave(me) && Math.hypot(me.x - camp.x, me.z - camp.z) < 170, at = (x, z) => move3(camp.x + x, groundAt(camp.x + x, camp.z + z), camp.z + z);
+  place(M.tent, near ? [[-5.2, 4.2, 0.9], [5.4, 3.4, -1.0], [0.2, -6.6, Math.PI]].map(([x, z, a]) => [chain(at(x, z), spinY(-a))]) : []);
+  place(M.campfire, near ? [[at(0, 0)]] : []);
+  place(M.flame, near ? [0, 1, 2].map(i => { const q = 0.75 + 0.25 * Math.sin(time * (9 + i * 2.3) + i * 2); return [chain(at(Math.cos(i * 2.1) * 0.12, Math.sin(i * 2.1) * 0.12), spinY(time * 1.5 + i * 2), size3(0.8 + 0.2 * q, q, 0.8 + 0.2 * q))]; }) : []);
+  FOLK.forEach((p, i) => {
+    p.x = camp.x + p.at[0]; p.z = camp.z + p.at[1]; p.y = groundAt(p.x, p.z);
+    const dx = me.x - p.x, dz = me.z - p.z, d = Math.hypot(dx, dz), fire = Math.atan2(-p.at[0], p.at[1]), close_ = near && d < 9;
+    p.face = turnTo(p.face ?? fire, d < 5 ? Math.atan2(dx, -dz) : fire, 0.06);
+    p.wave = (p.wave ?? 0) + ((close_ && d > 3.2 ? 1 : 0) - (p.wave ?? 0)) * 0.08;
+    const breath = Math.sin(time * 1.7 + i * 1.9), turn = clamp(around((close_ ? Math.atan2(dx, -dz) : fire + Math.sin(time * 0.35 + i * 2) * 0.7) - p.face), -0.9, 0.9); p.turn = (p.turn ?? 0) + (turn - (p.turn ?? 0)) * 0.07;
+    const root = chain(move3(p.x, p.y + 0.94, p.z), spinY(p.face), tiltZ(Math.sin(time * 0.6 + i) * 0.012)), arm = chain(root, move3(0.295, 0.535, 0), tiltZ(0.06 + p.wave * 2.25), tiltX(0.10 + breath * 0.03));
+    const list = m => near ? [[m]] : [];
+    place(p.parts.body, list(root)); place(p.parts.head, list(chain(root, move3(0, 0.665 + breath * 0.004, 0), spinY(p.turn), tiltX(breath * 0.02), size3(0.74, 0.76, 0.74))));
+    place(p.parts.arm, list(arm)); place(p.parts.fore, list(chain(arm, bendAt(0, -0.23, 0, 0.18), move3(0, -0.23, 0), tiltZ(p.wave * (0.15 + Math.sin(time * 7) * 0.40)), move3(0, 0.23, 0))));
+  });
+}
+// ---------- Talking and jobs ----------
+const jobOf = p => { const n = helped[p.id] ?? 0, again = p.jobs.filter(j => !j.once); return n < p.jobs.length ? p.jobs[n] : again[(n - p.jobs.length) % again.length]; };
+const giver = () => FOLK.find(p => p.id === work?.who);
+const stock = k => k === 'wood' ? wood : k === 'stone' ? stone : extra[k];
+const goal = j => j.bring ? Object.values(j.bring)[0] : j.max ?? 1;
+const doneSoFar = j => j.bring ? Math.min(goal(j), stock(Object.keys(j.bring)[0])) : j.count ? clamp(j.count() - work.base, 0, goal(j)) : +!!(work.got ||= j.flag());
+const giftText = g => Object.entries(g).map(([k, n]) => STUFF[k].icon + ' ' + n + ' ' + STUFF[k].name).join(', ');
+const nearPerson = () => me.boat || me.ride || inCave(me) ? null : FOLK.find(p => p.x !== undefined && Math.hypot(p.x - me.x, p.z - me.z) < 2.6 && Math.abs(p.y - me.y) < 2);
+const closest = list => { let best = null, near = 1e9; for (const o of list) { const d = Math.hypot(o.x - me.x, o.z - me.z); if (d < near) { near = d; best = o; } } return best; };
+const signOf = p => lesson !== null ? '' : !work ? '❗' : work.who !== p.id ? '' : work.full ? '🎁' : '💬';
+let aimAt = null, aimTime = -9, aimWork = null, aimBelow = false;
+function workPlace() { // where to go for the job, or nothing when it can be done anywhere
+  if (lesson !== null || !work) return null;
+  if (work.full) return inCave(me) ? { x: MOUTH.x, z: mouthZ(me) } : { x: camp.x, z: camp.z };
+  if (aimWork === work && aimBelow === inCave(me) && Math.abs(time - aimTime) < 1) return aimAt;
+  aimWork = work; aimTime = time; aimBelow = inCave(me);
+  const s = jobOf(giver()).short, below = inCave(me), here = o => inCave(o) === below, is = (...w) => w.some(v => s.includes(v));
+  let p = null;
+  if (is('עץ', 'עצים')) p = below ? MOUTH : closest(close.concat(things).filter(t => isTreeKind(t.kind) && !t.fall && here(t)));
+  else if (is('אבן', 'סלעים')) p = below ? MOUTH : closest(things.filter(t => t.kind === 'rock' && !t.fall && here(t)));
+  else if (is('ברזל')) p = below ? closest(things.filter(t => t.kind === 'iron' && !t.fall && here(t))) : MOUTH;
+  else if (is('מתחת לאדמה')) p = MOUTH;
+  else if (is('מלך')) p = closest(monsters.filter(m => m.level === 4 && here(m)));
+  else if (is('מפלצות')) p = closest(monsters.filter(here));
+  else if (is('אוצר')) p = below ? MOUTH : hunt;
+  else if (is('בסירה')) p = below ? MOUTH : closest(boats);
+  else if (is('לאי')) p = below ? MOUTH : closest(ISLES);
+  else if (is('לקפוץ')) p = closest(builds.filter(b => b.t === 'tramp' && here(b)));
+  return aimAt = p && { x: p.x, z: p === MOUTH ? mouthZ(me) : p.z };
+}
+const workLine = arrow => { if (lesson !== null) return ''; if (!work) return '🏕️ המחנה ' + arrow(camp.x, camp.z) + '<br>'; const j = jobOf(giver()), p = giver(); return work.full ? '🎁 חוזרים אל ' + p.name + ' ' + arrow(p.x ?? camp.x, p.z ?? camp.z) + '<br>' : j.short + (goal(j) > 1 ? ' ' + doneSoFar(j) + '/' + goal(j) : '') + (workPlace() ? ' ' + arrow(workPlace().x, workPlace().z) : '') + '<br>'; };
+const chestBy = (facing = -1) => { // the closest chest that the player can open from here
+  if (me.boat || me.ride) return null;
+  let best = null, near = 2.8;
+  for (const b of builds) if (b.t === 'chest' && Math.abs(b.y - me.y) < 1.5) {
+    const dx = b.x - me.x, dz = b.z - me.z, d = Math.hypot(dx, dz);
+    if (d < near && (dx * Math.sin(me.yaw) - dz * Math.cos(me.yaw)) / (d || 1) > facing && !wallBetween(me, b)) { best = b; near = d; }
+  }
+  return best;
+};
+let chestSeen = null;
+let personSeen = null, talkUsed = false;
+function careForPeople() {
+  if (inCave(me) === false) {
+    for (const m of monsters) if (!inCave(m)) { const dx = m.x - camp.x, dz = m.z - camp.z, d = Math.hypot(dx, dz) || 1; if (d < 14) { m.x = camp.x + dx / d * 14; m.z = camp.z + dz / d * 14; } } // they are afraid of the fire, so the camp is a safe place
+    if (!me.boat) for (const [x, z, r] of [...FOLK.map(p => [...p.at, 0.75]), [0, 0, 1.1], [-5.2, 4.2, 1.9], [5.4, 3.4, 1.9], [0.2, -6.6, 1.9]]) { const dx = me.x - camp.x - x, dz = me.z - camp.z - z, d = Math.hypot(dx, dz); if (d < r && d > 0.001) { me.x = camp.x + x + dx / d * r; me.z = camp.z + z + dz / d * r; } }
+  }
+  if (work) {
+    const j = jobOf(giver()), full = doneSoFar(j) >= goal(j);
+    if (full && !work.full) { shout('✅ סיימת את המשימה!', 'חוזרים אל ' + giver().name + ' במחנה כדי לקבל פרס 🎁', 3200); work.full = true; save(); } else work.full = full;
+  }
+  const p = nearPerson(); if (!keys.KeyE) talkUsed = false;
+  if (p && p !== personSeen) say('לוחצים על E כדי לדבר עם ' + p.name + ' 💬');
+  personSeen = p;
+  if (p && keys.KeyE && !talkUsed) { talkUsed = true; return openTalk(p); }
+  const c = p || nearLift() || nearCabin() || nearDoor() ? null : chestBy();
+  if (c && c !== chestSeen) say('לוחצים על E כדי לפתוח את התיבה 🧰');
+  chestSeen = c;
+  if (c && keys.KeyE && !talkUsed) { talkUsed = true; openChest(c); }
+}
+function openTalk(p) {
+  openBench(); $('bench').style.display = 'none'; $('talkMenu').style.display = 'flex';
+  const j = jobOf(p), yes = $('talkYes'); $('talkFace').textContent = p.icon; $('talkName').textContent = p.name; yes.style.display = '';
+  if (lesson !== null) { $('talkText').textContent = 'שלום! קודם תסיים ללמוד לשחק, ואז תבוא אליי. יש לי משימות בשבילך!'; yes.style.display = 'none'; return; }
+  if (!work) {
+    $('talkText').textContent = j.say + '\n\n🎯 ' + j.short + '\n🎁 ' + giftText(j.gift); yes.textContent = 'אני על זה! 💪';
+    yes.onclick = () => { work = { who: p.id, base: j.count ? j.count() : 0 }; closeBench(); save(); say('משימה חדשה: ' + j.short); };
+  } else if (work.who !== p.id) {
+    $('talkText').textContent = 'אתה כבר עוזר עכשיו: ' + giver().name + '.\n' + jobOf(giver()).short + '\n\nרוצה לעזור לי במקום?'; yes.textContent = 'כן, להחליף משימה';
+    yes.onclick = () => { work = null; openTalk(p); };
+  } else if (doneSoFar(j) >= goal(j)) {
+    $('talkText').textContent = 'כל הכבוד! ידעתי שאפשר לסמוך עליך!\n\n🎁 ' + giftText(j.gift); yes.textContent = j.bring ? 'לתת ולקבל את הפרס 🎁' : 'לקבל את הפרס 🎁';
+    yes.onclick = () => {
+      for (const k in j.bring ?? {}) gain(k, -j.bring[k]);
+      for (const k in j.gift) gain(k, j.gift[k]);
+      work = null; helped[p.id] = (helped[p.id] ?? 0) + 1; hearts = HEARTS; drawLife(); closeBench(); save();
+      puff(p.x, p.y + 1.4, p.z, [1.6, 1.2, 0.3], 30); shout('🎁 קיבלת פרס!', giftText(j.gift) + ' וכל הלבבות', 3500);
+    };
+  } else {
+    $('talkText').textContent = 'איך הולך עם המשימה?\n\n🎯 ' + j.short + (goal(j) > 1 ? '\nעשית ' + doneSoFar(j) + ' מתוך ' + goal(j) : ''); yes.textContent = 'ממשיך! 💪'; yes.onclick = closeBench;
+  }
+}
+$('talkLater').onclick = () => closeBench();
 function placeExtras() {
+  placePeople();
   const here = lesson === null && Math.hypot(dog.x - eye[0], dog.y + 0.6 - eye[1], dog.z - eye[2]) > 1.9, root = chain(move3(dog.x, dog.y + Math.abs(Math.sin(dog.walk)) * 0.05, dog.z), spinY(dog.face)), step = dog.run ? Math.sin(dog.walk * 1.6) * 0.7 : 0;
   place(M.dog, here ? [[root]] : []);
   place(M.dogLeg, here ? [[-0.14, -0.22, 1], [0.14, -0.22, -1], [-0.14, 0.32, -1], [0.14, 0.32, 1]].map(([x, z, q]) => [chain(root, move3(x, 0.38, z), tiltX(step * q))]) : []);
@@ -3240,6 +3817,7 @@ const STARS = [
   { id: 'robot', icon: '🤖', name: 'ממציא', text: 'לבנות 3 רובוטים', max: 3, now: () => robots.length },
   { id: 'lift', icon: '🛗', name: 'מהנדס', text: 'לבנות מעלית', max: 1, now: () => +builds.some(b => b.t === 'lift' || b.t === 'cabin') },
   { id: 'hunt', icon: '🗺️', name: 'צייד אוצרות', text: 'למצוא 3 אוצרות', max: 3, now: () => tally.treasure },
+  { id: 'friend', icon: '🤝', name: 'חבר של כולם', text: 'לעשות 5 משימות במחנה', max: 5, now: () => Object.values(helped).reduce((a, b) => a + b, 0) },
   { id: 'jump', icon: '🤸', name: 'קופץ על', text: 'לקפוץ 20 פעם בטרמפולינה', max: 20, now: () => tally.bounce },
 ];
 // ---------- Hats, dolphins and fireworks ----------
@@ -3259,7 +3837,7 @@ function drawHats() {
 }
 $('hatsOpen').onclick = () => { drawHats(); $('starMenu').style.display = 'flex'; $('starMenu').scrollTop = 0; };
 function placeFun() {
-  const head = chain(move3(me.x, me.y + 0.78 + Math.abs(Math.cos(me.walk)) * 0.06 * Math.min(1, me.speed / 6), me.z), spinY(me.face), tiltX(-0.12 * Math.min(1, me.speed / 6)), move3(0, 0.70, 0), tiltX(clamp(me.pitch * 0.4, -0.3, 0.3)));
+  const head = me.headAt; // the hat sits on the head, whatever the body does
   place(M.cap, hat ? [] : [[head]]);
   for (const h of HATS) if (h.id) place(M[h.id], hat === h.id ? [[head]] : []);
   const b = me.boat, pod = [];
@@ -3312,17 +3890,20 @@ $('starsOpen').onclick = () => {
   $('starMenu').style.display = 'flex'; $('starMenu').scrollTop = 0;
 };
 $('starsBack').onclick = () => { $('starMenu').style.display = 'none'; };
+let easy = false, sunView = null, odd = false; // easy: less work for a slow computer or phone
 let last = 0, time = 0, smoothFor = 0, sharper = 0, pace = 0.016, fullPace = 0, fixed = false;
 function frame(now) {
   if (!playing && now - last < 80 && now >= last) return requestAnimationFrame(frame); // behind a menu the world may rest
-  const rawDt = Math.min(0.2, (now - last) / 1000), dt = Math.min(0.033, rawDt);
+  const rawDt = Math.max(0, Math.min(0.2, (now - last) / 1000)), dt = Math.min(0.033, rawDt);
   last = now; time += dt;
-  if (playing) { move(dt); nature(dt); runRobots(dt); act(dt); if (lesson !== null) teach(dt); careForDog(dt); careForTreasure(); careForStars(dt); runRockets(dt); }
+  if (playing) { move(dt); nature(dt); runRobots(dt); act(dt); if (lesson !== null) teach(dt); careForDog(dt); careForTreasure(); careForPeople(); careForStars(dt); runRockets(dt); }
   if (Math.hypot(me.x - seenFrom[0], me.z - seenFrom[1]) > 4) placeThings();
-  careForLand(dt); growTurf(); weather(); placePlayer(); placeMonsters(); placeMachines(); placeExtras(); placeFun();
+  careForLand(dt); growTurf(); weather(); placePlayer(); placeMonsters(); placeMachines(); placeExtras(); placeFun(); careForMap(rawDt);
   const { night, dir: LIGHT, pow, fog } = sky();
   const ghost = playing && PIECES[tool] ? plan(tool) : null;
-  for (const t in ghosts) place(ghosts[t], ghost && tool === t ? [[matOf(ghost), ghost.ok && canPay(priceOf(t)) ? WHITE : [9, 1, 1]]] : []);
+  for (const t in ghosts) place(ghosts[t], ghost && tool === t ? [[matOf(ghost), ghost.ok && canPay(priceOf(t)) ? (t === 'belt' || t === 'lift' ? (joined(ghost).has(ghost) ? JOINED : ALONE) : ghost.snug ? JOINED : WHITE) : [9, 1, 1]]] : []);
+
+  place(M.way, ghost && ghost.t === 'belt' ? [0, 1, 2].map(i => { const q = (time * 0.6 + i / 3) % 1, big = 1.5 * Math.min(1, q * 6, (1 - q) * 6); return [chain(matOf(ghost), move3(0, 0.25, 1.5 - q * 4.6), size3(big, 1, big)), [1.3, 1.1, 0.5]]; }) : []);
 
   // Camera behind the shoulder
   const cp = Math.cos(me.pitch), f = [Math.sin(me.yaw) * cp, Math.sin(me.pitch), -Math.cos(me.yaw) * cp];
@@ -3330,7 +3911,8 @@ function frame(now) {
   const hidden = (from, p) => builds.some(b => b.t === 'wall' ? b.look !== 'fence' && Math.abs(b.x - me.x) + Math.abs(b.z - me.z) < 14 && separates(b, from, { x: p[0], z: p[2] })
     : (b.t === 'roof' || b.t === 'floor') && over(b, p[0], p[2]) && b.y > from.y + 1.8 && p[1] > b.y - 0.35);
   const side = hidden(me, [me.x + r[0] * 0.95, 0, me.z + r[2] * 0.95]) ? 0.1 : 0.7;
-  const aim = [me.x + r[0] * side, me.y + 1.75, me.z + r[2] * side];
+  const drop = me.y - (me.eyeY ?? me.y); me.eyeY = me.boat || Math.abs(drop) > 2.5 ? me.y : me.eyeY === undefined ? me.y : me.eyeY + drop * Math.min(1, rawDt * 15); // the camera floats over small bumps
+  const aim = [me.x + r[0] * side, me.eyeY + 1.75, me.z + r[2] * side];
   const rocks = close.filter(t => !t.fall && !isTreeKind(t.kind) && Math.hypot(t.x - me.x, t.z - me.z) < 9); // the camera never goes into a rock
   let back = 0.6;
   while (back < (me.boat ? 8.5 : 5)) {
@@ -3348,9 +3930,9 @@ function frame(now) {
     smoothFor = dt > 0.02 ? 0 : smoothFor + dt;
     pace += (rawDt - pace) * 0.02;
     if (slow > 2 && !fixed) {
-      if (sharp > 0.95) fullPace = pace;
-      if (sharp > 0.56) sharp -= 0.15;
-      else { fixed = true; if (pace > fullPace * 0.9) sharp = 1; } // a softer picture did not help, so it may as well be clear
+      if (!easy) { easy = true; fullPace = pace; }
+      else if (sharp > 0.56) sharp -= 0.15;
+      else { fixed = true; if (pace > fullPace * 0.9) { sharp = 1; easy = false; } } // a softer picture did not help, so it may as well be clear
       slow = smoothFor = 0;
     }
     if (smoothFor > 25 && sharp < 1 && sharper < 3) { sharp = Math.min(1, sharp + 0.15); smoothFor = 0; sharper++; } // the hard moment is over, so the picture gets clear again
@@ -3360,12 +3942,16 @@ function frame(now) {
   const k = 1 / Math.tan(0.56), kx = k * h / w, near = 0.1, far = 700, A = (far + near) / (near - far), B = 2 * far * near / (near - far);
   const view = fromRows([[...r.map(v => v * kx), -kx * dot(r, e)], [...u.map(v => v * k), -k * dot(u, e)],
     [...f.map(v => -A * v), A * dot(f, e) + B], [...f, -dot(f, e)]]);
+  showMoods(e, f, r, u, k, kx);
   // The sun's own view of the area around the player, for shadows
   const lf = LIGHT.map(v => -v), lr = norm(cross(lf, [0, 1, 0])), lu = cross(lr, lf), S = 42, Z = 130, snap = 2 * S / SHADOW;
   const c = [me.x + f[0] * 18, me.y, me.z + f[2] * 18];
-  const sun = fromRows([[...lr.map(v => v / S), -Math.round(dot(lr, c) / snap) * snap / S],
+  const freshShade = !easy || !sunView || (odd = !odd); // the shadows may wait for the next picture
+  if (freshShade) sunView = fromRows([[...lr.map(v => v / S), -Math.round(dot(lr, c) / snap) * snap / S],
     [...lu.map(v => v / S), -Math.round(dot(lu, c) / snap) * snap / S], [...lf.map(v => v / Z), -dot(lf, c) / Z], [0, 0, 0, 1]]);
 
+  const sun = sunView;
+  if (freshShade) {
   gl.bindFramebuffer(gl.FRAMEBUFFER, shadowFb);
   gl.viewport(0, 0, SHADOW, SHADOW);
   gl.clear(gl.DEPTH_BUFFER_BIT);
@@ -3374,28 +3960,30 @@ function frame(now) {
   gl.uniform1f(depthProg.u.uTime, time);
   drawLand(depthProg); for (const m of WORLD) if (!TREES.has(m)) draw(depthProg, m);
   draw(depthProg, M.oakShade); draw(depthProg, M.pineShade);
+  }
 
-  gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+  sizeFilm(w, h);
+  gl.bindFramebuffer(gl.FRAMEBUFFER, film.ok ? film.draw : null);
   gl.viewport(0, 0, w, h);
   gl.clearColor(0.03, 0.03, 0.06, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
   const below = inCave(me);
   const solid = prog => { // everything that is not see-through
     for (const m of WORLD) if (m !== M.under && m !== M.caveTop && m.biome === undefined) draw(prog, m);
-    draw(prog, M.drop); draw(prog, M.arrow); draw(prog, M.turf); draw(prog, M.grass); draw(prog, M.flower);
+    draw(prog, M.drop); draw(prog, M.arrow); draw(prog, M.way); draw(prog, M.turf); draw(prog, M.grass); draw(prog, M.flower);
     if (below) { draw(prog, M.under); draw(prog, M.caveTop); }
     else { drawLand(prog); for (const i of ISLES) if (Math.hypot(i.x - me.x, i.z - me.z) < 800) draw(prog, i.model, 1); }
   };
   if (below) { // the rocks of the cave are the slowest to paint
   gl.useProgram(firstProg.p);
-  gl.uniformMatrix4fv(firstProg.u.uView, false, view); gl.uniform1f(firstProg.u.uTime, time); gl.uniform3fv(firstProg.u.uEye, e);
+  gl.uniformMatrix4fv(firstProg.u.uView, false, view); gl.uniform1f(firstProg.u.uTime, time); gl.uniform3fv(firstProg.u.uEye, e); gl.uniform3f(firstProg.u.uMe, me.x, me.y + 1.6, me.z);
   gl.colorMask(false, false, false, false); solid(firstProg); gl.colorMask(true, true, true, true);
   }
   gl.useProgram(mainProg.p);
   gl.uniformMatrix4fv(mainProg.u.uView, false, view); gl.uniformMatrix4fv(mainProg.u.uSun, false, sun);
   gl.uniform3fv(mainProg.u.uEye, e); gl.uniform3fv(mainProg.u.uLight, LIGHT); gl.uniform1f(mainProg.u.uTime, time);
-  gl.uniform1f(mainProg.u.uNight, night); gl.uniform1f(mainProg.u.uSunPow, pow); gl.uniform3fv(mainProg.u.uFog, fog);
-  const lamps = [...builds.filter(b => b.t === 'lamp'), ...(inCave(me) ? TORCHES : [])].sort((a, b) => Math.hypot(a.x - me.x, a.z - me.z) - Math.hypot(b.x - me.x, b.z - me.z)).slice(0, 8);
+  gl.uniform1f(mainProg.u.uWet, below ? 0 : wet); gl.uniform1f(mainProg.u.uNight, night); gl.uniform1f(mainProg.u.uSunPow, pow); gl.uniform3fv(mainProg.u.uFog, fog);
+  const lamps = [...builds.filter(b => b.t === 'lamp'), ...(inCave(me) ? TORCHES : [{ x: camp.x, y: groundAt(camp.x, camp.z) - 0.9, z: camp.z }])].sort((a, b) => Math.hypot(a.x - me.x, a.z - me.z) - Math.hypot(b.x - me.x, b.z - me.z)).slice(0, 8);
   gl.uniform1i(mainProg.u.uLampCount, lamps.length);
   if (lamps.length) gl.uniform3fv(mainProg.u['uLamps[0]'], lamps.flatMap(b => [b.x, b.y + 1.7, b.z]));
   gl.uniform3f(mainProg.u.uMe, me.x, me.y + 1.6, me.z);
@@ -3410,8 +3998,112 @@ function frame(now) {
   drawLand(mainProg, true); draw(mainProg, sea, 2);
   for (const t in ghosts) draw(mainProg, ghosts[t], 3);
   gl.disable(gl.BLEND);
+  if (film.ok) develop(w, h, q => {
+    const ahead = dot(LIGHT, f), on = below || night > 0.5 || ahead < 0.05 ? 0 : smooth(0.05, 0.45, ahead) * pow * (1 - wet);
+    gl.uniform2f(q.uLens, kx, k); gl.uniform2f(q.uAB, A, B); gl.uniform1f(q.uTime, time); gl.uniform1f(q.uNight, night); gl.uniform1f(q.uFine, isTouch || easy ? 0 : 1);
+    gl.uniform3f(q.uSunAt, dot(LIGHT, r) * kx / Math.max(ahead, 0.05) / 2 + 0.5, dot(LIGHT, u) * k / Math.max(ahead, 0.05) / 2 + 0.5, on);
+  });
   requestAnimationFrame(frame);
 }
+// ---------- Map ----------
+const MAP = { near: 150, island: 1120, world: 2060 };
+const mini = $('mini').getContext('2d'), chart = $('chart').getContext('2d');
+function groundTone(h, was, kind, x, z) { // the colour of a place on the map, a little darker on the side away from the sun
+  if (kind === 'cave') return caveEdge(x, z) > 0 ? [150, 134, 116] : [46, 42, 48];
+  if (h < 0) return h < -3 ? [38, 110, 178] : [84, 166, 216];
+  const base = kind === 1 ? [96, 66, 62] : kind === 2 ? [226, 242, 250] : kind === 3 ? [176, 128, 204] : h < 1.1 ? [232, 212, 150] : h > 26 ? [150, 148, 140] : [104, 178, 82];
+  const k = clamp(1 + (h - was) * 0.09, 0.72, 1.2);
+  return base.map(v => Math.min(255, v * k));
+}
+function picture(n) { const c = document.createElement('canvas'); c.width = c.height = n; return c; }
+function paintRows(pic, x0, z0, step, height, kind, from, to) {
+  const g = pic.getContext('2d'), n = pic.width, d = g.createImageData(n, to - from);
+  for (let j = from; j < to; j++) for (let i = 0, was = height(x0 - step, z0 + j * step); i < n; i++) {
+    const x = x0 + i * step, z = z0 + j * step, h = height(x, z);
+    d.data.set([...groundTone(h, was, kind, x, z), 255], ((j - from) * n + i) * 4); was = h;
+  }
+  g.putImageData(d, 0, from);
+}
+const LANDPIC = { n: 320, step: BIG * 2 / 320, row: 0, pic: picture(320) }; // the first island, painted a few rows at a time so the game never waits
+function moreIsland(ms) {
+  const end = performance.now() + ms;
+  while (LANDPIC.row < LANDPIC.n && performance.now() < end) paintRows(LANDPIC.pic, -BIG, -BIG, LANDPIC.step, rawHeight, 0, LANDPIC.row, ++LANDPIC.row);
+}
+const islePics = {};
+const islePic = i => islePics[i.id] ??= (() => { const p = picture(74); paintRows(p, i.x - ISLE_HALF, i.z - ISLE_HALF, 2, groundAt, i.biome, 0, 74); return p; })();
+const nearPic = { pic: picture(72), x: 1e9, z: 0, half: 144 };
+function lookAround() { // the places close to the player
+  if (Math.hypot(me.x - nearPic.x, me.z - nearPic.z) < 24) return;
+  nearPic.x = me.x; nearPic.z = me.z;
+  const isle = ISLES.find(i => Math.hypot(i.x - me.x, i.z - me.z) < 400);
+  paintRows(nearPic.pic, me.x - nearPic.half, me.z - nearPic.half, 4, groundAt, inCave(me) ? 'cave' : isle ? isle.biome : 0, 0, 72);
+}
+function homeSpot() { return builds.find(b => b.t === 'bed') ?? builds.find(b => b.t === 'floor' || b.t === 'roof' || b.look === 'door') ?? null; }
+function drawMap(g, size, cx, cz, half, icon, wide) { // wide is for the maps of the whole island and the whole world
+  const k = size / (half * 2), px = x => (x - cx) * k + size / 2, pz = z => (z - cz) * k + size / 2, below = inCave(me);
+  g.imageSmoothingEnabled = true;
+  g.fillStyle = below ? 'rgb(46,42,48)' : 'rgb(38,110,178)'; g.fillRect(0, 0, size, size);
+  if (wide) {
+    g.drawImage(LANDPIC.pic, px(-BIG), pz(-BIG), BIG * 2 * k, BIG * 2 * k);
+    for (const i of ISLES) g.drawImage(islePic(i), px(i.x - ISLE_HALF), pz(i.z - ISLE_HALF), ISLE_HALF * 2 * k, ISLE_HALF * 2 * k);
+  } else g.drawImage(nearPic.pic, px(nearPic.x - nearPic.half), pz(nearPic.z - nearPic.half), nearPic.half * 2 * k, nearPic.half * 2 * k);
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  const seen = p => inCave(p) === below && Math.abs(p.x - cx) < half * 1.05 && Math.abs(p.z - cz) < half * 1.05;
+  const mark = (p, sign, s = 1) => { if (!seen(p)) return; g.font = `${icon * s}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`; g.fillStyle = '#000'; g.fillText(sign, px(p.x), pz(p.z)); };
+  const dot = (p, col, r) => { if (!seen(p)) return; g.fillStyle = col; g.strokeStyle = '#0008'; g.lineWidth = 1; g.beginPath(); g.arc(px(p.x), pz(p.z), r, 0, 7); g.fill(); g.stroke(); };
+  if (!wide) for (const b of builds) if (seen(b)) { g.fillStyle = '#7a4a22'; g.fillRect(px(b.x) - 2 * k, pz(b.z) - 2 * k, Math.max(2, 4 * k), Math.max(2, 4 * k)); }
+  if (wide) for (const i of ISLES) mark({ x: i.x, z: i.z }, i.icon, 1.1);
+  mark({ x: MOUTH.x, z: mouthZ(me) }, below ? '☀️' : '🕳️', 0.8);
+  if (!wide) for (const m of monsters) dot(m, '#ff3b30', icon * 0.2);
+  for (const b of boats) mark(b, '⛵');
+  const home = homeSpot(); if (home) mark(home, '🏠');
+  const small = size < 300, edge = p => { // on the small map, a place that is too far away waits at the edge
+    const d = Math.hypot(p.x - cx, p.z - cz), r = half * 0.80; return small && d > r && inCave(p) === below ? { x: cx + (p.x - cx) / d * r, z: cz + (p.z - cz) / d * r } : p; };
+  const goalAt = workPlace(), tent = !work || work.full ? edge(camp) : camp;
+  mark(tent, '🏕️');
+  if (seen(camp) && (!small || tent === camp)) { // the people of the camp stand in a bubble above it, with their signs
+    const u = icon * (small ? 0.62 : 0.86), w = u * 4.4, h = u * 1.9, x = clamp(px(camp.x), w / 2 + 4, size - w / 2 - 4), up = pz(camp.z) - icon * 0.75 - h / 2, covers = v => [hunt, home, me, ...boats].some(p => p && seen(p) && Math.abs(px(p.x) - x) < w / 2 + icon * 0.3 && Math.abs(pz(p.z) - v) < h / 2 + icon * 0.3), down = pz(camp.z) + icon * 0.75 + h / 2, y = Math.max(h / 2 + 4, up < h / 2 + 4 || covers(up) && !covers(down) ? down : up);
+    g.fillStyle = '#fffd'; g.strokeStyle = '#143a5e'; g.lineWidth = small ? 1.5 : 3;
+    g.beginPath(); g.roundRect(x - w / 2, y - h / 2, w, h, u * 0.35); g.fill(); g.stroke();
+    FOLK.forEach((p, i) => { const X = x + (i - 1.5) * u * 1.05, font = v => g.font = `${v}px "Segoe UI Emoji", "Apple Color Emoji", sans-serif`; g.fillStyle = '#000'; font(u * 0.9); g.fillText(p.icon, X, y + u * 0.36); font(u * 0.62); g.fillText(signOf(p), X, y - u * 0.52); });
+  }
+  if (goalAt && !work.full) { const p = edge(goalAt); if (seen(p)) { g.fillStyle = '#ffd54acc'; g.strokeStyle = '#143a5e'; g.lineWidth = small ? 2 : 4; g.beginPath(); g.arc(px(p.x), pz(p.z), icon * 0.66, 0, 7); g.fill(); g.stroke(); mark(p, '🎯', 0.95); } }
+  if (hunt && lesson === null) mark(hunt, '❌', 0.9);
+  if (seen(me)) { // the player: an arrow that turns with the look
+    g.save(); g.translate(px(me.x), pz(me.z)); g.rotate(me.yaw); const s = icon * 0.62;
+    g.beginPath(); g.moveTo(0, -s); g.lineTo(s * 0.72, s * 0.8); g.lineTo(0, s * 0.4); g.lineTo(-s * 0.72, s * 0.8); g.closePath();
+    g.lineWidth = Math.max(2, s * 0.24); g.strokeStyle = '#143a5e'; g.fillStyle = '#ffd54a'; g.stroke(); g.fill(); g.restore();
+  }
+}
+let miniWait = 0, miniTop = -1;
+function careForMap(dt) { // the small map in the corner, five times a second
+  if ((miniWait -= dt) > 0) return;
+  miniWait = 0.2; moreIsland(3); lookAround();
+  const top = $('bag').offsetTop + $('bag').offsetHeight + 8;
+  if (top !== miniTop) document.documentElement.style.setProperty('--top', (miniTop = top) + 'px');
+  drawMap(mini, 240, me.x, me.z, 95, 36, false);
+}
+let mapView = 'island';
+function drawChart() {
+  const below = inCave(me), view = below ? 'near' : mapView, near = view === 'near';
+  $('mapTitle').textContent = below ? '🗺️ מתחת לאדמה' : '🗺️ המפה שלי';
+  $('mapViews').style.display = below ? 'none' : 'flex';
+  for (const b of $('mapViews').children) b.classList.toggle('on', b.dataset.view === view);
+  if (near) { nearPic.x = 1e9; lookAround(); } else moreIsland(1e9);
+  drawMap(chart, 960, near ? me.x : 0, near ? me.z : 0, near ? 140 : MAP[view], near ? 58 : 44, !near);
+  $('mapKey').textContent = ['🟡 אתה', homeSpot() && '🏠 הבית', boats.length && !below && '⛵ הסירה', !below && '🏕️ המחנה והאנשים שלו', !below && lesson === null && !work && '❗ יש משימה', work && lesson === null && (work.full ? '🎁 חוזרים לקבל פרס' : (workPlace() ? '🎯 המשימה: ' : 'המשימה: ') + jobOf(giver()).short), hunt && !below && '❌ האוצר', below ? '☀️ הדרך למעלה' : '🕳️ מתחת לאדמה', near && '🔴 מפלצות'].filter(Boolean).join('   ');
+}
+function openMap() {
+  if (!playing) return;
+  benchOpen = true; playing = using = casting = jumping = false; // the game waits while the map is open
+  for (const k in keys) keys[k] = false;
+  if (document.pointerLockElement) document.exitPointerLock();
+  drawChart(); $('mapMenu').style.display = 'flex';
+}
+$('miniBox').onpointerdown = e => { e.preventDefault(); openMap(); };
+$('mapBack').onclick = closeBench;
+for (const b of $('mapViews').children) b.onclick = () => { mapView = b.dataset.view; drawChart(); };
+
 drawBag(); drawBar(); drawLife(); guide(1);
 placeBuilds();
 requestAnimationFrame(frame);
